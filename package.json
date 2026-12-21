@@ -4,6 +4,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:local": "node scripts/local.cjs next dev",
+    "build:local": "node scripts/local.cjs next build",
+    "db:migrate:local": "node scripts/local.cjs prisma migrate deploy",
+    "test:local": "node scripts/local.cjs vitest run --exclude src/lib/payment-recovery-claim.test.ts --exclude src/lib/payment-recovery-claim-ownership.test.ts",
     "build": "prisma generate && next build",
     "start": "next start",
     "lint": "next lint",
@@ -47,6 +51,7 @@
     "zustand": "^5.0.3"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.1",
     "@types/bcrypt": "^6.0.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/leaflet": "^1.9.16",
