@@ -1,0 +1,3709 @@
+{
+  "formatVersion": 1,
+  "status": "PROPOSED_ONLY_NOT_STAGED",
+  "branch": "feat/gnosis-frpe04-page2-integration",
+  "base": "d08ffd6a13675804321d0d82d954502c3616f8df",
+  "groups": [
+    {
+      "id": 1,
+      "message": "chore: package offline Gnosis validation and local launcher tooling"
+    },
+    {
+      "id": 2,
+      "message": "feat(clinic): integrate protected appointments and versioned FR-PE04 drafts"
+    },
+    {
+      "id": 3,
+      "message": "docs: record Gnosis source audit and integration release boundaries"
+    }
+  ],
+  "files": [
+    {
+      "path": ".gitignore",
+      "group": 1,
+      "source": "candidate-only reviewed subset/additions",
+      "sha256": "6a8e5ed394f11909eec5e911f17825c8787cbfa64c991af23760929be4c79524"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_BUSINESS_RULES.md",
+      "group": 3,
+      "source": "working tree unchanged",
+      "sha256": "a5ce9a7a1126e9b1addba15845628bd3d9d7f88b9656590fbc180e75aa34dd5c"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_FIELD_MAPPING.md",
+      "group": 3,
+      "source": "linked prerequisite documentation",
+      "sha256": "a36712ae3d104bcfc53b347e8fedae31910dc12beef9bd6d2ce91ae9fd2254b6"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_LOCAL_TEST_FIXTURE_BLOCKER.md",
+      "group": 3,
+      "source": "linked prerequisite documentation",
+      "sha256": "f5f48f118e866c0a1b33314520ddeafa861f3c901cd11723eab23b3ad8c4cc9e"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PAGE2_INTEGRATION_IMPLEMENTATION.md",
+      "group": 3,
+      "source": "working tree unchanged",
+      "sha256": "de0a5c32e67b2e8317175b58afe3f0aa492163a43dfd70b12c5ca555e83ce39d"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PAGE2_PRE_GITHUB_REVIEW.md",
+      "group": 3,
+      "source": "working tree unchanged",
+      "sha256": "38913525cb4c2f509fc0b48df599a18e60bb49a168820167155b7cc43ab49eee"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE8A_LOCAL_INSPECTION.md",
+      "group": 3,
+      "source": "linked prerequisite documentation",
+      "sha256": "c5ac619d0f18db444362c5cc20191dda6c84f8d9fc2a85410507a78a7068960d"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE8C_DATABASE_RUNTIME_VERIFICATION.md",
+      "group": 3,
+      "source": "linked prerequisite documentation",
+      "sha256": "f32e6b403c559100b97037dfc9fb014b2e74eb3fdef6d4fee08c6578eded161a"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE8D_FIXTURE_FEASIBILITY.md",
+      "group": 3,
+      "source": "linked prerequisite documentation",
+      "sha256": "6e33fe1bed9a2f30b0caaac90923068f2a00d7c7bf128fe390cb3d319e79497b"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE8E_FIXTURE_DESIGN.md",
+      "group": 3,
+      "source": "working tree unchanged",
+      "sha256": "5f50276f5261e12de5d35ec3dec8cf7e2f2765d1bfacb1d775a2d4e95091edff"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE8F_IMPLEMENTATION_REPORT.md",
+      "group": 3,
+      "source": "working tree unchanged",
+      "sha256": "18066fb6667a5e11aa11035dc5c99c49c9cac87a557acbd9a801a289902cb729"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9B_FIELD_INVENTORY.md",
+      "group": 3,
+      "source": "working tree unchanged",
+      "sha256": "147667f3cbf81c7baa4e8aba7280b2fa448c024c3438ccfb00c43d3c5785ecf9"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9C_INTEGRATION_PLAN.md",
+      "group": 3,
+      "source": "working tree unchanged",
+      "sha256": "faa0e1c6c4796124441bc375bf62af8b2e7cf0c8b3ea36046a8974ce2900e447"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9C_SOURCE_AUDIT.md",
+      "group": 3,
+      "source": "working tree unchanged",
+      "sha256": "ac55af11cc2d30a089fe49c8a887aab4abf40944695902005a311fb1256b197d"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9D_INTEGRATION_ARCHITECTURE.md",
+      "group": 3,
+      "source": "working tree unchanged",
+      "sha256": "ea66c105331707a63c4c493a59e7d449b37cf0d93636b4df1d701f2b5336e913"
+    },
+    {
+      "path": "docs/LABORATORY_REQUISITION_PHASE1.md",
+      "group": 3,
+      "source": "linked prerequisite documentation",
+      "sha256": "1270b444b3fe07b49f7d836b94ad4c9da5d24ff10a8164e6af20d37ac3df4a16"
+    },
+    {
+      "path": "docs/LABORATORY_REQUISITION_PHASE2.md",
+      "group": 3,
+      "source": "linked prerequisite documentation",
+      "sha256": "705bd82f026edea5214383d1464686b7308fadbc1d57a7da16c7fac2b4a53026"
+    },
+    {
+      "path": "e2e/gnosis-preview/index.html",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "9dfbf892ce82222441bb351abf6a89d4dfbe83db01e586d4299472ab0a34f2b5"
+    },
+    {
+      "path": "e2e/gnosis-preview/main.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "7ac241fa8c89fbb02c97cba018203fce59efd832f5ba2e2423eeee825b97652a"
+    },
+    {
+      "path": "e2e/gnosis-preview/preview.spec.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "d1ea139fed34965f34bb95e7ed5647c8078995065848c1b0697189ac01b9b280"
+    },
+    {
+      "path": "e2e/gnosis-preview/template.png",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "9fbe7bfad96c06a380e7882699b8f9c5822ae0492d919e1d857fe2734f69ba39"
+    },
+    {
+      "path": "e2e/gnosis-preview/vite.config.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "32bd0620f452594d56ccf178b5d53a708edd18951c6463d667dc97b0b2f9ecdf"
+    },
+    {
+      "path": "e2e/requisition-ui/drafts.spec.ts",
+      "group": 2,
+      "source": "reviewed test-only reliability correction: batched geometry measurements",
+      "sha256": "b89ca6ff521f467efe145b0c3e2da95616c2c3a24a65d5eeae8d43c8351aefad"
+    },
+    {
+      "path": "e2e/requisition-ui/index.html",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a82e2c6bb25afdb35543cb2637c7b0e4a01714b129e69bc0080af952894f38c9"
+    },
+    {
+      "path": "e2e/requisition-ui/link.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "984afe48c26a46d769ea17edb89f40a5d7af5344271487b780e4dc3b5c893151"
+    },
+    {
+      "path": "e2e/requisition-ui/local-health-fixture.spec.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "55b7a072a899a3b4252c21a511b3a7da118eac2eba66f30bc37335c45c28f1eb"
+    },
+    {
+      "path": "e2e/requisition-ui/main.tsx",
+      "group": 2,
+      "source": "approved Stripe sandbox overlay; publication reconciliation",
+      "sha256": "afeb0095b862996892dd48f613c6cc8b42edbc81fb9ee49ec6935a2c2412a5b4"
+    },
+    {
+      "path": "e2e/requisition-ui/mock-patient.spec.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "bf29718d4deb5737d44780fa5f18b375e70ff1573df6c37637938dab42746957"
+    },
+    {
+      "path": "e2e/requisition-ui/page2-integrated.spec.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "28c04992610a3bf65d6e7f44b2ddff3733d706dce1af22dc64f066179611994a"
+    },
+    {
+      "path": "e2e/requisition-ui/vite.config.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "07f2f229615ebf384bae134303fe59fd1c39bab0e1b384453291a251573ff4b2"
+    },
+    {
+      "path": "eslint.config.mjs",
+      "group": 1,
+      "source": "working tree unchanged",
+      "sha256": "e57b7d49a3599a87c8fbc2807b65a6d21c2bd76b1abd9e26bd4cd9a4be75a9bf"
+    },
+    {
+      "path": "package-lock.json",
+      "group": 1,
+      "source": "working tree unchanged",
+      "sha256": "cfd8bfcd04f88d4854192142e752f9ae3241af9be9da69fa0886f37f18bc33ae"
+    },
+    {
+      "path": "package.json",
+      "group": 1,
+      "source": "candidate-only reviewed subset/additions",
+      "sha256": "94944e7aef4e30c8821414dceec058f0112a52f338a25fd50d1fcecb8718d459"
+    },
+    {
+      "path": "playwright.gnosis-preview.config.ts",
+      "group": 1,
+      "source": "working tree unchanged",
+      "sha256": "6a793a84d1fb1fb0eb25ec98b7593058f77e5422f86ee0a45877d0be7201d68d"
+    },
+    {
+      "path": "playwright.requisition-offline.config.ts",
+      "group": 1,
+      "source": "working tree unchanged",
+      "sha256": "41f2913dedf94634b0804950fc7376764786f5ae8defa29e7a9541dad3965c99"
+    },
+    {
+      "path": "prisma.offline.config.ts",
+      "group": 1,
+      "source": "working tree unchanged",
+      "sha256": "d727bbac6c2fce797dcf6019b0b15e8f2914358ecd9b7378e0f848d82d9acef9"
+    },
+    {
+      "path": "prisma/migrations/20261201090000_add_user_nric/migration.sql",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "bf1522407499a483babca2771e7ad35eab403ad30051cc1bd1aa7e0e134a99bc"
+    },
+    {
+      "path": "prisma/migrations/20261201100000_official_catalogue_and_payment_attempts/migration.sql",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "1df337757bb86f888d6aabb7eee6919d5aeabe8a9fe289342f333f540b9732eb"
+    },
+    {
+      "path": "prisma/migrations/20261201180000_address_defaults_and_snapshots/migration.sql",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "643e27a4241a7e0685ca108d2e86224bf3896aece8c0c88c22ea81b94018b75d"
+    },
+    {
+      "path": "prisma/migrations/20261202180000_clinic_visit_health_record/migration.sql",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "64895d4b19df936e0e7e92ae50da6470736826a04de78fc266cb8b386d8ec27e"
+    },
+    {
+      "path": "prisma/migrations/20261203130000_catalogue_default_definitions/migration.sql",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "b91a81b14fd169abe995b93a356e6461ac36b2b8152280d9c73b11c3c25a0cdb"
+    },
+    {
+      "path": "prisma/migrations/20261210100000_add_laboratory_requisition/migration.sql",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "fe8ab0709abfabffc32f1add50cef31b306d69e5e23ddc299a406d2424c114f9"
+    },
+    {
+      "path": "prisma/migrations/20261216090000_local_health_fixture/migration.sql",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "90736d40be4b89576482b103d78dada5d3e10ab59cc419b80a7564ded6079c35"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "9aba410ab5de86b528f2d9b61ef07f9035a42d85a3d7887343cd2ef57ea0a066"
+    },
+    {
+      "path": "public/templates/gnosis/FR-PE04-Rev05-reference.png",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "9fbe7bfad96c06a380e7882699b8f9c5822ae0492d919e1d857fe2734f69ba39"
+    },
+    {
+      "path": "public/templates/gnosis/FR-PE04-Rev05.pdf",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "bceb1d57c19f159cddbcd98b11e5dadc4d76bda9a408e210d607da43d9586923"
+    },
+    {
+      "path": "scripts/gnosis-page2-preview/inventory.py",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "2ef6367881d3f11684c742f4f301ddbc3bfe3c2ae864bb5a099ed01cf657626b"
+    },
+    {
+      "path": "scripts/gnosis-page2-preview/verify_integrated_print.py",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "99e71ebd2e40c5e8fb5d3c88f36361046346679c32eba594a19f4d8cdefce282"
+    },
+    {
+      "path": "scripts/gnosis-page2-preview/verify_print.py",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "29cd8d0bb06c62de1b281015fc1ca13fc11825e28668e2c0b22114d5d4fc8287"
+    },
+    {
+      "path": "scripts/local-frpe04-health-fixture.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "4e655647bed7689a6404ad0cb8e5aef8a84fd94126e9486ad410bba7a89c907a"
+    },
+    {
+      "path": "scripts/local.cjs",
+      "group": 1,
+      "source": "approved Stripe sandbox overlay; publication reconciliation",
+      "sha256": "39a59276343ce9d5f646bfd5791e0cf9b60553aee330daf3b9b73043dbe89624"
+    },
+    {
+      "path": "src/app/(admin)/admin/analytics/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "8c77db424337ae9c2c6d6f3d72143c04713a38889c08dcf9a66d244e0972348a"
+    },
+    {
+      "path": "src/app/(admin)/admin/blood-test-packages/[id]/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "4ee43db0ac7e0a74c9623a080aabbc02943b835017bc1ab93d32cd1835f9c628"
+    },
+    {
+      "path": "src/app/(admin)/admin/blood-test-packages/configure/[slot]/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a3a076010217a1d733d22180d16add486418c5cfe7522e7fa32fab8c34bbfa5f"
+    },
+    {
+      "path": "src/app/(admin)/admin/blood-test-packages/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "6ba0fdc71789ff55503537632a2af3d096145bba484776d614481e609cbb3021"
+    },
+    {
+      "path": "src/app/(admin)/admin/orders/[id]/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "9927a7b74ce18a84d9efc0262134b0947ef481d7b8ac87ca3599c39ea8fdcd02"
+    },
+    {
+      "path": "src/app/(admin)/admin/orders/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "53bb32bede27a70b8a9a02327653d66acd22a20ec300d24062a3e138971f8420"
+    },
+    {
+      "path": "src/app/(admin)/admin/payments/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "41f47fef9ae3207d08c15e429de00bab3f995673490beb2bbb289461672c3e8e"
+    },
+    {
+      "path": "src/app/(customer)/cart/page.tsx",
+      "group": 2,
+      "source": "approved Stripe sandbox overlay; publication reconciliation",
+      "sha256": "6c1c34d01747a1420c2ba248d764a4fb84b0cd388b1bee6681fa2d0bab52b01a"
+    },
+    {
+      "path": "src/app/(customer)/checkout/result/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "3d69667862f554a961dc2001aefa0ede021394c9d7a9b993d67baea3b4c39edc"
+    },
+    {
+      "path": "src/app/(customer)/orders/[id]/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "5b91fee5a76f185190ecbf3f8f5fa0d0a8d866d1adc31db783f894e068b05d5b"
+    },
+    {
+      "path": "src/app/(customer)/orders/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "f8a6e81af801143954e15da5ebb9f03ea49667afeafaadab344820f839d2089f"
+    },
+    {
+      "path": "src/app/(customer)/payments/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "885762e158883db24a59b042813c2872db9972cb9b5d0e61c4babb41b5abd34a"
+    },
+    {
+      "path": "src/app/(partner)/layout.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "034a83ba2cfec18aa03b22a587bbb0a1c1e512d5e4af34a531bced5d34d64070"
+    },
+    {
+      "path": "src/app/(partner)/partner-dashboard/appointments/[id]/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "64bf9d0696aad24a99c16b4d60589596d57633dcc49979c002caf2627ee9418b"
+    },
+    {
+      "path": "src/app/(partner)/partner-dashboard/blood-test-packages/new/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "42b6a967b953fa6c60613d2750512edc2521e4007fe163694bcfcbf47daf02e5"
+    },
+    {
+      "path": "src/app/(partner)/partner-dashboard/blood-test-packages/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "86c18daaf5161ab614493b539b8723d2d6bf5cf61448a2cfa71c2796f6f25df3"
+    },
+    {
+      "path": "src/app/(partner)/partner-dashboard/local-health-fixture/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "54d7f5cf9e69082b4118a417cca5b07d0b0c03ede22adaaf5a0c86a8c32a2dea"
+    },
+    {
+      "path": "src/app/(partner)/partner-dashboard/orders/[id]/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "3ba9dba4fe9c6df836059102390cf204db6ef455c5a21e51c81e1ba05588e8b2"
+    },
+    {
+      "path": "src/app/(partner)/partner-dashboard/orders/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "0c3afab0d90d3fad22b3eb6013896396ec9dc357d6e6fd5d6338b35638d94822"
+    },
+    {
+      "path": "src/app/(partner)/partner-dashboard/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "4126579c9ae52b0e50da4e387b0fa9f054964d891bd69928a3cc2bf22f087d99"
+    },
+    {
+      "path": "src/app/(public)/blood-tests/[id]/clinics/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "3c03ddbae8355f460e1d4ff1b5fb6f3693d26913fefcc677856df48b8a3d234d"
+    },
+    {
+      "path": "src/app/(public)/blood-tests/[id]/confirm/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "99a762c22289f42ce48d8632f5b001389d7ab581d671957ee8d342fcaab62eb6"
+    },
+    {
+      "path": "src/app/(public)/blood-tests/page.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "b323d5394a72efc796e95a2dbee68ea1659f8e07b4a2cb61a4a6c11b8dc2f6e1"
+    },
+    {
+      "path": "src/app/api/addresses/[id]/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "b7e6e09f310ce96e56a115b538303dacbc500b717f2972d8ce0a958d233d2387"
+    },
+    {
+      "path": "src/app/api/addresses/[id]/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "c60a787115891ae50524e28a3143df1f16bf65138efea49403461a331850e1f9"
+    },
+    {
+      "path": "src/app/api/addresses/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "adf825820c9a99c728b50201b10b8a2acccd87a2c6d8b02f9fa54d9ad30d44b8"
+    },
+    {
+      "path": "src/app/api/addresses/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "34121094e792839fa82d9d0e2e5255b84f461c730800b275e640647b08c0e603"
+    },
+    {
+      "path": "src/app/api/admin/blood-test-packages/[id]/clinics/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "94332091d005ec271dc6cf7953313fe2a0af0b7d2bd4490b3839c407404b205b"
+    },
+    {
+      "path": "src/app/api/admin/blood-test-packages/[id]/editing.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a827c497dfa418b7f92c6e8f0ee363e13d759729f8a9c6ee5a2fdb6f5df49cdb"
+    },
+    {
+      "path": "src/app/api/admin/blood-test-packages/[id]/review/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "47ab6bfa25839301df753da13411c4295b5c1c1c74e525f3b80fe99472062dcb"
+    },
+    {
+      "path": "src/app/api/admin/blood-test-packages/[id]/review/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "363254814109069388e79ba01d34ebda00f00ead9bd759c8e7e4ca791dc6cf07"
+    },
+    {
+      "path": "src/app/api/admin/blood-test-packages/[id]/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "125cbf05da626ed5cd2da5af87dfff324de186343e576b6a81d9e36eaf2f67d2"
+    },
+    {
+      "path": "src/app/api/admin/blood-test-packages/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "138296feec911c189d4081ae1391d30a55738e7f277e30692911eec6f6e37f3f"
+    },
+    {
+      "path": "src/app/api/admin/blood-test-packages/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "bec48985c22099d973e823174a0dce8ece9b0ca75c1f907336df9a7f624a977f"
+    },
+    {
+      "path": "src/app/api/catalogue-ownership.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "4dd6c5459fb69bdaee06830e861df0f0d7a11e684218696a37f2287683e53e7c"
+    },
+    {
+      "path": "src/app/api/checkout/session/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a40fac31fa1c77bb6aab13bee9bf9ea7e8fc50832c5f350021f7e788314fb5da"
+    },
+    {
+      "path": "src/app/api/checkout/session/route.ts",
+      "group": 2,
+      "source": "approved Stripe sandbox overlay; publication reconciliation",
+      "sha256": "3ea96caccf5c7e00ea4fc09f5e43d40e6e7f50e7e07f6bcf75f793241d94b1a5"
+    },
+    {
+      "path": "src/app/api/checkout/verify/fixture.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "6a84f4445611f3d3a4d375e102a055d89404adeff7c9114cf910dd83df32d907"
+    },
+    {
+      "path": "src/app/api/checkout/verify/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "41640c8af70b5da116c3df4717dfccaced6975c2706f62ab2a7250a21161264c"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/editing.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "d4099682d8b357e0c63bcf3b9eab282b1f5cf3f8541b00c66ed506bd095ae933"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "986dd1b843de79296a102ca97041880ac62441f639e6431926ff7c8d9465bd0c"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "0548048c2c6cb7eb9f60e6b878bd8d87ad21c1f8ed5c96f4d57eca700cc089f1"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "1e0412f6fa7b4d9dc06ef6c2172e41a12d15182ce949571ad66cc6870a8fd61c"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "133c1b99734daa041a6ab1d473197c0c644750e52438831f9a2173bd718a0943"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/[id]/requisitions/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "82fa2e36aee2919952d60de5f857f466380bf7b01a6a8bcbbba9dd0b426bf558"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/[id]/requisitions/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "4b767c3fae35469e3f3735f7969ece021d693e0ac322f28bf4f5777a5f56aa36"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/[id]/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "bf8e6bd551969ee3bd995010c96e5150ab1e5f076b3901950c71664dc4226468"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/fixture-denial.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "b2d14fc257be1d858fe79c25111de95ef3509b40a0d26ca69db108bbf3ab81b7"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "47b63dce995649c94847eb8958fb36b886280e9273e52f30631d9674dc9db474"
+    },
+    {
+      "path": "src/app/api/clinic/appointments/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "e6ee35e0bb507e45b75c6f1825cef20a5a8c4de1aadefe537f8520deb36d4f34"
+    },
+    {
+      "path": "src/app/api/clinic/blood-test-packages/[id]/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "c3ae31223185aeaefe7f507da0bb74720b61fbdddba314af2617c938e9a5b590"
+    },
+    {
+      "path": "src/app/api/clinic/blood-test-packages/[id]/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "96387c785d9f47c616c5b0a5c145b31d5af06d6e4ffab0937717132eec9950b3"
+    },
+    {
+      "path": "src/app/api/clinic/blood-test-packages/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "1139a6d453751e10b6c8cbf5253c3ec86d13efa5e7644083e0bce0a599c54955"
+    },
+    {
+      "path": "src/app/api/clinic/blood-test-packages/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "932295cd6f55ac5de28c80a157c831e22140d5b76faca29ba9aa0daf73f3eed9"
+    },
+    {
+      "path": "src/app/api/local/health-fixture/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "8c11db4f39bf4cb8a29fb14456ac06764f9d55a29991d4c32c81c13823853689"
+    },
+    {
+      "path": "src/app/api/local/health-fixture/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "d3fdca9b4604dd9d638dd5ae1ed34a04bba28fd20f62ac5870c876bf4f00c773"
+    },
+    {
+      "path": "src/app/api/orders/[id]/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a3ca6f93c64e6c778d5e8a38dedfd94bb5692562d9a99c62d02c8dbb96ed5b2e"
+    },
+    {
+      "path": "src/app/api/orders/[id]/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "97ccd4095bd0dc33ecd2664104d37f2f3f246f3f9817ca690ff847419a1c961d"
+    },
+    {
+      "path": "src/app/api/orders/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "0164a187a00c7a89561f5bac3a763c323553c523b02e611a1322fae46ed597d2"
+    },
+    {
+      "path": "src/app/api/orders/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "bd0a65c2b1c5e257b3cac22735879c7a714061caa95efa179893f6e5221b65a0"
+    },
+    {
+      "path": "src/app/api/partner/active/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "cad0512484fc2d19aab6ab3e991db6f05b93ceb2c4773e4be7e4df197f9e8c11"
+    },
+    {
+      "path": "src/app/api/partner/active/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "7873bae1ff1211e3b86cbf54487f696b00563ba4c24579ccd721c3b2c76df6a9"
+    },
+    {
+      "path": "src/app/api/payments/[id]/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "6578928d7111c9a6e266964b610b2fe2cb0fc8cebcfd47f754ed0abbf22510a8"
+    },
+    {
+      "path": "src/app/api/payments/[id]/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "fd4d3174f752cf5322b09f19c3bcd066157542035d1ec5a8dfe1cdafde3682d7"
+    },
+    {
+      "path": "src/app/api/products/route.ts",
+      "group": 2,
+      "source": "existing ownership hardening paired with catalogue-ownership regressions",
+      "sha256": "7bc963e4ddd4645689a548701ab5b75bf4353196d1a531e1ffd2d919c41fe68f"
+    },
+    {
+      "path": "src/app/api/services/route.ts",
+      "group": 2,
+      "source": "existing ownership hardening paired with catalogue-ownership regressions",
+      "sha256": "1b5ade7e7692ad2551ca172390f469cb1ead87e0ccb8f216e3427c4892bf6257"
+    },
+    {
+      "path": "src/app/api/webhooks/ambank/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "191e943a8b10c478c43cb34c24ee311a7b53aa9bf33584dc413fc292cf16594a"
+    },
+    {
+      "path": "src/app/api/webhooks/stripe/route.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "61f472b3e1dcf09acb913bedbe37198740fbe193aa5d58a7a0ae6b832d61937b"
+    },
+    {
+      "path": "src/app/api/webhooks/stripe/route.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "014c84346aeab80d8a06e53bf2a0e266e1c5339b635fbc814f052f2cfe29adb1"
+    },
+    {
+      "path": "src/components/blood-tests/booking-payment-button.tsx",
+      "group": 2,
+      "source": "approved Stripe sandbox overlay; publication reconciliation",
+      "sha256": "643f0112a483f9079d8e10348562ddc8f0e69adeafc7cc6801f795c55f9fc458"
+    },
+    {
+      "path": "src/components/blood-tests/package-editor.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a98c8604dd9b956c20750b450fd78a293280526eb883893f47092108bfae1b32"
+    },
+    {
+      "path": "src/components/blood-tests/participation-editor.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "55c56ca6780f84b942114e3c1f2d005769de10b2e2c5b91780a7a17129c6bd45"
+    },
+    {
+      "path": "src/components/checkout/checkout-success-content.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "73b324ede51f4471ce4b665f654ffe388723d22b7ae62b1e330a3e6bfbfc9511"
+    },
+    {
+      "path": "src/components/checkout/delivery-address-selector.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "4c54dc721682c645efb6a4e28855aab07d9427d3304de7424342ccaaad5bc34f"
+    },
+    {
+      "path": "src/components/checkout/order-address.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "7aeb17c9243ef503e46022ac0ed5f94837973a364a68bc61f9a05bd0cf8aa529"
+    },
+    {
+      "path": "src/components/checkout/order-history.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "3acb80defa13f009fb160bf372ebba93f1e90eb23fc3b7fe08ec4c23ae77d26f"
+    },
+    {
+      "path": "src/components/checkout/payment-reference.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "700147e4cae5d6f520eaaea66a2f93982c2aedb3881689461d370cea2cc55454"
+    },
+    {
+      "path": "src/components/clinic/appointment-content.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "041f2e7c68be31d21eecab7cb1b02ab100e48da58f509fbac8dabbbd8a6e78da"
+    },
+    {
+      "path": "src/components/clinic/appointments.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "41911d05e5f8c072566d1370eaf7a990eb1a64d90e3c21302afa70bd1a96ad18"
+    },
+    {
+      "path": "src/components/clinic/coordinated-review.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "76544758095ec5fed0b12b174e205df9d21ebc1cad42ab78a66a5ce24e0ae995"
+    },
+    {
+      "path": "src/components/clinic/gnosis-draft-editor.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "7f7e6f6a0319e234498879cbf2d54e9b80ad636b0adb758f865d7259a0beec45"
+    },
+    {
+      "path": "src/components/clinic/gnosis-page2-preview.css",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a4b7059e3a52c71ef4fb8a27dd1d76aecf03ceb43aafd8b1c2455b43662db37b"
+    },
+    {
+      "path": "src/components/clinic/gnosis-page2-preview.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "e112ae638b65b26ed4d48fbc6b0e6c4094cea577281241586b99e05a1c8babd6"
+    },
+    {
+      "path": "src/components/clinic/health-form-state.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "b8f39c045cc782ac7a2c4446c30a244cfebadd46cded8b2ea0e8732e558ec5ba"
+    },
+    {
+      "path": "src/components/clinic/health-form-state.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "08475f85487134b80e49edaf516c63a4a6f001acc5def13966365fa0facc5dc9"
+    },
+    {
+      "path": "src/components/clinic/health-form.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "32d1766945527c37101e32529ebe83725e7b9e636c39f32c751d7ef3da647a8c"
+    },
+    {
+      "path": "src/components/clinic/local-health-fixture-control.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "e5acff6c5a849057e4e365b18afea962a94e0e2f46d6759f1ad049d689273258"
+    },
+    {
+      "path": "src/components/clinic/requisition-draft-document.css",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "78f8470f9f8506b8bd59d0abfce03b3af7e876e705ac1d592457f955cb0045e2"
+    },
+    {
+      "path": "src/components/clinic/requisition-draft-document.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a239384a779e39cbcf9b78109e76e12eb573f93acc3677ab6190ff923da5f61a"
+    },
+    {
+      "path": "src/components/clinic/requisition-draft-state.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "c62a149417ccb9d8de3b6f9a972dcc46aceecf34286baf5c2eaa5151ea624f51"
+    },
+    {
+      "path": "src/components/clinic/requisition-drafts.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "8df8fe08eba4e45b4ccbc08e73c5b3d71df0b1cfba2177beef34fc258215fabb"
+    },
+    {
+      "path": "src/components/clinic/requisition-drafts.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "2cec4609a12280ed09eee47550dd95239cee204936557a73eeddba09344179db"
+    },
+    {
+      "path": "src/components/clinic/review-state.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "c1c113926de54111dab7cb12b11ac34cc25be718cd5e1254d640e623dd9dc6ff"
+    },
+    {
+      "path": "src/components/clinic/review-state.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "0965429657ec27c08b1fb543e6dd6b8090858f6bf19dc6c8866913f04859d010"
+    },
+    {
+      "path": "src/components/layout/partner-sidebar.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "6108452ce888210ec2cbf6f7b65335201fa24d81bf4c672972ff054a84e07ac2"
+    },
+    {
+      "path": "src/components/layout/partner-view-guard.tsx",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "77b490b69d8661dd316bdba12b06a73a5fe60ec102ff85e4c924cb9e983822cb"
+    },
+    {
+      "path": "src/lib/active-partner.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "98bfdd1baa8d287f57bb853c45c717f667913a1404bb43fc902c87d3a53a3ce6"
+    },
+    {
+      "path": "src/lib/address-selection.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "010e92d10e37ffdd9b62ba5a7e547e3c7cf19aeb4bc998381d931a8b35ed373f"
+    },
+    {
+      "path": "src/lib/address-selection.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "feaae0ce0d1faf80e6bab16727057d4ce4c759429a222ae34403b6b32a1019a9"
+    },
+    {
+      "path": "src/lib/appointment-health.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a60ffdb0b985dfea98d36094f21a5ad8d7c1bce100ef6df2c946999e1003c3f6"
+    },
+    {
+      "path": "src/lib/appointment-health.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "1eccd6e9e38dd125bfb84ebaa60fd829dab44ca7bb5f2eac53759999aef9b4e9"
+    },
+    {
+      "path": "src/lib/approved-blood-test-catalogue.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "ab95bc5639c2ba79091f9478ea5de61fbc75334266f7a5232142dde04a0691db"
+    },
+    {
+      "path": "src/lib/approved-blood-test-catalogue.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "13d22fb990038e867f86636afd8689e6bbb93d2bc048792b61e5bc59941f5c3f"
+    },
+    {
+      "path": "src/lib/auth.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "fb905f6d55e8c55642688f3d664eb6614fc4d90e5222a2b0cbdce213be8b1c84"
+    },
+    {
+      "path": "src/lib/blood-test-catalogue.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "7a2cb36cb5fde32345cbc21137964559ab26d9ddc60f5a36b875fa74db7bdc27"
+    },
+    {
+      "path": "src/lib/blood-test-catalogue.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "3893520b99c9815513f2527a1960b8a8087d3b7f640a35e9c01c8bfa457bfed8"
+    },
+    {
+      "path": "src/lib/catalogue-api.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "84c9d98686eb45a1f0abe8ff39c265e29cacf42db178556221c3c943a057fe54"
+    },
+    {
+      "path": "src/lib/catalogue-configuration.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "0437336e84cafccdaf14fe677c167645004302d097e534cec5b1af81f3468755"
+    },
+    {
+      "path": "src/lib/catalogue-configuration.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "bb7b939973a984d50ab5cabe8f68d6cb2fcf0d6fb1c5bbd5f74236862c488f18"
+    },
+    {
+      "path": "src/lib/catalogue-legacy-baseline.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "0492014142ecdd9757af55911167470074f149c1aec40f539bb87cbd4401d858"
+    },
+    {
+      "path": "src/lib/catalogue-readiness.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "5ef0055dcf72617fb296b936d03bb16d9d720b1e13df41a25cad76ac3aa11a77"
+    },
+    {
+      "path": "src/lib/catalogue-readiness.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "3617d72f5006ece356d25a36ca6ded6c9396ee9fe826ac87af14030a2668a399"
+    },
+    {
+      "path": "src/lib/clinic-appointments.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "2d9e18864dcf61407ca4b4511ac72ea1fcbc8d2986c08c33f289807f22150a74"
+    },
+    {
+      "path": "src/lib/clinic-dashboard.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "e3812cc50b8a3a097ba8e66e25bee42084992100c7dae428d796fb869dda34f0"
+    },
+    {
+      "path": "src/lib/customer-addresses.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "736337815291663cb14de683185cb3af4267d70919bfdc443b1f6920713482ea"
+    },
+    {
+      "path": "src/lib/delete-user.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "b16fdf74490e1b6966607d99eaf89c5d10ba9a6a641f732fb46f658326692c6f"
+    },
+    {
+      "path": "src/lib/fixture-auth-adapter.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "dba0d09f7c486e406a5ce5a1b66e0938faaad795113663a544e10a5f4426e1f3"
+    },
+    {
+      "path": "src/lib/fixture-clinic-scope.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "98d7d27994a21e942bf27c6c6da4e4fde1f75acbff6cc8d928fa335e5092154c"
+    },
+    {
+      "path": "src/lib/fixture-prisma-policy.server.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "3640fba090759162ceaaf5228db7ef464bebc09d741d989b13ed03891c7da640"
+    },
+    {
+      "path": "src/lib/fixture-prisma-policy.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "dd48041c1b89b1fc21c6f1e3c4cf615a86eb6731cacf039d8492cec87d9044c8"
+    },
+    {
+      "path": "src/lib/fixture-recovery-context.server.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "966b8172f623e571e984f28232830d0ba784b11dd9aecb668f6d1c2e5e54ef9b"
+    },
+    {
+      "path": "src/lib/fixture-recovery-context.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "4d0552950e377860efa43b27a4c00f52875c64fdff968cadbf38276aa8934a70"
+    },
+    {
+      "path": "src/lib/gnosis-draft-fields.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a08133b44c162d8c4f7671a289fc452f0dc523377623c4c210fb716837864acd"
+    },
+    {
+      "path": "src/lib/gnosis-page2-inventory.json",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "09384226da587b6d5230e0ecc3810ddbbd81ea1374c7e3cafb880957b8fcb5b6"
+    },
+    {
+      "path": "src/lib/gnosis-page2-preview.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "9b34c286913ec24319a0f5e92236b2d458cfe7243f5be1d8de92b65ef62cde60"
+    },
+    {
+      "path": "src/lib/gnosis-page2-preview.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "ad6f9b90608c577814848f0e265bcd5cf1140a6267a8199d26387242ed6a3881"
+    },
+    {
+      "path": "src/lib/gnosis-preview-drafts.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "04ef3b65100b909f0f5290c310be704303abd54b6657cb3bafb68ba8c7a7c9f4"
+    },
+    {
+      "path": "src/lib/gnosis-preview-drafts.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "eb32c7e5842049f02e092fa620ff4e884a2c86444f3379074448cb042ef5fb64"
+    },
+    {
+      "path": "src/lib/laboratory-requisition-draft-data.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "1d103a5d268dce756083f66f278af1e41173153dd88f6caddf9f05a042a43b99"
+    },
+    {
+      "path": "src/lib/laboratory-requisition-snapshot.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a63120aaed4e33e64e2195cc95c843e77f0ef9b8160303cc24ddb67ebd5b28fe"
+    },
+    {
+      "path": "src/lib/laboratory-requisition-snapshot.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "777fe8721174e2ed19b82e3c2dfe5c005fbb2b0d1b4100fe50ff54fec5759a1d"
+    },
+    {
+      "path": "src/lib/laboratory-requisition-template.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "a72183d080627fc3654e76eb254166c6e0ca526c445ba55a4bf148befc855945"
+    },
+    {
+      "path": "src/lib/laboratory-requisition-template.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "abbebf6cc2e2b130b4416f9fe77d030781c1855b3c70c899b94055bef46ffc01"
+    },
+    {
+      "path": "src/lib/local-health-fixture-clinic.server.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "8b74dd544105a2f8aeeec302b08635985afa76ddc72899fa7a5b0110fa453f3e"
+    },
+    {
+      "path": "src/lib/local-health-fixture-manifest.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "43878ad3862ad94ccafcf9b05e0344a7a351828a285eb3a00c3e258774a2b108"
+    },
+    {
+      "path": "src/lib/local-health-fixture-plan.server.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "32fb5aa7fc45fd8f3e9071a12745c0bd61d438ec2fb8bea38ecfb7be40b631a3"
+    },
+    {
+      "path": "src/lib/local-health-fixture-preparation.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "80f5706de022f42f5c93dd53735c21f9c8071e18a28d4714c5e0516b8a67c1f2"
+    },
+    {
+      "path": "src/lib/local-health-fixture-runtime.server.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "08ac8689ea46b6bbb66d0afe98f94251fac47227fac2367948a02cbf06c813e4"
+    },
+    {
+      "path": "src/lib/local-health-fixture-store.server.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "917d6ca96ce24d9a34910cfe47bef83d0eed1d81f3b1f09685377da28f0dea0e"
+    },
+    {
+      "path": "src/lib/local-health-fixture.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "8ab60d9b5038d44a6a6db9f910c0be8f962644fe96a131413dc76b8fa0dcc579"
+    },
+    {
+      "path": "src/lib/local-health-fixture.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "71e2321bfe8698e2e58be8dd21dd73098f2c29b59e9334ebb0ff3388e72dbcb6"
+    },
+    {
+      "path": "src/lib/partner-view.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "947f8b3b35388eae454926e9fb0fa5ef78f9bb14111a4feb581e40ba4eb41e96"
+    },
+    {
+      "path": "src/lib/partner-view.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "c8763fb5054ab6f40a65d6e6c257f3e148c49db17f4200e8e5b48ba8b43985c8"
+    },
+    {
+      "path": "src/lib/payment-recovery-claim-ownership.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "e04f4a4a24778864e6a3112a1eb7facf0bb27c96d266cdfdf7e8b5e4a7ee82df"
+    },
+    {
+      "path": "src/lib/payment-recovery-claim.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "5377307e5b81bb0ee19cb88abeb88a04eb23910e3f97c5e00001e949c9b1a9e8"
+    },
+    {
+      "path": "src/lib/payment-recovery.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "75c6cb6f5c7b71ece54335f2686b204d1f9920b40d069bc4e2be4bbf8e2bbe91"
+    },
+    {
+      "path": "src/lib/payment-recovery.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "1acfd19ecd989e0738dd8f5835dc43edbdc7fc05f3f6e11888bc7f223534e6ef"
+    },
+    {
+      "path": "src/lib/payments/ambank.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "0555fd0dc7c940dd1672e83bd399c953feceb0697534a5ad250247d25ebaa6aa"
+    },
+    {
+      "path": "src/lib/payments/ambank.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "bdb66699ac68b77a05de0507d4f6605059da0c83e27f0cf429b95e964de5561e"
+    },
+    {
+      "path": "src/lib/payments/order-transitions.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "19f750a281b4fec4f102b67c7e651abae48c4349bb1e7f6bc64350b1dbe0ea73"
+    },
+    {
+      "path": "src/lib/payments/order-transitions.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "5186b1d3ce800f20dfb099540fc1692e2f904c2de50d2fb060e5b6d5e4ac48a0"
+    },
+    {
+      "path": "src/lib/payments/provider.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "1cf66c622a5a4f20392f6311b38b6e79bd178fd2045fd48dfc2cb33b4f1b4491"
+    },
+    {
+      "path": "src/lib/payments/quote.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "25033af0e47beda57f4e61dd3654f703529fe65bbe7fd882983a11325b020d7e"
+    },
+    {
+      "path": "src/lib/prisma.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "8307e1757021d863363f017b64d891e5a38ed6dd3a9d26f97fb01308ee135f4a"
+    },
+    {
+      "path": "src/lib/requisition-readiness.server.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "72cc1f64dd7259c59c9c8748fff77a48e99bfa765c22ef6e037083cdb960fe68"
+    },
+    {
+      "path": "src/lib/requisition-readiness.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "74d4bd0c308f36e61098f4598fb2bf2a1e70a6adbf9d4f0ad10724886218e619"
+    },
+    {
+      "path": "src/lib/requisition-versioning.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "f2006473dc32795112df0497de7e2312d1419f6048956b66a0b01d3e5969efc1"
+    },
+    {
+      "path": "src/lib/requisition-versioning.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "b28c27faa0a8eb6d67d1a750ab9eaeeba707018e4bec895ad9313ad031199225"
+    },
+    {
+      "path": "src/lib/review-canonical.server.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "adf690becad7eae2e8af0cc6efbd4252d54da2da5f301acb930ef215819839ca"
+    },
+    {
+      "path": "src/lib/review-snapshot.server.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "803029bbedd4b8a9d37f9e897b254ae965d7eb6ff36b3ee7fa1cc73bfba64822"
+    },
+    {
+      "path": "src/lib/review-snapshot.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "866e2b42661a511bc5fb612373128d208bf204dafcdd6f46713dbd8ffb9ad761"
+    },
+    {
+      "path": "src/lib/stripe.ts",
+      "group": 2,
+      "source": "approved Stripe sandbox overlay; publication reconciliation",
+      "sha256": "03585fec7257a7f4036b13b9b245f5074397d36b644ea7a50d7032a0869fc3da"
+    },
+    {
+      "path": "src/store/cart-store.test.ts",
+      "group": 2,
+      "source": "working tree unchanged",
+      "sha256": "5b79b7c5f09566eb96e71412e77e3367a5ea121b1337dd5251d8d72b33326805"
+    },
+    {
+      "path": "vitest.catalogue-offline.config.ts",
+      "group": 1,
+      "source": "working tree unchanged",
+      "sha256": "2a5d80d98e8aa874ef6fbe29b049c0f68212403453f7106d012c935e6be18f84"
+    },
+    {
+      "path": "vitest.config.ts",
+      "group": 1,
+      "source": "working tree unchanged",
+      "sha256": "944b02c55d8f96f2ece40602f613422237fd18ac2a2d3401da6636988ef5fb6a"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PAGE2_BRANCH_PREPARATION.md",
+      "group": 3,
+      "source": "new preparation report; review metadata, no self hash"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PAGE2_COMMIT_MANIFEST.json",
+      "group": 3,
+      "source": "new commit manifest; review metadata, no self hash"
+    },
+    {
+      "path": "src/lib/payments/stripe-test.server.ts",
+      "group": 2,
+      "source": "approved Stripe sandbox overlay; publication reconciliation",
+      "sha256": "d4b11bbdecd4bbf14f67180a83d52e8d3272e3c3548a67c7457e0f1fcacf504d"
+    },
+    {
+      "path": "src/components/checkout/use-checkout-gateway.ts",
+      "group": 2,
+      "source": "approved Stripe sandbox overlay; publication reconciliation",
+      "sha256": "0734c7fee219f370e7d644722e1fdb54bc3c4e62a30023092fde5e2b6f16f672"
+    },
+    {
+      "path": "src/lib/payments/stripe-test.test.ts",
+      "group": 2,
+      "source": "approved Stripe sandbox overlay; publication reconciliation",
+      "sha256": "ae8d7406487066b4870f8e0269ef8871259c10925855cf4b58c5c1d3efd69f3d"
+    },
+    {
+      "path": "e2e/requisition-ui/stripe-checkout.spec.ts",
+      "group": 2,
+      "source": "approved Stripe sandbox overlay; publication reconciliation",
+      "sha256": "9fcef26189e916e501ccbee82fdb7c222aed535d5d77089df161eec5881f7d37"
+    }
+  ],
+  "excluded": [
+    {
+      "path": ".env.example",
+      "reason": "unrelated environment example change"
+    },
+    {
+      "path": "admin-promotion-detail-review.txt",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "check-all-neon-checksums.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "check-baseline-checksum.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "check-neon-email-table.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "check-neon-migrations.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "check-payment-recovery-columns.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "check-smtp-config.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "docs/BLOOD_TEST_AMBANK_IMPLEMENTATION.txt",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/FOUR_PACKAGE_CATALOGUE_PHASE_A.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_ACCEPTANCE_CRITERIA.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_AUDIT_AND_CORRECTION_PROPOSAL.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_DECISION_REGISTER.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_FINALIZATION_ACCEPTANCE_MATRIX.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_FINALIZATION_DESIGN.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_INTEGRATION_TEST_PLAN.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_LIFECYCLE_AND_AUDIT_DESIGN.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_MOCK_PATIENT_UI_TEST.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE4_DESIGN.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE7_READINESS_REPORT.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE8B_RUNTIME_VERIFICATION.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE8G_8H_EXECUTION_REPORT.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9A_ELIGIBILITY_AUDIT.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9B_IMPLEMENTATION_REPORT.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9C_REPORT.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9E1_BUSINESS_REQUIREMENTS_DECISION_PACK.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9E1_DECISION_TRACEABILITY_MATRIX.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9E1_FIELD_SOURCE_PERMISSION_MATRIX.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9E1_REPORT.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9E1_STAKEHOLDER_APPROVAL_MATRIX.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_PHASE9E_PREFLIGHT_REPORT.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_STAKEHOLDER_DECISION_PACK.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_TECHNICAL_BASELINE.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/GNOSIS_FR_PE04_VERIFICATION_MATRIX.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/LABORATORY_REQUISITION_PHASE3.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/LABORATORY_REQUISITION_PHASE6.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/PHASE8F_WORKSPACE_BASELINE.json",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/SYSTEM_DEFAULT_CATALOGUE.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/stakeholder-review/CLIENT_REVIEW_BRIEF.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/stakeholder-review/CLINIC_REVIEW_BRIEF.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/stakeholder-review/GNOSIS_REVIEW_BRIEF.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/stakeholder-review/RESPONSE_TRACKING_GUIDE.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "docs/stakeholder-review/TECHNICAL_REVIEW_BRIEF.md",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "e2e/addresses.spec.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "e2e/business-switching.spec.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "e2e/clinic-health.spec.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "e2e/order-permissions.spec.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "e2e/partner-lifecycle.spec.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "inspect-admin-user.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-blood-test-table-readiness.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-business-registration-readiness.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-business-registration.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-business-type-seed-readiness.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-catalog-deactivation.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-migration-history.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-neon-columns.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-neon-readonly.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-neon-schema.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-nric-readiness.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-null-tag-partners.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-order-item-anomalies.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-order-item-fks.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-order-item-indexes.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-order-item-integrity.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-order-items.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-partner-business-mapping.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-partner-indexes.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-partner-locations.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-partner-null-tags.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-partner-types.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "inspect-smtp-certificate.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "migration-history-backup.json",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "neon-schema-inspection.txt",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "playwright.config.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "prisma-schema-preview.sql",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "prisma/local-account-fixtures.ts",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "prisma/migrations/20261020090000_baseline/migration.sql",
+      "reason": "historical migration byte change; separate checksum decision"
+    },
+    {
+      "path": "prisma/migrations/20261020090000_baseline/migration.sql.backup",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "prisma/schema.baseline.prisma",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "prisma/schema.email-verification-backup.prisma",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "prisma/seed-local-accounts.ts",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "scripts/catalogue-offline-guard.cjs",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/check-addresses-local.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/check-catalogue-offline.cjs",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/check-redesign-http.cjs",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/check-redesign-local.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/configure-approved-catalogue-local.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/gnosis-pdf-prototype/.gitignore",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/gnosis-pdf-prototype/fixture.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/gnosis-pdf-prototype/render.py",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/gnosis-pdf-prototype/test_render.py",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/local-health-fixture.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/phase8g-guard-integration.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/phase8g-guard-supplement.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/phase8g-query-integration.ts",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/prisma-local-auth.cjs",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/prisma-local-migrate-worker.cjs",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/prisma-local-migrate.cjs",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/prisma-local-verify.cjs",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "scripts/prisma-migration-file-guard.cjs",
+      "reason": "earlier documentation, utility or test outside runtime/selected validation scope; preserve separately"
+    },
+    {
+      "path": "src/app/(admin)/layout.tsx",
+      "reason": "unrelated registration/profile/admin layout/product/service/local-tool changes"
+    },
+    {
+      "path": "src/app/(auth)/register/page.tsx",
+      "reason": "unrelated registration/profile/admin layout/product/service/local-tool changes"
+    },
+    {
+      "path": "src/app/(customer)/profile/page.tsx",
+      "reason": "unrelated registration/profile/admin layout/product/service/local-tool changes"
+    },
+    {
+      "path": "src/app/api/auth/register/route.test.ts",
+      "reason": "unrelated registration/profile/admin layout/product/service/local-tool changes"
+    },
+    {
+      "path": "src/app/api/auth/register/route.ts",
+      "reason": "unrelated registration/profile/admin layout/product/service/local-tool changes"
+    },
+    {
+      "path": "src/components/layout/admin-sidebar.tsx",
+      "reason": "unrelated registration/profile/admin layout/product/service/local-tool changes"
+    },
+    {
+      "path": "src/lib/prisma-local-auth.test.ts",
+      "reason": "unrelated registration/profile/admin layout/product/service/local-tool changes"
+    },
+    {
+      "path": "src/lib/prisma-local-migrate.test.ts",
+      "reason": "unrelated registration/profile/admin layout/product/service/local-tool changes"
+    },
+    {
+      "path": "src/lib/validations.ts",
+      "reason": "unrelated registration/profile/admin layout/product/service/local-tool changes"
+    },
+    {
+      "path": "test-brevo-smtp.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "verify-data-integrity.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "verify-database-schema.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    },
+    {
+      "path": "verify-migration-history.cjs",
+      "reason": "local diagnostic/backup/account material; do not publish"
+    }
+  ],
+  "additionalIgnorePaths": [
+    "admin-promotion-detail-review.txt",
+    "check-all-neon-checksums.cjs",
+    "check-baseline-checksum.cjs",
+    "check-neon-email-table.cjs",
+    "check-neon-migrations.cjs",
+    "check-payment-recovery-columns.cjs",
+    "check-smtp-config.cjs",
+    "inspect-admin-user.cjs",
+    "inspect-blood-test-table-readiness.cjs",
+    "inspect-business-registration-readiness.cjs",
+    "inspect-business-registration.cjs",
+    "inspect-business-type-seed-readiness.cjs",
+    "inspect-catalog-deactivation.cjs",
+    "inspect-migration-history.cjs",
+    "inspect-neon-columns.cjs",
+    "inspect-neon-readonly.cjs",
+    "inspect-neon-schema.cjs",
+    "inspect-nric-readiness.cjs",
+    "inspect-null-tag-partners.cjs",
+    "inspect-order-item-anomalies.cjs",
+    "inspect-order-item-fks.cjs",
+    "inspect-order-item-indexes.cjs",
+    "inspect-order-item-integrity.cjs",
+    "inspect-order-items.cjs",
+    "inspect-partner-business-mapping.cjs",
+    "inspect-partner-indexes.cjs",
+    "inspect-partner-locations.cjs",
+    "inspect-partner-null-tags.cjs",
+    "inspect-partner-types.cjs",
+    "inspect-smtp-certificate.cjs",
+    "migration-history-backup.json",
+    "neon-schema-inspection.txt",
+    "prisma-schema-preview.sql",
+    "prisma/local-account-fixtures.ts",
+    "prisma/migrations/20261020090000_baseline/migration.sql.backup",
+    "prisma/schema.baseline.prisma",
+    "prisma/schema.email-verification-backup.prisma",
+    "prisma/seed-local-accounts.ts",
+    "test-brevo-smtp.cjs",
+    "verify-data-integrity.cjs",
+    "verify-database-schema.cjs",
+    "verify-migration-history.cjs"
+  ],
+  "dependencies": [
+    {
+      "from": "e2e/gnosis-preview/main.tsx",
+      "to": "src/components/clinic/gnosis-page2-preview.tsx"
+    },
+    {
+      "from": "e2e/gnosis-preview/preview.spec.ts",
+      "to": "src/lib/gnosis-page2-preview.ts"
+    },
+    {
+      "from": "e2e/requisition-ui/local-health-fixture.spec.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "e2e/requisition-ui/main.tsx",
+      "to": "src/components/clinic/appointment-content.tsx"
+    },
+    {
+      "from": "e2e/requisition-ui/main.tsx",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "e2e/requisition-ui/main.tsx",
+      "to": "src/components/clinic/appointments.tsx"
+    },
+    {
+      "from": "e2e/requisition-ui/main.tsx",
+      "to": "src/app/globals.css"
+    },
+    {
+      "from": "e2e/requisition-ui/mock-patient.spec.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "e2e/requisition-ui/page2-integrated.spec.ts",
+      "to": "src/lib/gnosis-draft-fields.ts"
+    },
+    {
+      "from": "e2e/requisition-ui/page2-integrated.spec.ts",
+      "to": "src/lib/laboratory-requisition-draft-data.ts"
+    },
+    {
+      "from": "e2e/requisition-ui/page2-integrated.spec.ts",
+      "to": "src/lib/laboratory-requisition-draft-data.ts"
+    },
+    {
+      "from": "e2e/requisition-ui/page2-integrated.spec.ts",
+      "to": "src/lib/requisition-versioning.ts"
+    },
+    {
+      "from": "scripts/local-frpe04-health-fixture.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "scripts/local-frpe04-health-fixture.ts",
+      "to": "src/lib/local-health-fixture-plan.server.ts"
+    },
+    {
+      "from": "scripts/local-frpe04-health-fixture.ts",
+      "to": "src/lib/local-health-fixture-store.server.ts"
+    },
+    {
+      "from": "scripts/local-frpe04-health-fixture.ts",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/analytics/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/analytics/page.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/analytics/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/analytics/page.tsx",
+      "to": "src/components/analytics/admin-analytics-charts.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/[id]/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/[id]/page.tsx",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/[id]/page.tsx",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/[id]/page.tsx",
+      "to": "src/components/blood-tests/package-editor.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/[id]/page.tsx",
+      "to": "src/components/blood-tests/participation-editor.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/[id]/page.tsx",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/configure/[slot]/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/configure/[slot]/page.tsx",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/configure/[slot]/page.tsx",
+      "to": "src/components/blood-tests/package-editor.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/configure/[slot]/page.tsx",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/page.tsx",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/page.tsx",
+      "to": "src/lib/approved-blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/blood-test-packages/page.tsx",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/[id]/page.tsx",
+      "to": "src/components/checkout/payment-reference.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/[id]/page.tsx",
+      "to": "src/components/checkout/order-address.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/[id]/page.tsx",
+      "to": "src/components/checkout/order-history.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/[id]/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/[id]/page.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/[id]/page.tsx",
+      "to": "src/components/ui/badge.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/[id]/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/page.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/page.tsx",
+      "to": "src/components/ui/badge.tsx"
+    },
+    {
+      "from": "src/app/(admin)/admin/orders/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/payments/page.tsx",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/payments/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(admin)/admin/payments/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(customer)/cart/page.tsx",
+      "to": "src/store/cart-store.ts"
+    },
+    {
+      "from": "src/app/(customer)/cart/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(customer)/cart/page.tsx",
+      "to": "src/components/ui/button.tsx"
+    },
+    {
+      "from": "src/app/(customer)/cart/page.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/app/(customer)/cart/page.tsx",
+      "to": "src/components/checkout/delivery-address-selector.tsx"
+    },
+    {
+      "from": "src/app/(customer)/checkout/result/page.tsx",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/(customer)/checkout/result/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(customer)/orders/[id]/page.tsx",
+      "to": "src/components/checkout/payment-reference.tsx"
+    },
+    {
+      "from": "src/app/(customer)/orders/[id]/page.tsx",
+      "to": "src/components/checkout/order-address.tsx"
+    },
+    {
+      "from": "src/app/(customer)/orders/[id]/page.tsx",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/(customer)/orders/[id]/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(customer)/orders/[id]/page.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/app/(customer)/orders/[id]/page.tsx",
+      "to": "src/components/ui/badge.tsx"
+    },
+    {
+      "from": "src/app/(customer)/orders/[id]/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(customer)/orders/[id]/page.tsx",
+      "to": "src/lib/active-partner.ts"
+    },
+    {
+      "from": "src/app/(customer)/orders/page.tsx",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/(customer)/orders/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(customer)/orders/page.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/app/(customer)/orders/page.tsx",
+      "to": "src/components/ui/badge.tsx"
+    },
+    {
+      "from": "src/app/(customer)/orders/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(customer)/payments/page.tsx",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/(customer)/payments/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(customer)/payments/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(partner)/layout.tsx",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/(partner)/layout.tsx",
+      "to": "src/lib/active-partner.ts"
+    },
+    {
+      "from": "src/app/(partner)/layout.tsx",
+      "to": "src/components/layout/partner-sidebar.tsx"
+    },
+    {
+      "from": "src/app/(partner)/layout.tsx",
+      "to": "src/components/layout/partner-view-guard.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/appointments/[id]/page.tsx",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/appointments/[id]/page.tsx",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/appointments/[id]/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/appointments/[id]/page.tsx",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/appointments/[id]/page.tsx",
+      "to": "src/lib/local-health-fixture-clinic.server.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/appointments/[id]/page.tsx",
+      "to": "src/components/clinic/appointment-content.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/blood-test-packages/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/blood-test-packages/page.tsx",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/blood-test-packages/page.tsx",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/blood-test-packages/page.tsx",
+      "to": "src/components/blood-tests/participation-editor.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/blood-test-packages/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/local-health-fixture/page.tsx",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/local-health-fixture/page.tsx",
+      "to": "src/components/clinic/local-health-fixture-control.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/[id]/page.tsx",
+      "to": "src/components/checkout/payment-reference.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/[id]/page.tsx",
+      "to": "src/components/checkout/order-address.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/[id]/page.tsx",
+      "to": "src/components/checkout/order-history.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/[id]/page.tsx",
+      "to": "src/lib/payments/order-transitions.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/[id]/page.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/[id]/page.tsx",
+      "to": "src/components/ui/button.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/[id]/page.tsx",
+      "to": "src/components/ui/select.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/[id]/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/[id]/page.tsx",
+      "to": "src/components/ui/toaster.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/page.tsx",
+      "to": "src/lib/active-partner.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/page.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/page.tsx",
+      "to": "src/components/ui/badge.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/orders/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/page.tsx",
+      "to": "src/lib/active-partner.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/page.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(partner)/partner-dashboard/page.tsx",
+      "to": "src/components/clinic/appointments.tsx"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/[id]/clinics/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/[id]/clinics/page.tsx",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/[id]/clinics/page.tsx",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/[id]/clinics/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/[id]/confirm/page.tsx",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/[id]/confirm/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/[id]/confirm/page.tsx",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/[id]/confirm/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/[id]/confirm/page.tsx",
+      "to": "src/components/blood-tests/booking-payment-button.tsx"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/[id]/confirm/page.tsx",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/page.tsx",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/page.tsx",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/page.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/(public)/blood-tests/page.tsx",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/api/addresses/[id]/route.test.ts",
+      "to": "src/app/api/addresses/[id]/route.ts"
+    },
+    {
+      "from": "src/app/api/addresses/[id]/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/addresses/[id]/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/addresses/[id]/route.ts",
+      "to": "src/lib/customer-addresses.ts"
+    },
+    {
+      "from": "src/app/api/addresses/route.test.ts",
+      "to": "src/app/api/addresses/route.ts"
+    },
+    {
+      "from": "src/app/api/addresses/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/addresses/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/clinics/route.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/clinics/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/editing.test.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/editing.test.ts",
+      "to": "src/app/api/admin/blood-test-packages/[id]/route.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/editing.test.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/review/route.test.ts",
+      "to": "src/app/api/admin/blood-test-packages/[id]/review/route.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/review/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/[id]/route.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/route.test.ts",
+      "to": "src/app/api/admin/blood-test-packages/route.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/route.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/admin/blood-test-packages/route.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/api/catalogue-ownership.test.ts",
+      "to": "src/app/api/products/route.ts"
+    },
+    {
+      "from": "src/app/api/catalogue-ownership.test.ts",
+      "to": "src/app/api/services/route.ts"
+    },
+    {
+      "from": "src/app/api/checkout/session/route.test.ts",
+      "to": "src/app/api/checkout/session/route.ts"
+    },
+    {
+      "from": "src/app/api/checkout/session/route.test.ts",
+      "to": "src/lib/payments/quote.ts"
+    },
+    {
+      "from": "src/app/api/checkout/session/route.test.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/api/checkout/session/route.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/checkout/session/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/checkout/session/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/checkout/session/route.ts",
+      "to": "src/lib/payments/quote.ts"
+    },
+    {
+      "from": "src/app/api/checkout/session/route.ts",
+      "to": "src/lib/payments/provider.ts"
+    },
+    {
+      "from": "src/app/api/checkout/session/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/checkout/verify/fixture.test.ts",
+      "to": "src/app/api/checkout/verify/route.ts"
+    },
+    {
+      "from": "src/app/api/checkout/verify/route.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/checkout/verify/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/checkout/verify/route.ts",
+      "to": "src/lib/stripe.ts"
+    },
+    {
+      "from": "src/app/api/checkout/verify/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/editing.test.ts",
+      "to": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/editing.test.ts",
+      "to": "src/lib/laboratory-requisition-template.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.test.ts",
+      "to": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "to": "src/lib/clinic-appointments.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "to": "src/lib/laboratory-requisition-snapshot.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "to": "src/lib/laboratory-requisition-template.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "to": "src/lib/laboratory-requisition-draft-data.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "to": "src/lib/requisition-versioning.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.test.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.test.ts",
+      "to": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts",
+      "to": "src/lib/clinic-appointments.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts",
+      "to": "src/lib/laboratory-requisition-draft-data.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts",
+      "to": "src/lib/laboratory-requisition-template.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/requisitions/route.test.ts",
+      "to": "src/app/api/clinic/appointments/[id]/requisitions/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/requisitions/route.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/requisitions/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/requisitions/route.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/requisitions/route.ts",
+      "to": "src/lib/clinic-appointments.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/requisitions/route.ts",
+      "to": "src/lib/laboratory-requisition-snapshot.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/requisitions/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/route.ts",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/route.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/route.ts",
+      "to": "src/lib/local-health-fixture-clinic.server.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/route.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/[id]/route.ts",
+      "to": "src/lib/clinic-appointments.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/fixture-denial.test.ts",
+      "to": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/fixture-denial.test.ts",
+      "to": "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/fixture-denial.test.ts",
+      "to": "src/app/api/clinic/appointments/[id]/requisitions/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/fixture-denial.test.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/route.test.ts",
+      "to": "src/app/api/clinic/appointments/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/route.test.ts",
+      "to": "src/app/api/clinic/appointments/[id]/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/route.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/route.ts",
+      "to": "src/lib/local-health-fixture-clinic.server.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/clinic/appointments/route.ts",
+      "to": "src/lib/clinic-appointments.ts"
+    },
+    {
+      "from": "src/app/api/clinic/blood-test-packages/[id]/route.test.ts",
+      "to": "src/app/api/clinic/blood-test-packages/[id]/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/blood-test-packages/[id]/route.test.ts",
+      "to": "src/app/api/admin/blood-test-packages/[id]/clinics/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/blood-test-packages/[id]/route.test.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/api/clinic/blood-test-packages/[id]/route.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/clinic/blood-test-packages/[id]/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/clinic/blood-test-packages/route.test.ts",
+      "to": "src/app/api/clinic/blood-test-packages/route.ts"
+    },
+    {
+      "from": "src/app/api/clinic/blood-test-packages/route.test.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/app/api/clinic/blood-test-packages/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/clinic/blood-test-packages/route.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/clinic/blood-test-packages/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/local/health-fixture/route.test.ts",
+      "to": "src/app/api/local/health-fixture/route.ts"
+    },
+    {
+      "from": "src/app/api/local/health-fixture/route.test.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/local/health-fixture/route.test.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/local/health-fixture/route.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/app/api/local/health-fixture/route.ts",
+      "to": "src/lib/catalogue-api.ts"
+    },
+    {
+      "from": "src/app/api/local/health-fixture/route.ts",
+      "to": "src/lib/clinic-appointments.ts"
+    },
+    {
+      "from": "src/app/api/local/health-fixture/route.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/local/health-fixture/route.ts",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/app/api/local/health-fixture/route.ts",
+      "to": "src/lib/local-health-fixture-plan.server.ts"
+    },
+    {
+      "from": "src/app/api/local/health-fixture/route.ts",
+      "to": "src/lib/local-health-fixture-store.server.ts"
+    },
+    {
+      "from": "src/app/api/orders/[id]/route.test.ts",
+      "to": "src/app/api/orders/[id]/route.ts"
+    },
+    {
+      "from": "src/app/api/orders/[id]/route.ts",
+      "to": "src/lib/payments/order-transitions.ts"
+    },
+    {
+      "from": "src/app/api/orders/[id]/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/orders/[id]/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/orders/[id]/route.ts",
+      "to": "src/lib/active-partner.ts"
+    },
+    {
+      "from": "src/app/api/orders/route.test.ts",
+      "to": "src/app/api/orders/route.ts"
+    },
+    {
+      "from": "src/app/api/orders/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/orders/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/orders/route.ts",
+      "to": "src/lib/active-partner.ts"
+    },
+    {
+      "from": "src/app/api/partner/active/route.test.ts",
+      "to": "src/app/api/partner/active/route.ts"
+    },
+    {
+      "from": "src/app/api/partner/active/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/partner/active/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/partner/active/route.ts",
+      "to": "src/lib/active-partner.ts"
+    },
+    {
+      "from": "src/app/api/partner/active/route.ts",
+      "to": "src/lib/active-partner.ts"
+    },
+    {
+      "from": "src/app/api/payments/[id]/route.test.ts",
+      "to": "src/app/api/payments/[id]/route.ts"
+    },
+    {
+      "from": "src/app/api/payments/[id]/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/payments/[id]/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/products/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/products/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/products/route.ts",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/api/services/route.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/app/api/services/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/services/route.ts",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/api/webhooks/ambank/route.ts",
+      "to": "src/lib/payments/ambank.ts"
+    },
+    {
+      "from": "src/app/api/webhooks/stripe/route.test.ts",
+      "to": "src/app/api/webhooks/stripe/route.ts"
+    },
+    {
+      "from": "src/app/api/webhooks/stripe/route.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/app/api/webhooks/stripe/route.ts",
+      "to": "src/lib/stripe.ts"
+    },
+    {
+      "from": "src/app/api/webhooks/stripe/route.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/app/api/webhooks/stripe/route.ts",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/app/api/webhooks/stripe/route.ts",
+      "to": "src/lib/payment-refund.ts"
+    },
+    {
+      "from": "src/app/api/webhooks/stripe/route.ts",
+      "to": "src/lib/payment-recovery.ts"
+    },
+    {
+      "from": "src/components/blood-tests/booking-payment-button.tsx",
+      "to": "src/components/ui/button.tsx"
+    },
+    {
+      "from": "src/components/blood-tests/package-editor.tsx",
+      "to": "src/components/ui/input.tsx"
+    },
+    {
+      "from": "src/components/blood-tests/package-editor.tsx",
+      "to": "src/components/ui/button.tsx"
+    },
+    {
+      "from": "src/components/blood-tests/package-editor.tsx",
+      "to": "src/lib/approved-blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/components/blood-tests/package-editor.tsx",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/components/blood-tests/participation-editor.tsx",
+      "to": "src/components/ui/button.tsx"
+    },
+    {
+      "from": "src/components/checkout/checkout-success-content.tsx",
+      "to": "src/store/cart-store.ts"
+    },
+    {
+      "from": "src/components/checkout/checkout-success-content.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/components/checkout/checkout-success-content.tsx",
+      "to": "src/components/ui/button.tsx"
+    },
+    {
+      "from": "src/components/checkout/checkout-success-content.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/components/checkout/delivery-address-selector.tsx",
+      "to": "src/components/ui/button.tsx"
+    },
+    {
+      "from": "src/components/checkout/delivery-address-selector.tsx",
+      "to": "src/components/ui/input.tsx"
+    },
+    {
+      "from": "src/components/checkout/delivery-address-selector.tsx",
+      "to": "src/lib/address-selection.ts"
+    },
+    {
+      "from": "src/components/clinic/appointment-content.tsx",
+      "to": "src/components/clinic/health-form.tsx"
+    },
+    {
+      "from": "src/components/clinic/appointment-content.tsx",
+      "to": "src/components/clinic/requisition-drafts.tsx"
+    },
+    {
+      "from": "src/components/clinic/appointment-content.tsx",
+      "to": "src/components/clinic/coordinated-review.tsx"
+    },
+    {
+      "from": "src/components/clinic/appointments.tsx",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/components/clinic/coordinated-review.tsx",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/components/clinic/coordinated-review.tsx",
+      "to": "src/components/clinic/review-state.ts"
+    },
+    {
+      "from": "src/components/clinic/coordinated-review.tsx",
+      "to": "src/components/clinic/gnosis-draft-editor.tsx"
+    },
+    {
+      "from": "src/components/clinic/coordinated-review.tsx",
+      "to": "src/lib/partner-view.ts"
+    },
+    {
+      "from": "src/components/clinic/gnosis-draft-editor.tsx",
+      "to": "src/lib/gnosis-draft-fields.ts"
+    },
+    {
+      "from": "src/components/clinic/gnosis-draft-editor.tsx",
+      "to": "src/components/clinic/requisition-draft-state.ts"
+    },
+    {
+      "from": "src/components/clinic/gnosis-page2-preview.tsx",
+      "to": "src/lib/gnosis-preview-drafts.ts"
+    },
+    {
+      "from": "src/components/clinic/gnosis-page2-preview.tsx",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/components/clinic/gnosis-page2-preview.tsx",
+      "to": "src/lib/gnosis-page2-preview.ts"
+    },
+    {
+      "from": "src/components/clinic/gnosis-page2-preview.tsx",
+      "to": "src/components/clinic/gnosis-page2-preview.css"
+    },
+    {
+      "from": "src/components/clinic/health-form-state.test.ts",
+      "to": "src/components/clinic/health-form-state.ts"
+    },
+    {
+      "from": "src/components/clinic/health-form-state.test.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/components/clinic/health-form-state.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/components/clinic/health-form-state.ts",
+      "to": "src/components/clinic/appointments.tsx"
+    },
+    {
+      "from": "src/components/clinic/health-form.tsx",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/components/clinic/health-form.tsx",
+      "to": "src/components/clinic/appointments.tsx"
+    },
+    {
+      "from": "src/components/clinic/health-form.tsx",
+      "to": "src/components/clinic/coordinated-review.tsx"
+    },
+    {
+      "from": "src/components/clinic/health-form.tsx",
+      "to": "src/components/clinic/health-form-state.ts"
+    },
+    {
+      "from": "src/components/clinic/local-health-fixture-control.tsx",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/components/clinic/requisition-draft-document.tsx",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/components/clinic/requisition-draft-document.tsx",
+      "to": "src/lib/gnosis-page2-preview.ts"
+    },
+    {
+      "from": "src/components/clinic/requisition-draft-document.tsx",
+      "to": "src/components/clinic/gnosis-draft-editor.tsx"
+    },
+    {
+      "from": "src/components/clinic/requisition-draft-document.tsx",
+      "to": "src/components/clinic/requisition-draft-state.ts"
+    },
+    {
+      "from": "src/components/clinic/requisition-draft-document.tsx",
+      "to": "src/components/clinic/coordinated-review.tsx"
+    },
+    {
+      "from": "src/components/clinic/requisition-draft-document.tsx",
+      "to": "src/components/clinic/requisition-draft-document.css"
+    },
+    {
+      "from": "src/components/clinic/requisition-draft-state.ts",
+      "to": "src/lib/laboratory-requisition-draft-data.ts"
+    },
+    {
+      "from": "src/components/clinic/requisition-drafts.test.ts",
+      "to": "src/components/clinic/requisition-draft-state.ts"
+    },
+    {
+      "from": "src/components/clinic/requisition-drafts.test.ts",
+      "to": "src/components/clinic/requisition-drafts.tsx"
+    },
+    {
+      "from": "src/components/clinic/requisition-drafts.test.ts",
+      "to": "src/app/(partner)/partner-dashboard/appointments/[id]/page.tsx"
+    },
+    {
+      "from": "src/components/clinic/requisition-drafts.tsx",
+      "to": "src/components/clinic/coordinated-review.tsx"
+    },
+    {
+      "from": "src/components/clinic/requisition-drafts.tsx",
+      "to": "src/components/clinic/requisition-draft-state.ts"
+    },
+    {
+      "from": "src/components/clinic/requisition-drafts.tsx",
+      "to": "src/components/clinic/gnosis-draft-editor.tsx"
+    },
+    {
+      "from": "src/components/clinic/requisition-drafts.tsx",
+      "to": "src/components/clinic/requisition-draft-document.tsx"
+    },
+    {
+      "from": "src/components/clinic/review-state.test.ts",
+      "to": "src/components/clinic/review-state.ts"
+    },
+    {
+      "from": "src/components/clinic/review-state.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/components/layout/partner-sidebar.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/components/layout/partner-sidebar.tsx",
+      "to": "src/components/layout/firxt-logo.tsx"
+    },
+    {
+      "from": "src/components/layout/partner-sidebar.tsx",
+      "to": "src/lib/partner-view.ts"
+    },
+    {
+      "from": "src/components/layout/partner-view-guard.tsx",
+      "to": "src/lib/partner-view.ts"
+    },
+    {
+      "from": "src/lib/active-partner.test.ts",
+      "to": "src/lib/active-partner.ts"
+    },
+    {
+      "from": "src/lib/address-selection.test.ts",
+      "to": "src/lib/address-selection.ts"
+    },
+    {
+      "from": "src/lib/appointment-health.test.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/lib/approved-blood-test-catalogue.test.ts",
+      "to": "src/lib/approved-blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/lib/approved-blood-test-catalogue.test.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/lib/approved-blood-test-catalogue.test.ts",
+      "to": "src/lib/payments/quote.ts"
+    },
+    {
+      "from": "src/lib/approved-blood-test-catalogue.test.ts",
+      "to": "src/lib/catalogue-configuration.ts"
+    },
+    {
+      "from": "src/lib/approved-blood-test-catalogue.test.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/lib/auth.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/auth.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/lib/blood-test-catalogue.test.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/lib/blood-test-catalogue.test.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/lib/blood-test-catalogue.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/lib/blood-test-catalogue.ts",
+      "to": "src/lib/approved-blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/lib/blood-test-catalogue.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/lib/catalogue-api.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/lib/catalogue-api.ts",
+      "to": "src/lib/active-partner.ts"
+    },
+    {
+      "from": "src/lib/catalogue-api.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/lib/catalogue-api.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/lib/catalogue-configuration.test.ts",
+      "to": "src/lib/catalogue-configuration.ts"
+    },
+    {
+      "from": "src/lib/catalogue-configuration.test.ts",
+      "to": "src/lib/approved-blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/lib/catalogue-configuration.test.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/lib/catalogue-configuration.test.ts",
+      "to": "src/lib/catalogue-legacy-baseline.ts"
+    },
+    {
+      "from": "src/lib/catalogue-configuration.test.ts",
+      "to": "src/lib/catalogue-legacy-baseline.ts"
+    },
+    {
+      "from": "src/lib/catalogue-configuration.ts",
+      "to": "src/lib/approved-blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/lib/catalogue-configuration.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/lib/catalogue-configuration.ts",
+      "to": "src/lib/catalogue-legacy-baseline.ts"
+    },
+    {
+      "from": "src/lib/catalogue-readiness.test.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/lib/catalogue-readiness.ts",
+      "to": "src/lib/approved-blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/lib/clinic-appointments.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/clinic-appointments.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/lib/clinic-appointments.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/lib/clinic-dashboard.test.ts",
+      "to": "src/app/(partner)/partner-dashboard/page.tsx"
+    },
+    {
+      "from": "src/lib/delete-user.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/delete-user.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/lib/fixture-auth-adapter.test.ts",
+      "to": "src/lib/fixture-prisma-policy.server.ts"
+    },
+    {
+      "from": "src/lib/fixture-auth-adapter.test.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/fixture-clinic-scope.test.ts",
+      "to": "src/lib/fixture-prisma-policy.server.ts"
+    },
+    {
+      "from": "src/lib/fixture-clinic-scope.test.ts",
+      "to": "src/lib/fixture-prisma-policy.server.ts"
+    },
+    {
+      "from": "src/lib/fixture-prisma-policy.server.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/fixture-prisma-policy.server.ts",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/lib/fixture-prisma-policy.test.ts",
+      "to": "src/lib/fixture-prisma-policy.server.ts"
+    },
+    {
+      "from": "src/lib/fixture-prisma-policy.test.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/fixture-recovery-context.server.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/fixture-recovery-context.test.ts",
+      "to": "src/lib/payment-recovery-claim.ts"
+    },
+    {
+      "from": "src/lib/fixture-recovery-context.test.ts",
+      "to": "src/lib/payment-recovery-claim-ownership.ts"
+    },
+    {
+      "from": "src/lib/fixture-recovery-context.test.ts",
+      "to": "src/lib/fixture-recovery-context.server.ts"
+    },
+    {
+      "from": "src/lib/gnosis-draft-fields.ts",
+      "to": "src/lib/gnosis-page2-inventory.json"
+    },
+    {
+      "from": "src/lib/gnosis-page2-preview.test.ts",
+      "to": "src/lib/gnosis-page2-preview.ts"
+    },
+    {
+      "from": "src/lib/gnosis-page2-preview.ts",
+      "to": "src/lib/gnosis-page2-inventory.json"
+    },
+    {
+      "from": "src/lib/gnosis-preview-drafts.test.ts",
+      "to": "src/lib/gnosis-page2-preview.ts"
+    },
+    {
+      "from": "src/lib/gnosis-preview-drafts.test.ts",
+      "to": "src/lib/gnosis-preview-drafts.ts"
+    },
+    {
+      "from": "src/lib/gnosis-preview-drafts.ts",
+      "to": "src/lib/gnosis-page2-preview.ts"
+    },
+    {
+      "from": "src/lib/laboratory-requisition-draft-data.ts",
+      "to": "src/lib/laboratory-requisition-snapshot.ts"
+    },
+    {
+      "from": "src/lib/laboratory-requisition-draft-data.ts",
+      "to": "src/lib/gnosis-draft-fields.ts"
+    },
+    {
+      "from": "src/lib/laboratory-requisition-snapshot.test.ts",
+      "to": "src/lib/laboratory-requisition-snapshot.ts"
+    },
+    {
+      "from": "src/lib/laboratory-requisition-template.test.ts",
+      "to": "src/lib/laboratory-requisition-template.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-clinic.server.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-clinic.server.ts",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-clinic.server.ts",
+      "to": "src/lib/fixture-prisma-policy.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-clinic.server.ts",
+      "to": "src/lib/local-health-fixture-plan.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-clinic.server.ts",
+      "to": "src/lib/local-health-fixture-store.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-manifest.test.ts",
+      "to": "src/lib/local-health-fixture-plan.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-manifest.test.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-manifest.test.ts",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-plan.server.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-plan.server.ts",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-preparation.test.ts",
+      "to": "scripts/local-frpe04-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-preparation.test.ts",
+      "to": "src/lib/local-health-fixture-plan.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-preparation.test.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-runtime.server.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-store.server.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-store.server.ts",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-store.server.ts",
+      "to": "src/lib/local-health-fixture-plan.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture-store.server.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture.test.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture.test.ts",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture.test.ts",
+      "to": "src/lib/local-health-fixture-plan.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture.test.ts",
+      "to": "src/lib/fixture-prisma-policy.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture.test.ts",
+      "to": "src/lib/local-health-fixture-store.server.ts"
+    },
+    {
+      "from": "src/lib/local-health-fixture.test.ts",
+      "to": "src/lib/payments/order-transitions.ts"
+    },
+    {
+      "from": "src/lib/partner-view.test.ts",
+      "to": "src/lib/partner-view.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery-claim-ownership.ts",
+      "to": "src/lib/fixture-recovery-context.server.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery-claim-ownership.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery-claim-ownership.ts",
+      "to": "src/lib/payment-recovery-claim.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery-claim.ts",
+      "to": "src/lib/fixture-recovery-context.server.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery-claim.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery.test.ts",
+      "to": "src/lib/payment-recovery.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery.ts",
+      "to": "src/lib/fixture-recovery-context.server.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery.ts",
+      "to": "src/lib/stripe.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery.ts",
+      "to": "src/lib/payment-recovery-claim.ts"
+    },
+    {
+      "from": "src/lib/payment-recovery.ts",
+      "to": "src/lib/payment-recovery-claim-ownership.ts"
+    },
+    {
+      "from": "src/lib/payments/ambank.test.ts",
+      "to": "src/lib/payments/ambank.ts"
+    },
+    {
+      "from": "src/lib/payments/ambank.test.ts",
+      "to": "src/app/api/webhooks/ambank/route.ts"
+    },
+    {
+      "from": "src/lib/payments/ambank.ts",
+      "to": "src/lib/payments/provider.ts"
+    },
+    {
+      "from": "src/lib/payments/order-transitions.test.ts",
+      "to": "src/lib/payments/order-transitions.ts"
+    },
+    {
+      "from": "src/lib/payments/quote.ts",
+      "to": "src/lib/local-health-fixture.ts"
+    },
+    {
+      "from": "src/lib/payments/quote.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/lib/payments/quote.ts",
+      "to": "src/lib/catalogue-readiness.ts"
+    },
+    {
+      "from": "src/lib/payments/quote.ts",
+      "to": "src/lib/blood-test-catalogue.ts"
+    },
+    {
+      "from": "src/lib/prisma.ts",
+      "to": "src/lib/local-health-fixture-runtime.server.ts"
+    },
+    {
+      "from": "src/lib/prisma.ts",
+      "to": "src/lib/fixture-prisma-policy.server.ts"
+    },
+    {
+      "from": "src/lib/requisition-readiness.test.ts",
+      "to": "src/lib/requisition-readiness.server.ts"
+    },
+    {
+      "from": "src/lib/requisition-versioning.test.ts",
+      "to": "src/lib/gnosis-draft-fields.ts"
+    },
+    {
+      "from": "src/lib/requisition-versioning.test.ts",
+      "to": "src/lib/laboratory-requisition-draft-data.ts"
+    },
+    {
+      "from": "src/lib/requisition-versioning.test.ts",
+      "to": "src/lib/requisition-versioning.ts"
+    },
+    {
+      "from": "src/lib/requisition-versioning.ts",
+      "to": "src/lib/laboratory-requisition-draft-data.ts"
+    },
+    {
+      "from": "src/lib/review-snapshot.server.ts",
+      "to": "src/lib/appointment-health.ts"
+    },
+    {
+      "from": "src/lib/review-snapshot.server.ts",
+      "to": "src/lib/laboratory-requisition-draft-data.ts"
+    },
+    {
+      "from": "src/lib/review-snapshot.server.ts",
+      "to": "src/lib/laboratory-requisition-template.ts"
+    },
+    {
+      "from": "src/lib/review-snapshot.server.ts",
+      "to": "src/lib/review-canonical.server.ts"
+    },
+    {
+      "from": "src/lib/review-snapshot.test.ts",
+      "to": "src/lib/review-canonical.server.ts"
+    },
+    {
+      "from": "src/lib/review-snapshot.test.ts",
+      "to": "src/lib/review-snapshot.server.ts"
+    },
+    {
+      "from": "src/lib/review-snapshot.test.ts",
+      "to": "src/lib/laboratory-requisition-template.ts"
+    },
+    {
+      "from": "src/lib/review-snapshot.test.ts",
+      "to": "src/lib/requisition-readiness.server.ts"
+    },
+    {
+      "from": "src/store/cart-store.test.ts",
+      "to": "src/store/cart-store.ts"
+    },
+    {
+      "from": "vitest.catalogue-offline.config.ts",
+      "to": "vitest.config.ts"
+    },
+    {
+      "from": "src/components/ui/card.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/components/analytics/admin-analytics-charts.tsx",
+      "to": "src/components/ui/card.tsx"
+    },
+    {
+      "from": "src/components/analytics/admin-analytics-charts.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/components/ui/badge.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/components/ui/button.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/lib/active-partner.ts",
+      "to": "src/lib/auth.ts"
+    },
+    {
+      "from": "src/lib/active-partner.ts",
+      "to": "src/lib/prisma.ts"
+    },
+    {
+      "from": "src/components/ui/select.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/components/ui/toaster.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/components/ui/input.tsx",
+      "to": "src/lib/utils.ts"
+    },
+    {
+      "from": "src/components/layout/firxt-logo.tsx",
+      "to": "src/lib/utils.ts"
+    }
+  ],
+  "dynamicDependencies": [
+    {
+      "consumer": "appointment dashboard/detail",
+      "paths": [
+        "src/app/api/clinic/appointments/route.ts",
+        "src/app/api/clinic/appointments/[id]/route.ts",
+        "src/app/api/clinic/appointments/[id]/requisitions/route.ts",
+        "src/app/api/clinic/appointments/[id]/items/[orderItemId]/requisition/route.ts",
+        "src/app/api/clinic/appointments/[id]/items/[orderItemId]/review/route.ts",
+        "src/app/api/partner/active/route.ts"
+      ]
+    },
+    {
+      "consumer": "fixture controls/SQL integrity",
+      "paths": [
+        "src/app/api/local/health-fixture/route.ts",
+        "scripts/local-frpe04-health-fixture.ts",
+        "scripts/local.cjs",
+        "prisma/schema.prisma",
+        "prisma/migrations/20261216090000_local_health_fixture/migration.sql"
+      ]
+    },
+    {
+      "consumer": "checkout client contract/containment",
+      "paths": [
+        "src/app/api/checkout/session/route.ts",
+        "src/app/api/checkout/verify/route.ts",
+        "src/app/api/webhooks/stripe/route.ts",
+        "src/app/api/payments/[id]/route.ts",
+        "src/app/api/addresses/route.ts",
+        "src/app/api/addresses/[id]/route.ts"
+      ]
+    },
+    {
+      "consumer": "template and print assets",
+      "paths": [
+        "public/templates/gnosis/FR-PE04-Rev05.pdf",
+        "public/templates/gnosis/FR-PE04-Rev05-reference.png",
+        "src/lib/gnosis-page2-inventory.json",
+        "e2e/gnosis-preview/template.png"
+      ]
+    }
+  ],
+  "migration": {
+    "path": "prisma/migrations/20261020090000_baseline/migration.sql",
+    "headSha256": "7bae7717dc31f8afa506420aab61afb51d7071ec8b9f2453052d80473b313c24",
+    "workingSha256": "dba0e3101940806d0e6bf0a92057b2176e51a6dd9cdb2d24e70545fe112a0045",
+    "backupSha256": "8387971a4e8837422827d4cd39f62425a5adcf23bf8581c4f9c1fdb999637be0",
+    "headBom": true,
+    "workingBom": false,
+    "backupBom": true,
+    "sameSqlAfterBomAndLineEndings": true,
+    "backupSameAsHead": true,
+    "phase8BaselineContainsWorkingHash": true,
+    "history": "f4296bc 2026-10-22 17:14:38 +0800 Implement payment recovery and refund handling",
+    "disposition": "Exclude local byte edit. Candidate retains HEAD. Resolve deployed checksum compatibility separately before migration execution."
+  },
+  "validation": {
+    "unit": "59 files / 1717 passed; final complete offline selection",
+    "typescript": "PASS",
+    "lint": "178 files PASS",
+    "schema": "offline validate PASS, native exit 0",
+    "browser": "12 passed / 0 failed, 2.7m; unchanged normal 45-second configuration",
+    "database": "NOT RUN",
+    "pdf": "PASS: 2 pages, approved hash unchanged, source pixel delta 0",
+    "whitespace": "213 candidate text files checked; existing migration EOF blank line retained to preserve checksum"
+  },
+  "limitations": [
+    "Shared installed node_modules/generated Prisma client; no clean dependency installation",
+    "Historical .env contains a non-placeholder Neon database password; rotation/revocation evidence and publication policy remain required",
+    "Baseline byte compatibility remains unresolved for migration execution; candidate retains HEAD and working edit remains untouched",
+    "No real ordinary-appointment acceptance; requires legitimate eligible appointment and separately authorized draft writes"
+  ]
+}
