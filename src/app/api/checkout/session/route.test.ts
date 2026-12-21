@@ -1,398 +1,267 @@
-
-import { beforeEach, describe, expect, it, vi } from "vitest";
-
-const mocks = vi.hoisted(() => ({
-  getServerSession: vi.fn(),
-  partnerFindUnique: vi.fn(),
-  bloodTestPackageFindUnique: vi.fn(),
-  clinicPackageFindUnique: vi.fn(),
-  stripeCheckoutCreate: vi.fn(),
+import { beforeEach, expect, it, vi } from "vitest";
+const m = vi.hoisted(() => ({
+  session: vi.fn(),
+  pkg: vi.fn(),
+  offer: vi.fn(),
+  product: vi.fn(),
+  service: vi.fn(),
+  attempt: vi.fn(),
+  address: vi.fn(),
 }));
-
-vi.mock("next-auth", () => ({
-  getServerSession: mocks.getServerSession,
-}));
-
-vi.mock("@/lib/auth", () => ({
-  authOptions: {},
-}));
-
+vi.mock("next-auth", () => ({ getServerSession: m.session }));
+vi.mock("@/lib/auth", () => ({ authOptions: {} }));
 vi.mock("@/lib/prisma", () => ({
   prisma: {
-    partner: {
-      findUnique: mocks.partnerFindUnique,
-    },
-    bloodTestPackage: {
-      findUnique: mocks.bloodTestPackageFindUnique,
-    },
-    clinicPackage: {
-      findUnique: mocks.clinicPackageFindUnique,
-    },
+    bloodTestPackage: { findFirst: m.pkg },
+    clinicPackage: { findFirst: m.offer },
+    product: { findUnique: m.product },
+    service: { findUnique: m.service },
+    paymentAttempt: { upsert: m.attempt },
+    address: { findFirst: m.address },
   },
 }));
-
-vi.mock("@/lib/stripe", () => ({
-  stripe: {
-    checkout: {
-      sessions: {
-        create: mocks.stripeCheckoutCreate,
-      },
-    },
-  },
-}));
-
 import { POST } from "./route";
-
-const sellingClinic = {
-  id: "clinic_selling_1",
-  type: "CLINIC",
-  status: "APPROVED",
+import { quoteCheckout } from "@/lib/payments/quote";
+import { DEFAULT_CATALOGUE_VERSION } from '@/lib/catalogue-readiness';
+const item = {
+  id: "package",
+  partnerId: "clinic",
+  type: "BLOOD_TEST_PACKAGE",
+  quantity: 1,
 };
-
-const approvedOwnerClinic = {
-  id: "clinic_owner_1",
-  type: "CLINIC",
-  status: "APPROVED",
-};
-
-const sharedPackage = {
-  id: "package_shared_1",
-  name: "Shared Health Screening",
-  price: 8990,
-  isActive: true,
-  approvalStatus: "APPROVED",
-  visibility: "SHARED",
-  ownerPartnerId: approvedOwnerClinic.id,
-  ownerPartner: approvedOwnerClinic,
-};
-
-const clinicOffer = {
-  id: "clinic_offer_1",
-  isAvailable: true,
-  priceOverride: null,
-};
-
-const defaultItems = [
-  {
-    id: sharedPackage.id,
-    type: "BLOOD_TEST_PACKAGE",
-    partnerId: sellingClinic.id,
-    quantity: 1,
-  },
-];
-
-function makeRequest(items = defaultItems) {
-  return new Request("http://localhost/api/checkout/session", {
+it.each(["", "  ", 123, null])("rejects invalid address ID %s", async addressId => {
+  expect((await POST(request({ items: [{ id: "product", type: "PHYSICAL", quantity: 1 }], fulfillmentType: "HOME_DELIVERY", addressId }))).status).toBe(400);
+  expect(m.attempt).not.toHaveBeenCalled();
+});
+function request(body: unknown = { items: [item] }, key = "checkout-key-1") {
+  return new Request("http://localhost", {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      items,
-      fulfillmentType: "IN_STORE_PICKUP",
-    }),
+    headers: { "Idempotency-Key": key },
+    body: JSON.stringify(body),
   });
 }
-
-describe("Checkout API - blood-test packages", () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-
-    mocks.getServerSession.mockResolvedValue({
-      user: {
-        id: "customer_test_1",
-      },
-    });
-
-    mocks.partnerFindUnique.mockResolvedValue(sellingClinic);
-
-    mocks.bloodTestPackageFindUnique.mockResolvedValue(sharedPackage);
-
-    mocks.clinicPackageFindUnique.mockResolvedValue(clinicOffer);
-
-    mocks.stripeCheckoutCreate.mockResolvedValue({
-      url: "https://checkout.stripe.test/session",
-    });
+beforeEach(() => {
+  vi.clearAllMocks();
+  m.session.mockResolvedValue({ user: { id: "customer", role: "CUSTOMER" } });
+  m.pkg.mockResolvedValue({
+    id: "package",
+    name: "TEST",
+    price: 10000,
+    definitionTestLabels: ['Test'],
+    packageTests: [{ labTest: { id: 'test', name: "Test", code: "TEST", isActive: true } }],
   });
-
-  it("allows a shared package when its owner clinic is approved", async () => {
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({
-      url: "https://checkout.stripe.test/session",
-    });
-
-    expect(mocks.stripeCheckoutCreate).toHaveBeenCalledOnce();
+  m.offer.mockResolvedValue({ clinicId: "clinic", priceOverride: 1 });
+  m.attempt.mockImplementation(async ({ create }) => ({
+    ...create,
+    id: "attempt",
+  }));
+  m.product.mockResolvedValue({
+    id: "product",
+    name: "Product",
+    price: 500,
+    stock: 10,
+    isActive: true,
+    partnerId: "clinic",
+    partner: { status: "APPROVED" },
   });
-
-  it("rejects an unauthenticated customer", async () => {
-    mocks.getServerSession.mockResolvedValue(null);
-
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(401);
-    expect(mocks.partnerFindUnique).not.toHaveBeenCalled();
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
+  m.service.mockResolvedValue({
+    id: "service",
+    name: "Service",
+    price: 1000,
+    isActive: true,
+    partnerId: "clinic",
+    partner: { status: "APPROVED" },
   });
-
-  it("rejects an empty cart", async () => {
-    const response = await POST(makeRequest([]));
-
-    expect(response.status).toBe(400);
-    expect(await response.json()).toMatchObject({
-      error: "Cart is empty",
-    });
-
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-  });
-
-  it.each([
-    ["missing clinic", null],
-    ["suspended clinic", { ...sellingClinic, status: "SUSPENDED" }],
-    ["non-clinic partner", { ...sellingClinic, type: "PHARMACY" }],
-  ])("rejects checkout when the selling clinic is a %s", async (_label, clinic) => {
-    mocks.partnerFindUnique.mockResolvedValue(clinic);
-
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(400);
-    expect(await response.json()).toMatchObject({
-      error: "This clinic is unavailable for checkout.",
-    });
-
-    expect(mocks.bloodTestPackageFindUnique).not.toHaveBeenCalled();
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-  });
-
-  it.each([
-    ["missing", null],
-    ["inactive", { ...sharedPackage, isActive: false }],
-    ["pending approval", { ...sharedPackage, approvalStatus: "PENDING" }],
-    ["rejected", { ...sharedPackage, approvalStatus: "REJECTED" }],
-  ])("rejects a %s package", async (_label, packageData) => {
-    mocks.bloodTestPackageFindUnique.mockResolvedValue(packageData);
-
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(400);
-    expect(await response.json()).toMatchObject({
-      error: "This blood-test package is unavailable.",
-    });
-
-    expect(mocks.clinicPackageFindUnique).not.toHaveBeenCalled();
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-  });
-
-  it("rejects a shared package when its owner clinic is suspended", async () => {
-    mocks.bloodTestPackageFindUnique.mockResolvedValue({
-      ...sharedPackage,
-      ownerPartner: {
-        ...approvedOwnerClinic,
-        status: "SUSPENDED",
-      },
-    });
-
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(400);
-    expect(await response.json()).toMatchObject({
-      error: expect.stringContaining("owner clinic is not approved"),
-    });
-
-    expect(mocks.clinicPackageFindUnique).not.toHaveBeenCalled();
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-  });
-
-  it("rejects a shared package when its owner clinic is missing", async () => {
-    mocks.bloodTestPackageFindUnique.mockResolvedValue({
-      ...sharedPackage,
-      ownerPartner: null,
-    });
-
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(400);
-    expect(await response.json()).toMatchObject({
-      error: expect.stringContaining("owner clinic is not approved"),
-    });
-
-    expect(mocks.clinicPackageFindUnique).not.toHaveBeenCalled();
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-  });
-
-  it("rejects a shared package when its owner is not a clinic", async () => {
-    mocks.bloodTestPackageFindUnique.mockResolvedValue({
-      ...sharedPackage,
-      ownerPartner: {
-        ...approvedOwnerClinic,
-        type: "PHARMACY",
-      },
-    });
-
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(400);
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-  });
-
-  it("allows a private package owned by the selling clinic", async () => {
-    const privatePackage = {
-      ...sharedPackage,
-      id: "package_private_1",
-      visibility: "PRIVATE",
-      ownerPartnerId: sellingClinic.id,
-      ownerPartner: sellingClinic,
-    };
-
-    mocks.bloodTestPackageFindUnique.mockResolvedValue(privatePackage);
-
-    const response = await POST(
-      makeRequest([
-        {
-          id: privatePackage.id,
-          type: "BLOOD_TEST_PACKAGE",
-          partnerId: sellingClinic.id,
-          quantity: 1,
-        },
-      ])
-    );
-
-    expect(response.status).toBe(200);
-    expect(mocks.stripeCheckoutCreate).toHaveBeenCalledOnce();
-  });
-
-  it("rejects a private package purchased through another clinic", async () => {
-    const privatePackage = {
-      ...sharedPackage,
-      visibility: "PRIVATE",
-      ownerPartnerId: approvedOwnerClinic.id,
-      ownerPartner: approvedOwnerClinic,
-    };
-
-    mocks.bloodTestPackageFindUnique.mockResolvedValue(privatePackage);
-
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(400);
-    expect(await response.json()).toMatchObject({
-      error: "This package is not available through this clinic.",
-    });
-
-    expect(mocks.clinicPackageFindUnique).not.toHaveBeenCalled();
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-  });
-
-  it("rejects a package when the clinic offer is missing", async () => {
-    mocks.clinicPackageFindUnique.mockResolvedValue(null);
-
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(400);
-    expect(await response.json()).toMatchObject({
-      error: "This package is not currently offered by this clinic.",
-    });
-
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-  });
-
-  it("rejects a package when the clinic offer is disabled", async () => {
-    mocks.clinicPackageFindUnique.mockResolvedValue({
-      ...clinicOffer,
-      isAvailable: false,
-    });
-
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(400);
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-  });
-
-  it.each([0, -1, 1.5])(
-    "rejects an invalid package quantity: %s",
-    async (quantity) => {
-      const response = await POST(
-        makeRequest([
-          {
-            ...defaultItems[0],
-            quantity,
-          },
-        ])
-      );
-
-      expect(response.status).toBe(400);
-      expect(await response.json()).toMatchObject({
-        error: "Invalid package quantity.",
-      });
-
-      expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-    }
+});
+it("uses official price and ignores clinic override", async () => {
+  const quote = await quoteCheckout(
+    { items: [item] },
+    "customer",
   );
-
-  it("uses the clinic-specific price override during checkout", async () => {
-    mocks.clinicPackageFindUnique.mockResolvedValue({
-      ...clinicOffer,
-      priceOverride: 7500,
-    });
-
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(200);
-
-    const stripeArguments = mocks.stripeCheckoutCreate.mock.calls[0][0];
-
-    expect(stripeArguments.line_items[0].price_data.unit_amount).toBe(7500);
-    expect(stripeArguments.line_items[0].quantity).toBe(1);
+  expect(quote.total).toBe(10000);
+  expect(quote.lines[0].includedTests).toEqual([
+    { name: "Test", code: "TEST" },
+  ]);
+  expect(quote.partnerId).toBe("clinic");
+});
+it("queries only active offers at approved clinics", async () => {
+  await quoteCheckout({ items: [item] }, "customer");
+  expect(m.pkg).toHaveBeenCalledWith(expect.objectContaining({where:{id:'package',catalogueSlot:{in:[1,2,3,4]},ownerPartnerId:null,defaultCatalogueVersion:DEFAULT_CATALOGUE_VERSION,isActive:true,approvalStatus:'APPROVED'}}));
+  expect(m.offer).toHaveBeenCalledWith({
+    where: {
+      packageId: "package",
+      clinicId: "clinic",
+      isAvailable: true,
+      clinic: { type: "CLINIC", status: "APPROVED" },
+    },
   });
-
-  it("uses the package base price when no clinic override exists", async () => {
-    const response = await POST(makeRequest());
-
-    expect(response.status).toBe(200);
-
-    const stripeArguments = mocks.stripeCheckoutCreate.mock.calls[0][0];
-
-    expect(stripeArguments.line_items[0].price_data.unit_amount).toBe(
-      sharedPackage.price
-    );
+});
+it("excludes unavailable packages", async () => {
+  m.pkg.mockResolvedValue(null);
+  expect((await POST(request())).status).toBe(400);
+  expect(m.attempt).not.toHaveBeenCalled();
+});
+it.for([[], [{labTest:{id:'test',name:'Test',code:'',isActive:true}}], [{labTest:{id:'test',name:'Test',code:'TEST',isActive:false}}]])('refuses unverified laboratory content %#', async packageTests => {
+  m.pkg.mockResolvedValue({id:'package',name:'TEST',price:10000,definitionTestLabels:['Test'],packageTests});
+  await expect(quoteCheckout({items:[item]},'customer')).rejects.toThrow('Laboratory verification');
+  expect(m.attempt).not.toHaveBeenCalled();
+});
+it("excludes clinics that do not offer the package", async () => {
+  m.offer.mockResolvedValue(null);
+  expect((await POST(request())).status).toBe(400);
+});
+it("records blocked AmBank attempts without a payment or order", async () => {
+  const response = await POST(request());
+  expect(response.status).toBe(503);
+  expect(await response.json()).toMatchObject({
+    code: "AMBANK_NOT_CONFIGURED",
+    status: "UNSUPPORTED",
   });
-
-  it("rejects a cart containing packages from different selling clinics", async () => {
-    const secondClinic = {
-      id: "clinic_selling_2",
-      type: "CLINIC",
-      status: "APPROVED",
-    };
-
-    mocks.partnerFindUnique
-      .mockResolvedValueOnce(sellingClinic)
-      .mockResolvedValueOnce(secondClinic);
-
-    const response = await POST(
-      makeRequest([
-        ...defaultItems,
-        {
-          id: "package_shared_2",
-          type: "BLOOD_TEST_PACKAGE",
-          partnerId: secondClinic.id,
-          quantity: 1,
+  expect(m.attempt).toHaveBeenCalledWith(
+    expect.objectContaining({
+      create: expect.objectContaining({
+        provider: "AMBANK",
+        status: "UNSUPPORTED",
+        amount: 10000,
+        userId: "customer",
+      }),
+    }),
+  );
+});
+it("rejects a forged userId and binds valid attempts to authenticated user", async () => {
+  expect((await POST(request({ items: [item], userId: "victim" }))).status).toBe(400);
+  expect(m.attempt).not.toHaveBeenCalled();
+  await POST(request({ items: [item] }));
+  expect(m.attempt).toHaveBeenCalledWith(
+    expect.objectContaining({
+      where: {
+        userId_idempotencyKey: {
+          userId: "customer",
+          idempotencyKey: "checkout-key-1",
         },
-      ])
-    );
+      },
+    }),
+  );
+});
+it("reuses the same unique attempt key", async () => {
+  await POST(request());
+  await POST(request());
+  expect(m.attempt.mock.calls[0][0].where).toEqual(
+    m.attempt.mock.calls[1][0].where,
+  );
+  expect(m.attempt.mock.calls[1][0].update).toEqual({});
+});
+it("rejects reusing a key for different checkout details", async () => {
+  m.attempt.mockResolvedValue({ requestHash: "different" });
+  expect((await POST(request())).status).toBe(409);
+});
+it("requires authentication", async () => {
+  m.session.mockResolvedValue(null);
+  expect((await POST(request())).status).toBe(401);
+});
+it("requires customer role", async () => {
+  m.session.mockResolvedValue({ user: { id: "partner", role: "PARTNER" } });
+  expect((await POST(request())).status).toBe(403);
+});
+it("requires an idempotency key", async () => {
+  expect((await POST(request(undefined, ""))).status).toBe(400);
+});
+it.each([0, -1, 1.5, 101])("rejects invalid quantity %s", async (quantity) => {
+  expect((await POST(request({ items: [{ ...item, quantity }] }))).status).toBe(
+    400,
+  );
+});
+it("rejects duplicate items", async () => {
+  expect((await POST(request({ items: [item, item] }))).status).toBe(400);
+});
+it("rejects home delivery for a blood test", async () => {
+  expect(
+    (await POST(request({ items: [item], fulfillmentType: "HOME_DELIVERY" })))
+      .status,
+  ).toBe(400);
+});
+it("quotes physical products with server price", async () => {
+  const q = await quoteCheckout(
+    { items: [{ id: "product", type: "PHYSICAL", quantity: 2 }] },
+    "customer",
+  );
+  expect(q.total).toBe(1000);
+  expect(q.fulfillmentType).toBe("IN_STORE_PICKUP");
+});
+it("quotes service appointments with server price", async () => {
+  const q = await quoteCheckout(
+    { items: [{ id: "service", type: "SERVICE", quantity: 1 }] },
+    "customer",
+  );
+  expect(q.total).toBe(1000);
+  expect(q.fulfillmentType).toBe("IN_STORE_VISIT");
+});
+it("blocks all new product payments on unsupported AmBank", async () => {
+  expect(
+    (
+      await POST(
+        request({ items: [{ id: "product", type: "PHYSICAL", quantity: 1 }] }),
+      )
+    ).status,
+  ).toBe(503);
+});
+it("rejects insufficient stock", async () => {
+  expect(
+    (
+      await POST(
+        request({ items: [{ id: "product", type: "PHYSICAL", quantity: 20 }] }),
+      )
+    ).status,
+  ).toBe(400);
+});
+it("rejects another customer's address", async () => {
+  m.address.mockResolvedValue(null);
+  expect(
+    (
+      await POST(
+        request({
+          items: [{ id: "product", type: "PHYSICAL", quantity: 1 }],
+          addressId: "other",
+          fulfillmentType: "HOME_DELIVERY",
+        }),
+      )
+    ).status,
+  ).toBe(404);
+});
 
-    expect(response.status).toBe(400);
-    expect(await response.json()).toMatchObject({
-      error: "Please checkout items from one merchant at a time.",
-    });
+it("rejects mixing a blood test with other purchases before recording an attempt", async () => {
+  const response = await POST(request({ items: [item, { id: "product", type: "PHYSICAL", quantity: 1 }] }));
+  expect(response.status).toBe(400);
+  expect(m.attempt).not.toHaveBeenCalled();
+});
 
-    expect(mocks.stripeCheckoutCreate).not.toHaveBeenCalled();
-  });
+it("rejects discounts on official blood test pricing", async () => {
+  expect((await POST(request({ items: [item], promoCode: "DISCOUNT" }))).status).toBe(400);
+  expect(m.attempt).not.toHaveBeenCalled();
+});
 
-  it("propagates Stripe Checkout creation failures", async () => {
-    mocks.stripeCheckoutCreate.mockRejectedValue(
-      new Error("Stripe unavailable")
-    );
+it("requires a delivery address before recording an attempt", async () => {
+  expect((await POST(request({ items: [{ id: "product", type: "PHYSICAL", quantity: 1 }], fulfillmentType: "HOME_DELIVERY" }))).status).toBe(400);
+  expect(m.attempt).not.toHaveBeenCalled();
+});
 
-    await expect(POST(makeRequest())).rejects.toThrow("Stripe unavailable");
-  });
+it("validates delivery address ownership even for blocked payments", async () => {
+  m.address.mockResolvedValue({ id: "owned-address" });
+  const response = await POST(request({ items: [{ id: "product", type: "PHYSICAL", quantity: 1 }], addressId: "owned-address", fulfillmentType: "HOME_DELIVERY" }));
+  expect(response.status).toBe(503);
+  expect(m.address).toHaveBeenCalledWith({ where: { id: "owned-address", userId: "customer" } });
+});
+
+it("never records an attempt for a malformed checkout body", async () => {
+  const response = await POST(new Request("http://localhost", { method: "POST", headers: { "Idempotency-Key": "checkout-key-1" }, body: "{" }));
+  expect(response.status).toBe(400);
+  expect(m.attempt).not.toHaveBeenCalled();
+});
+
+it("fixture checkout denies before quote or payment attempt", async () => {
+  vi.clearAllMocks();
+  m.session.mockResolvedValue({ user:{ id:"local-frpe04-health-v1-patient",role:"CUSTOMER" } });
+  const response = await POST(request({ items: [item] }));
+  expect(response.status).toBeGreaterThanOrEqual(400);
+  for(const fn of [m.pkg,m.offer,m.product,m.service,m.attempt,m.address]) expect(fn).not.toHaveBeenCalled();
 });

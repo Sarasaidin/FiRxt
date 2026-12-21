@@ -42,7 +42,7 @@ export default async function PartnerOrdersPage() {
       {orders.length === 0 ? (
         <Card className="p-10 text-center text-gray-500">No orders yet.</Card>
       ) : (
-        <Card className="overflow-hidden">
+        <Card className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead className="bg-gray-50 border-b border-gray-200">
               <tr>

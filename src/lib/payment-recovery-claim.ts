@@ -1,3 +1,4 @@
+import { requireRecoveryContext } from "./fixture-recovery-context.server";
 
 import { randomUUID } from "node:crypto";
 import { prisma } from "@/lib/prisma";
@@ -12,6 +13,7 @@ export type RecoveryClaim = {
 export async function claimPaymentRecovery(
   recoveryId: string
 ): Promise<RecoveryClaim | null> {
+  requireRecoveryContext(recoveryId);
   const claimToken = randomUUID();
   const claimExpiresAt = new Date(Date.now() + CLAIM_LEASE_MS);
 
@@ -42,6 +44,7 @@ export async function claimPaymentRecovery(
 export async function releasePaymentRecoveryClaim(
   claim: RecoveryClaim
 ): Promise<boolean> {
+  requireRecoveryContext(claim.recoveryId);
   const released = await prisma.$queryRaw<{ id: string }[]>`
     UPDATE "payment_recoveries"
     SET

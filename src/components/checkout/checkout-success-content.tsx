@@ -95,7 +95,6 @@ export function CheckoutSuccessContent() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    clearCart();
 
     if (!sessionId) {
       setLoading(false);
@@ -111,6 +110,7 @@ export function CheckoutSuccessContent() {
           return;
         }
 
+        if (data.order?.paymentStatus === "PAID") clearCart();
         setOrder(data.order);
         setPaymentStatus(data.status ?? "");
       })
@@ -166,6 +166,14 @@ export function CheckoutSuccessContent() {
         </Card>
       </div>
     );
+  }
+
+  if (order.paymentStatus !== "PAID") {
+    return <div className="mx-auto max-w-2xl space-y-4 px-4 py-16">
+      <h1 className="text-2xl font-bold text-brand-navy">Payment status: {order.paymentStatus}</h1>
+      <p>This order does not currently have a confirmed paid status.</p>
+      <Link className="text-brand-green" href={`/orders/${order.id}`}>View order details</Link>
+    </div>;
   }
 
   const subtotal = order.subtotal ?? order.total + (order.discountAmount ?? 0);

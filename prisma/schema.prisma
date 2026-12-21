@@ -84,6 +84,11 @@ enum ClinicVisitStatus {
   CANCELLED
 }
 
+enum LaboratoryRequisitionStatus {
+  DRAFT
+  SUBMITTED
+}
+
 enum PaymentRecoveryStatus {
   PENDING
   REFUNDING
@@ -104,6 +109,7 @@ enum BloodTestPackageVisibility {
 }
 
 model User {
+  localFixtureKey String? @unique
   id             String    @id @default(cuid())
   name           String?
   email          String    @unique
@@ -112,6 +118,7 @@ model User {
   passwordHash   String?
   role           UserRole  @default(CUSTOMER)
   phone          String?
+  nric           String?   @unique
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
@@ -122,6 +129,10 @@ model User {
   behaviorLogs BehaviorLog[]
   partners     Partner[]
   addresses    Address[]
+  paymentAttempts PaymentAttempt[]
+  laboratoryRequisitionsCreated LaboratoryRequisition[] @relation("RequisitionCreatedBy")
+  laboratoryRequisitionsUpdated LaboratoryRequisition[] @relation("RequisitionUpdatedBy")
+  laboratoryRequisitionsSubmitted LaboratoryRequisition[] @relation("RequisitionSubmittedBy")
 
   @@map("users")
 }
@@ -217,6 +228,9 @@ model LabTest {
 
 model BloodTestPackage {
   id                      String                         @id @default(cuid())
+  catalogueSlot           Int?                           @unique
+  definitionTestLabels    String[]                       @default([])
+  defaultCatalogueVersion String?
   name                    String
   description             String?                        @db.Text
   price                   Int
@@ -265,6 +279,8 @@ model ClinicPackage {
   packageId     String
   priceOverride Int?
   isAvailable   Boolean  @default(true)
+  collectionInstructions String? @db.Text
+  appointmentInformation String? @db.Text
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 
@@ -399,11 +415,13 @@ model Service {
 }
 
 model Order {
+  localFixtureKey String? @unique
   id             String        @id @default(cuid())
   orderNumber    String        @unique
   userId         String
   partnerId      String
   addressId      String?
+  addressSnapshot Json?
   status         OrderStatus   @default(PENDING_PAYMENT)
   paymentStatus  PaymentStatus @default(PENDING)
   subtotal       Int
@@ -414,6 +432,9 @@ model Order {
 
   stripePaymentIntentId String? @unique
   stripeSessionId       String? @unique
+  paymentProvider       String?
+  providerTransactionId String?
+  paymentAttempts       PaymentAttempt[]
 
   promotionId String?
   notes       String?
@@ -433,6 +454,30 @@ model Order {
   visitAt         DateTime?
 
   @@map("orders")
+  @@unique([paymentProvider, providerTransactionId])
+}
+
+model PaymentAttempt {
+  id                    String   @id @default(cuid())
+  userId                String
+  orderId               String?
+  provider              String   @default("AMBANK")
+  idempotencyKey        String
+  requestHash           String
+  status                String   @default("PENDING")
+  amount                Int
+  currency              String   @default("MYR")
+  providerTransactionId String?
+  failureCode           String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+  order                 Order?   @relation(fields: [orderId], references: [id], onDelete: Restrict)
+
+  @@unique([userId, idempotencyKey])
+  @@unique([provider, providerTransactionId])
+  @@index([orderId])
+  @@map("payment_attempts")
 }
 
 model OrderItem {
@@ -454,9 +499,43 @@ model OrderItem {
   product          Product?          @relation(fields: [productId], references: [id], onDelete: Restrict)
   service          Service?          @relation(fields: [serviceId], references: [id], onDelete: Restrict)
   bloodTestPackage BloodTestPackage? @relation(fields: [bloodTestPackageId], references: [id], onDelete: Restrict)
+  laboratoryRequisition LaboratoryRequisition?
 
   @@index([bloodTestPackageId])
   @@map("order_items")
+}
+
+// One form per purchased item, not per individual test. Patient/clinic/visit
+// are reached through orderItem.order. SQL guards submission immutability.
+model LaboratoryRequisition {
+  id                String                      @id @default(cuid())
+  orderItemId       String                      @unique
+  formCode          String
+  formRevision      String
+  templateHash      String
+  status            LaboratoryRequisitionStatus @default(DRAFT)
+  data              Json                        @default("{}")
+  // Complete submission-time patient, health, practitioner, purchased package
+  // (including price and historical test labels), and requisition information.
+  submittedSnapshot Json?
+  revision          Int                         @default(1)
+  createdAt         DateTime                    @default(now())
+  updatedAt         DateTime                    @updatedAt
+  submittedAt       DateTime?
+  createdById       String
+  updatedById       String
+  submittedById     String?
+
+  orderItem   OrderItem @relation(fields: [orderItemId], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  createdBy   User      @relation("RequisitionCreatedBy", fields: [createdById], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  updatedBy   User      @relation("RequisitionUpdatedBy", fields: [updatedById], references: [id], onDelete: Restrict, onUpdate: Restrict)
+  submittedBy User?     @relation("RequisitionSubmittedBy", fields: [submittedById], references: [id], onDelete: Restrict, onUpdate: Restrict)
+
+  @@index([status, createdAt])
+  @@index([createdById])
+  @@index([updatedById])
+  @@index([submittedById])
+  @@map("laboratory_requisitions")
 }
 
 model OrderStatusHistory {
@@ -489,7 +568,19 @@ model ClinicVisit {
 
   order Order @relation(fields: [orderId], references: [id])
 
+  healthRecord ClinicVisitHealthRecord?
+
   @@map("clinic_visits")
+}
+
+// Appointment-specific observations; patient identity remains on ClinicVisit.order.user.
+model ClinicVisitHealthRecord {
+  visitId   String      @id
+  data      Json
+  updatedAt DateTime    @updatedAt
+  visit     ClinicVisit @relation(fields: [visitId], references: [id], onDelete: Restrict)
+
+  @@map("clinic_visit_health_records")
 }
 
 model Promotion {

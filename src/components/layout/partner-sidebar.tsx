@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { FiRxtLogoDark } from "./firxt-logo";
+import { invalidatePartnerView, confirmPartnerLeave } from "@/lib/partner-view";
 
 const navItems = [
   { href: "/partner-dashboard", label: "Overview", icon: Home },
@@ -44,6 +45,7 @@ export function PartnerSidebar({
   async function handleBusinessChange(partnerId: string) {
     if (!partnerId || partnerId === activePartner?.id) return;
 
+    if (!confirmPartnerLeave()) return;
     setIsSwitching(true);
 
     try {
@@ -61,6 +63,7 @@ export function PartnerSidebar({
         throw new Error(result.error || "Unable to switch business.");
       }
 
+      invalidatePartnerView();
       router.refresh();
     } catch (error) {
       alert(
@@ -74,7 +77,7 @@ export function PartnerSidebar({
   }
 
   return (
-    <aside className="w-64 flex-shrink-0 bg-brand-navy text-white flex flex-col">
+    <aside className="w-full md:w-64 flex-shrink-0 bg-brand-navy text-white flex flex-col">
       <div className="p-4 border-b border-white/10">
         <Link href="/" className="flex items-center gap-2 mb-1">
           <div className="bg-white/10 rounded-full px-3 py-1">
@@ -164,7 +167,7 @@ export function PartnerSidebar({
           View Website
         </Link>
         <button
-          onClick={() => signOut({ callbackUrl: "/" })}
+          onClick={() => { if (confirmPartnerLeave()) void signOut({ callbackUrl: "/" }); }}
           className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm text-white/70 hover:bg-white/10 hover:text-white transition-colors"
         >
           <LogOut className="h-4 w-4" />

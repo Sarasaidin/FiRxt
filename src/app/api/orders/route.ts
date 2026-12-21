@@ -9,8 +9,11 @@ export async function GET(req: Request) {
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   const { searchParams } = new URL(req.url);
-  const page = parseInt(searchParams.get("page") ?? "1");
-  const limit = parseInt(searchParams.get("limit") ?? "10");
+  const page = Number(searchParams.get("page") ?? "1");
+  const limit = Number(searchParams.get("limit") ?? "10");
+  if (!Number.isSafeInteger(page) || page < 1 || !Number.isSafeInteger(limit) || limit < 1 || limit > 100 || !Number.isSafeInteger((page - 1) * limit)) {
+    return NextResponse.json({ error: "Invalid pagination: page must be positive and limit must be between 1 and 100." }, { status: 400 });
+  }
 
   let where: any = {};
 
@@ -40,6 +43,7 @@ export async function GET(req: Request) {
           include: {
             product: { select: { name: true, images: true } },
             service: { select: { name: true } },
+            bloodTestPackage: { select: { name: true } },
           },
         },
         partner: { select: { name: true, slug: true } },

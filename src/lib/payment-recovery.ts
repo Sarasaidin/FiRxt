@@ -1,3 +1,5 @@
+import { withOrdinaryRecovery, bindRecoveryContext } from "./fixture-recovery-context.server";
+import { requireOrdinaryIdentity, rejectFixtureInput, FixtureDenied } from "@/lib/local-health-fixture";
 
 import Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
@@ -15,6 +17,10 @@ export async function recoverPaidCheckout(
   session: Stripe.Checkout.Session,
   reason: string,
 ): Promise<void> {
+  if (!session.metadata?.userId) throw new FixtureDenied();
+  rejectFixtureInput(session.metadata);
+  requireOrdinaryIdentity(session.metadata.userId);
+  return withOrdinaryRecovery(session.metadata.userId, async () => {
   const paymentIntentId =
     typeof session.payment_intent === "string"
       ? session.payment_intent
@@ -44,6 +50,7 @@ export async function recoverPaidCheckout(
     update: {},
   });
 
+  bindRecoveryContext(recovery.id);
   if (recovery.status === "REFUNDED") return;
 
   if (recovery.status === "MANUAL_REVIEW" || !paymentIntentId) {
@@ -232,4 +239,5 @@ export async function recoverPaidCheckout(
       );
     }
   }
+  });
 }

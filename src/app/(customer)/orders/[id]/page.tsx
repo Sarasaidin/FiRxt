@@ -1,6 +1,8 @@
 
 export const dynamic = "force-dynamic";
 
+import { PaymentReference } from "@/components/checkout/payment-reference";
+import { OrderAddress } from "@/components/checkout/order-address";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -111,6 +113,8 @@ export default async function OrderDetailPage({ params }: Props) {
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-8">
+      <PaymentReference order={order} />
+      <OrderAddress snapshot={order.addressSnapshot} />
       <div className="flex items-center gap-2 mb-6">
         <Link
           href="/orders"

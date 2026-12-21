@@ -1,0 +1,19 @@
+import { PaymentProvider, PaymentUnavailableError } from "./provider";
+// No endpoints, authentication, signatures or status mappings have been verified.
+// Never enable this adapter merely by setting credentials or a feature flag.
+export const ambank: PaymentProvider = {
+  id: "AMBANK",
+  async initiate() {
+    throw new PaymentUnavailableError();
+  },
+  async inquire() {
+    throw new PaymentUnavailableError();
+  },
+  async verifyNotification() {
+    throw new PaymentUnavailableError();
+  },
+  async refund() {
+    throw new PaymentUnavailableError();
+  },
+};
+export const activePaymentProvider = ambank;

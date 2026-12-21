@@ -1,9 +1,11 @@
+import { requireRecoveryContext } from "./fixture-recovery-context.server";
 import { prisma } from "@/lib/prisma";
 import type { RecoveryClaim } from "@/lib/payment-recovery-claim";
 
 export async function ownsActivePaymentRecoveryClaim(
   claim: RecoveryClaim
 ): Promise<boolean> {
+  requireRecoveryContext(claim.recoveryId);
   const rows = await prisma.$queryRaw<{ id: string }[]>`
     SELECT "id"
     FROM "payment_recoveries"
@@ -32,6 +34,7 @@ export async function updateRecoveryWhileClaimed(
     incrementAttempts?: boolean;
   } = {}
 ): Promise<boolean> {
+  requireRecoveryContext(claim.recoveryId);
   const rows = await prisma.$queryRaw<{ id: string }[]>`
     UPDATE "payment_recoveries"
     SET

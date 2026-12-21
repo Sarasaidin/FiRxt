@@ -1,3 +1,4 @@
+import { requireOrdinaryIdentity } from "./local-health-fixture";
 
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import bcrypt from "bcryptjs";
@@ -22,6 +23,7 @@ export const authOptions: NextAuthOptions = {
           return null;
         }
 
+        requireOrdinaryIdentity(undefined, credentials.email);
         const user = await prisma.user.findUnique({
           where: { email: credentials.email },
           include: {
@@ -73,8 +75,12 @@ export const authOptions: NextAuthOptions = {
   ],
 
   callbacks: {
+    async signIn({ user }) {
+      try { requireOrdinaryIdentity(user.id, user.email); return true; } catch { return false; }
+    },
     async jwt({ token, user, trigger, session }) {
       if (user?.id) {
+        requireOrdinaryIdentity(user.id, user.email);
         const dbUser = await prisma.user.findUnique({
           where: {
             id: user.id,
@@ -118,6 +124,7 @@ export const authOptions: NextAuthOptions = {
 
     async session({ session, token }) {
       if (token && session.user) {
+        requireOrdinaryIdentity(token.id, token.email);
         session.user.id = token.id as string;
         session.user.role = token.role as any;
         session.user.partnerId = token.partnerId as string | undefined;

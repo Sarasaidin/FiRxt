@@ -1,5 +1,6 @@
 "use client";
 
+import { useCheckoutGateway } from "@/components/checkout/use-checkout-gateway";
 import { useCartStore } from "@/store/cart-store";
 import { formatCurrency } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -18,12 +19,14 @@ import {
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSession } from "next-auth/react";
+import { DeliveryAddressSelector } from "@/components/checkout/delivery-address-selector";
 
 type FulfillmentType = "IN_STORE_PICKUP" | "HOME_DELIVERY";
 
 export default function CartPage() {
+  const gateway = useCheckoutGateway();
   const { items, removeItem, updateQuantity, subtotal, clearCart } =
     useCartStore();
 
@@ -37,7 +40,11 @@ export default function CartPage() {
     useState<FulfillmentType>("IN_STORE_PICKUP");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [paymentAttempt, setPaymentAttempt] = useState("");
+  const [addressSelection, setAddressSelection] = useState({ userId: "", id: "" });
+  const addressId = addressSelection.userId === session?.user?.id ? addressSelection.id : "";
 
+  const checkoutKey = useRef({ fingerprint: "", key: "" });
   const total = subtotal();
   const requiresInPersonFulfillment = items.some(
     (item) =>
@@ -125,21 +132,30 @@ export default function CartPage() {
     try {
       setLoading(true);
       setError("");
+      setPaymentAttempt("");
 
+      if (fulfillmentType === "HOME_DELIVERY" && !addressId) {
+        setError("Select or add a delivery address before continuing.");
+        return;
+      }
+      const deliveryAddressId = fulfillmentType === "HOME_DELIVERY" ? addressId : undefined;
+      const fingerprint = JSON.stringify({ items, appliedPromoCode, fulfillmentType, deliveryAddressId });
+      if (checkoutKey.current.fingerprint !== fingerprint) {
+        checkoutKey.current = { fingerprint, key: crypto.randomUUID() };
+      }
       const res = await fetch("/api/checkout/session", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          "Idempotency-Key": checkoutKey.current.key,
         },
         body: JSON.stringify({
-          partnerId,
           fulfillmentType,
+          addressId: deliveryAddressId,
           items: items.map((item) => ({
             id: item.id,
             type: item.type,
             quantity: item.quantity,
-            price: item.price,
-            name: item.name,
             partnerId: item.partnerId,
           })),
           promoCode: appliedPromoCode || undefined,
@@ -162,6 +178,7 @@ export default function CartPage() {
 
       if (!res.ok) {
         setError(json.error ?? "Checkout failed");
+        setPaymentAttempt(json.attemptId ?? "");
         return;
       }
 
@@ -211,7 +228,7 @@ export default function CartPage() {
           {items.map((item) => (
             <Card
               key={`${item.id}-${item.type}`}
-              className="flex items-center gap-4 p-4"
+              className="flex flex-wrap items-center gap-4 p-4 sm:flex-nowrap"
             >
               {item.image ? (
                 <Image
@@ -227,7 +244,7 @@ export default function CartPage() {
                 </div>
               )}
 
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 flex-1 basis-[calc(100%-6rem)] sm:basis-auto">
                 <p className="line-clamp-2 text-sm font-semibold text-brand-navy">
                   {item.name}
                 </p>
@@ -265,7 +282,7 @@ export default function CartPage() {
                 </button>
               </div>
 
-              <p className="w-20 text-right text-sm font-bold">
+              <p className="ml-auto w-20 text-right text-sm font-bold sm:ml-0">
                 {formatCurrency(item.price * item.quantity)}
               </p>
 
@@ -367,6 +384,14 @@ export default function CartPage() {
             </div>
 
             {/* Voucher input */}
+            {fulfillmentType === "HOME_DELIVERY" && session?.user?.id && (
+              <DeliveryAddressSelector key={session.user.id} value={addressId}
+                onChange={(id) => {
+                  setAddressSelection({ userId: session.user.id, id });
+                  setPaymentAttempt("");
+                  setError("");
+                }} />
+            )}
             <div className="mb-4">
               <label className="mb-2 block text-sm font-medium text-gray-700">
                 Voucher code
@@ -469,6 +494,15 @@ export default function CartPage() {
               <p className="mt-2 text-xs text-brand-red">{error}</p>
             )}
 
+            <p className="mt-3 text-sm text-amber-800">
+              {gateway.message}
+            </p>
+            {paymentAttempt && (
+              <Link className="mt-2 block text-sm text-brand-green" href={`/checkout/result?attempt=${encodeURIComponent(paymentAttempt)}`}>
+                View payment status
+              </Link>
+            )}
+
             <Button
               onClick={handleCheckout}
               loading={loading}
@@ -479,7 +513,7 @@ export default function CartPage() {
               {loading
                 ? "Redirecting..."
                 : session
-                ? "Proceed to Checkout"
+                ? (gateway.testMode ? "Proceed to Stripe test checkout" : "Proceed to Checkout")
                 : "Sign in to Checkout"}
             </Button>
           </Card>

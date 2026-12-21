@@ -2,6 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
+  identity: vi.fn(), attemptFind: vi.fn(), attemptUpdate: vi.fn(),
   constructEvent: vi.fn(),
   getHeaders: vi.fn(),
 
@@ -16,6 +17,7 @@ const mocks = vi.hoisted(() => ({
 
   txOrderFindUnique: vi.fn(),
   partnerFindUnique: vi.fn(),
+  partnerFindFirst: vi.fn(),
   bloodTestPackageFindUnique: vi.fn(),
   clinicPackageFindUnique: vi.fn(),
   orderCreate: vi.fn(),
@@ -49,6 +51,8 @@ vi.mock("@/lib/stripe", () => ({
 
 vi.mock("@/lib/prisma", () => ({
   prisma: {
+    $queryRaw: mocks.identity,
+    paymentAttempt: { findUnique: mocks.attemptFind, updateMany: mocks.attemptUpdate },
     order: {
       findUnique: mocks.orderFindUnique,
       updateMany: mocks.orderUpdateMany,
@@ -67,6 +71,8 @@ vi.mock("@/lib/payment-recovery", () => ({
 }));
 
 import { POST } from "./route";
+import { catalogueFingerprint } from "@/lib/payments/stripe-test.server";
+import { DEFAULT_CATALOGUE_VERSION } from "@/lib/catalogue-readiness";
 
 const packageId = "package_test_001";
 const partnerId = "clinic_test_001";
@@ -119,7 +125,7 @@ function createBloodTestPackage() {
     name: "Complete Health Screening",
     isActive: true,
     approvalStatus: "APPROVED",
-    visibility: "PUBLIC",
+    visibility: "SHARED",
     ownerPartnerId: partnerId,
     preparationInstructions: "Fast for 8 hours before the test.",
     packageTests: [
@@ -139,6 +145,28 @@ function createBloodTestPackage() {
   };
 }
 
+// Ownership/readiness test double, not a provisionable Sweet Control catalogue.
+// Only supplied workbook codes are used; Glucose remains unresolved.
+function createOfficialPackage() {
+  const tests = [
+    { code: "UMAL", name: "MicroAlb /Cre" },
+    { code: "A1C", name: "HbA1c" },
+    { code: "UFEM", name: "Urine FEME" },
+  ];
+  return {
+    ...createBloodTestPackage(),
+    ownerPartnerId: null,
+    catalogueSlot: 3,
+    defaultCatalogueVersion: DEFAULT_CATALOGUE_VERSION,
+    definitionTestLabels: tests.map(test => test.name),
+    packageTests: tests.map((test, sortOrder) => ({
+      labTestId: `lab_${sortOrder}`, notes: null, sortOrder,
+      labTest: { ...test, id: `lab_${sortOrder}`, isActive: true,
+        description: null, category: null },
+    })),
+  };
+}
+
 function createTransactionContext() {
   return {
     order: {
@@ -147,6 +175,7 @@ function createTransactionContext() {
     },
     partner: {
       findUnique: mocks.partnerFindUnique,
+      findFirst: mocks.partnerFindFirst,
     },
     bloodTestPackage: {
       findUnique: mocks.bloodTestPackageFindUnique,
@@ -177,6 +206,15 @@ async function sendWebhook() {
 }
 
 describe("Stripe webhook POST", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  it("fixture webhook rejects before line items, fulfillment or recovery/refund", async () => {
+    const event = createCheckoutEvent();
+    event.data.object.metadata.userId = "local-frpe04-health-v1-patient";
+    mocks.constructEvent.mockReturnValue(event);
+    const response = await sendWebhook();
+    expect(response.status).toBeGreaterThanOrEqual(400);
+    for (const fn of [mocks.listLineItems,mocks.orderCreate,mocks.clinicVisitUpsert,mocks.recoverPaidCheckout,mocks.transaction]) expect(fn).not.toHaveBeenCalled();
+  });
   beforeEach(() => {
     vi.clearAllMocks();
 
@@ -202,6 +240,7 @@ describe("Stripe webhook POST", () => {
       type: "CLINIC",
       status: "APPROVED",
     });
+    mocks.partnerFindFirst.mockResolvedValue({ id: partnerId });
 
     mocks.bloodTestPackageFindUnique.mockResolvedValue(
       createBloodTestPackage(),
@@ -237,6 +276,92 @@ describe("Stripe webhook POST", () => {
     mocks.transaction.mockImplementation(async (callback) => {
       return callback(createTransactionContext());
     });
+  });
+
+  it("fulfills a ready official system-owned package at the selected clinic with exact ordered snapshots", async () => {
+    const pkg = createOfficialPackage();
+    mocks.constructEvent.mockReturnValue(createCheckoutEvent());
+    mocks.bloodTestPackageFindUnique.mockResolvedValue(pkg);
+    expect((await sendWebhook()).status).toBe(200);
+    expect(mocks.recoverPaidCheckout).not.toHaveBeenCalled();
+    expect(mocks.partnerFindFirst).not.toHaveBeenCalled();
+    expect(mocks.orderCreate).toHaveBeenCalledTimes(1);
+    const data = mocks.orderCreate.mock.calls[0][0].data;
+    expect(data).toMatchObject({ userId: "user_test_001", partnerId });
+    expect(data.items.create[0].includedTestsSnapshot).toEqual(pkg.packageTests.map(entry => ({
+      labTestId: entry.labTestId, code: entry.labTest.code, name: entry.labTest.name,
+      description: null, category: null, notes: null, sortOrder: entry.sortOrder,
+    })));
+    expect(mocks.clinicPackageFindUnique).toHaveBeenCalledWith(expect.objectContaining({
+      where: { clinicId_packageId: { clinicId: partnerId, packageId } },
+    }));
+    expect(mocks.clinicVisitUpsert).toHaveBeenCalledWith(expect.objectContaining({
+      create: expect.objectContaining({ orderId: "order_test_001" }),
+    }));
+  });
+
+  it("fulfills partner-owned SHARED packages only after verifying their approved owner", async () => {
+    mocks.constructEvent.mockReturnValue(createCheckoutEvent());
+    mocks.bloodTestPackageFindUnique.mockResolvedValue({ ...createBloodTestPackage(), ownerPartnerId: "owner_clinic" });
+    mocks.partnerFindFirst.mockResolvedValue({ id: "owner_clinic" });
+    expect((await sendWebhook()).status).toBe(200);
+    expect(mocks.partnerFindFirst).toHaveBeenCalledWith({
+      where: { id: "owner_clinic", type: "CLINIC", status: "APPROVED" }, select: { id: true },
+    });
+    expect(mocks.orderCreate.mock.calls[0][0].data.partnerId).toBe(partnerId);
+    expect(mocks.recoverPaidCheckout).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    { catalogueSlot: null }, { catalogueSlot: 0 }, { catalogueSlot: 5 },
+    { defaultCatalogueVersion: "old" }, { defaultCatalogueVersion: null },
+    { ownerPartnerId: undefined }, { visibility: "PRIVATE" },
+  ])("rejects missing ownership without the exact official identity: %j", async override => {
+    mocks.constructEvent.mockReturnValue(createCheckoutEvent());
+    mocks.bloodTestPackageFindUnique.mockResolvedValue({ ...createOfficialPackage(), ...override });
+    expect((await sendWebhook()).status).toBe(200);
+    expect(mocks.orderCreate).not.toHaveBeenCalled();
+    expect(mocks.clinicVisitUpsert).not.toHaveBeenCalled();
+    expect(mocks.recoverPaidCheckout).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["owner", "package"])("rejects an unapproved partner-owned %s", async failure => {
+    mocks.constructEvent.mockReturnValue(createCheckoutEvent());
+    if (failure === "owner") mocks.partnerFindFirst.mockResolvedValue(null);
+    else mocks.bloodTestPackageFindUnique.mockResolvedValue({ ...createBloodTestPackage(), approvalStatus: "PENDING" });
+    expect((await sendWebhook()).status).toBe(200);
+    expect(mocks.orderCreate).not.toHaveBeenCalled();
+    expect(mocks.recoverPaidCheckout).toHaveBeenCalledTimes(1);
+  });
+
+  it.each(["blank-code", "inactive-lab", "missing-link", "inactive-package", "unapproved-package"])("rejects an official package with %s", async failure => {
+    const pkg = createOfficialPackage();
+    if (failure === "blank-code") pkg.packageTests[0].labTest.code = " ";
+    if (failure === "inactive-lab") pkg.packageTests[0].labTest.isActive = false;
+    if (failure === "missing-link") pkg.packageTests.pop();
+    if (failure === "inactive-package") pkg.isActive = false;
+    if (failure === "unapproved-package") pkg.approvalStatus = "PENDING";
+    mocks.constructEvent.mockReturnValue(createCheckoutEvent());
+    mocks.bloodTestPackageFindUnique.mockResolvedValue(pkg);
+    expect((await sendWebhook()).status).toBe(200);
+    expect(mocks.orderCreate).not.toHaveBeenCalled();
+    expect(mocks.recoverPaidCheckout).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps repeated official-package events idempotent", async () => {
+    mocks.constructEvent.mockReturnValue(createCheckoutEvent());
+    mocks.bloodTestPackageFindUnique.mockResolvedValue(createOfficialPackage());
+    expect((await sendWebhook()).status).toBe(200);
+    mocks.orderFindUnique.mockResolvedValue({ id: "order_test_001" });
+    mocks.txOrderFindUnique.mockResolvedValue({ id: "order_test_001", paymentStatus: "PAID",
+      fulfillmentType: "IN_STORE_VISIT", partner: { type: "CLINIC" }, items: [{ itemType: "BLOOD_TEST_PACKAGE" }] });
+    expect((await sendWebhook()).status).toBe(200);
+    expect(mocks.orderCreate).toHaveBeenCalledTimes(1);
+    expect(mocks.listLineItems).toHaveBeenCalledTimes(1);
+    expect(mocks.recoverPaidCheckout).not.toHaveBeenCalled();
+    for (const [call] of mocks.clinicVisitUpsert.mock.calls) {
+      expect(call).toMatchObject({ where: { orderId: "order_test_001" }, update: {} });
+    }
   });
 
   it("recovers a paid checkout when the selling clinic is no longer approved", async () => {
@@ -482,4 +607,80 @@ describe("Stripe webhook POST", () => {
       expect.stringContaining("unavailable or invalid"),
     );
   });
+  describe("local Stripe test flow", () => {
+    function localEvent() {
+      const event = createCheckoutEvent();
+      return { ...event, livemode: false, data: { object: { ...event.data.object, livemode: false,
+        client_reference_id: "attempt", metadata: { ...event.data.object.metadata, checkoutFlow: "LOCAL_STRIPE_TEST_V1", attemptId: "attempt", requestHash: "synthetic-hash" } } } };
+    }
+    beforeEach(() => {
+      for (const [key,value] of Object.entries({ NODE_ENV: "development", FIRXT_STRIPE_TEST: "v1", FIRXT_LOCAL_LAUNCHER: "v1", NEXTAUTH_URL: "http://localhost:3000", NEXT_PUBLIC_APP_URL: "http://localhost:3000", DATABASE_URL: "postgresql://test:test@[::1]:5432/firxt_dev", STRIPE_SECRET_KEY: "sk_test_SYNTHETICONLY", STRIPE_WEBHOOK_SECRET: "whsec_SYNTHETICONLY" })) vi.stubEnv(key,value);
+      mocks.identity.mockResolvedValue([{ address: "::1", port: 5432, database: "firxt_dev" }]);
+      mocks.attemptFind.mockResolvedValue({ id: "attempt", provider: "STRIPE", userId: "user_test_001", requestHash: "synthetic-hash", amount: 15000, providerTransactionId: sessionId });
+      mocks.attemptUpdate.mockResolvedValue({ count: 1 });
+      const line = createPackageLineItem();
+      mocks.listLineItems.mockResolvedValue({ has_more: false, data: [{ ...line, price: { ...line.price, product: { ...line.price.product, metadata: { ...line.price.product.metadata,
+        catalogueFingerprint: catalogueFingerprint("Complete Health Screening", [{ code: "FBC", name: "Full Blood Count" }]) } } } }] });
+      mocks.constructEvent.mockReturnValue(localEvent());
+    });
+    it("creates the order only after verified test payment and reconciles the attempt", async () => {
+      mocks.orderFindUnique.mockResolvedValueOnce(null).mockResolvedValue({ id: "order_test_001", userId: "user_test_001", paymentStatus: "PAID" });
+      expect((await sendWebhook()).status).toBe(200);
+      expect(mocks.orderCreate).toHaveBeenCalledTimes(1); expect(mocks.clinicVisitUpsert).toHaveBeenCalledTimes(1);
+      expect(mocks.attemptUpdate).toHaveBeenCalledWith(expect.objectContaining({ data: { status: "PAID", orderId: "order_test_001" } }));
+    });
+    it.each([false, true])("checks the official package fingerprint before fulfillment (changed=%s)", async changed => {
+      const pkg = createOfficialPackage();
+      const fingerprint = catalogueFingerprint(pkg.name, pkg.packageTests.map(({ labTest }) => ({
+        code: labTest.code, name: labTest.name,
+      })));
+      const line = createPackageLineItem();
+      mocks.listLineItems.mockResolvedValue({ has_more: false, data: [{ ...line,
+        price: { ...line.price, product: { ...line.price.product,
+          metadata: { ...line.price.product.metadata, catalogueFingerprint: fingerprint },
+        } },
+      }] });
+      if (changed) pkg.packageTests.reverse();
+      mocks.bloodTestPackageFindUnique.mockResolvedValue(pkg);
+      expect((await sendWebhook()).status).toBe(200);
+      if (changed) {
+        expect(mocks.orderCreate).not.toHaveBeenCalled();
+        expect(mocks.recoverPaidCheckout).toHaveBeenCalledWith(expect.anything(), "Purchased package definition changed during checkout");
+      } else {
+        expect(mocks.orderCreate).toHaveBeenCalledTimes(1);
+        expect(mocks.clinicVisitUpsert).toHaveBeenCalledTimes(1);
+        expect(mocks.recoverPaidCheckout).not.toHaveBeenCalled();
+      }
+    });
+    it("handles delayed payment success with the same fulfillment path", async () => {
+      mocks.constructEvent.mockReturnValue({ ...localEvent(), type: "checkout.session.async_payment_succeeded" });
+      expect((await sendWebhook()).status).toBe(200); expect(mocks.orderCreate).toHaveBeenCalledTimes(1);
+    });
+    it("does not fulfill an unpaid completed session", async () => {
+      const event=localEvent();event.data.object.payment_status="unpaid";mocks.constructEvent.mockReturnValue(event);
+      expect((await sendWebhook()).status).toBe(200); expect(mocks.orderCreate).not.toHaveBeenCalled(); expect(mocks.recoverPaidCheckout).not.toHaveBeenCalled();
+    });
+    it.each(["checkout.session.async_payment_failed", "checkout.session.expired"])("closes a pending attempt without creating an order: %s", async type => {
+      mocks.constructEvent.mockReturnValue({ ...localEvent(), type });
+      expect((await sendWebhook()).status).toBe(200); expect(mocks.orderCreate).not.toHaveBeenCalled();
+      expect(mocks.attemptUpdate).toHaveBeenCalledWith({ where: { id: "attempt", status: "PENDING" }, data: { status: type.endsWith("expired") ? "CANCELLED" : "FAILED" } });
+    });
+    it.each(["live", "wrong-amount", "wrong-user", "wrong-session", "fixture", "database"])("rejects %s without order or recovery", async failure => {
+      const event=localEvent();
+      if (failure === "live") event.livemode=true;
+      if (failure === "wrong-amount") event.data.object.amount_total=1;
+      if (failure === "wrong-user") event.data.object.metadata.userId="other";
+      if (failure === "wrong-session") event.data.object.id="cs_test_OTHER";
+      if (failure === "fixture") event.data.object.metadata.userId="local-frpe04-health-v1-patient";
+      if (failure === "database") mocks.identity.mockResolvedValue([{ address: "::1", port: 5432, database: "wrong" }]);
+      mocks.constructEvent.mockReturnValue(event);
+      expect((await sendWebhook()).status).toBe(500); expect(mocks.orderCreate).not.toHaveBeenCalled(); expect(mocks.recoverPaidCheckout).not.toHaveBeenCalled();
+    });
+    it("does not snapshot a changed package definition as the purchased entitlement", async () => {
+      const pkg=createBloodTestPackage();pkg.name="Changed package";mocks.bloodTestPackageFindUnique.mockResolvedValue(pkg);
+      expect((await sendWebhook()).status).toBe(200); expect(mocks.orderCreate).not.toHaveBeenCalled();
+      expect(mocks.recoverPaidCheckout).toHaveBeenCalledWith(expect.anything(), "Purchased package definition changed during checkout");
+    });
+  });
+
 });

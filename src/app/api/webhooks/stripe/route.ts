@@ -1,3 +1,5 @@
+import { STRIPE_TEST_FLOW, stripeTestRequested, verifyStripeTestDatabase, catalogueFingerprint } from "@/lib/payments/stripe-test.server";
+import { rejectFixtureInput, requireOrdinaryIdentity } from "@/lib/local-health-fixture";
 
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
@@ -11,6 +13,7 @@ import {
 } from "@/lib/utils";
 import { getRefundDecision } from "@/lib/payment-refund";
 import { recoverPaidCheckout } from "@/lib/payment-recovery";
+import { DEFAULT_CATALOGUE_VERSION, packageReady } from "@/lib/catalogue-readiness";
 
 
 type VerifiedItem = {
@@ -18,6 +21,7 @@ type VerifiedItem = {
   type: "PHYSICAL" | "SERVICE" | "BLOOD_TEST_PACKAGE";
   quantity: number;
   unitPrice: number;
+  catalogueFingerprint?: string;
 };
 
 class RecoverableFulfillmentError extends Error {
@@ -48,8 +52,8 @@ export async function POST(req: Request) {
       signature,
       webhookSecret
     );
-  } catch (error) {
-    console.error("[Stripe Webhook] Signature verification failed:", error);
+  } catch {
+    console.error("[Stripe Webhook] Signature verification failed");
 
     return NextResponse.json(
       { error: "Invalid webhook signature" },
@@ -58,15 +62,33 @@ export async function POST(req: Request) {
   }
 
   try {
+    if (stripeTestRequested()) {
+      await verifyStripeTestDatabase();
+      if (event.livemode !== false) throw new Error("Live event denied in local test mode");
+    }
     switch (event.type) {
+      case "checkout.session.async_payment_succeeded":
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session;
         await handleCheckoutCompleted(session);
+        await reconcileLocalAttempt(session);
         break;
       }
 
+      case "checkout.session.async_payment_failed":
+      case "checkout.session.expired": {
+        const session = event.data.object as Stripe.Checkout.Session;
+        rejectFixtureInput(session.metadata);
+        if (session.metadata?.checkoutFlow === STRIPE_TEST_FLOW) {
+          const attemptId = await bindLocalAttempt(session);
+          await prisma.paymentAttempt.updateMany({ where: { id: attemptId, status: "PENDING" },
+            data: { status: event.type === "checkout.session.expired" ? "CANCELLED" : "FAILED" } });
+        }
+        break;
+      }
       case "payment_intent.payment_failed": {
         const paymentIntent = event.data.object as Stripe.PaymentIntent;
+        rejectFixtureInput(paymentIntent.metadata);
 
         await prisma.order.updateMany({
           where: {
@@ -80,6 +102,7 @@ export async function POST(req: Request) {
 
       case "charge.refunded": {
         const charge = event.data.object as Stripe.Charge;
+        rejectFixtureInput(charge.metadata);
 
         if (
           typeof charge.payment_intent === "string" &&
@@ -121,14 +144,37 @@ export async function POST(req: Request) {
     }
 
     return NextResponse.json({ received: true });
-  } catch (error) {
-    console.error("[Stripe Webhook] Handler failed:", error);
+  } catch {
+    console.error("[Stripe Webhook] Handler failed");
 
     return NextResponse.json(
       { error: "Webhook handler failed" },
       { status: 500 }
     );
   }
+}
+
+async function bindLocalAttempt(session: Stripe.Checkout.Session) {
+  await verifyStripeTestDatabase();
+  if (session.livemode !== false || session.mode !== "payment" || session.metadata?.checkoutFlow !== STRIPE_TEST_FLOW)
+    throw new Error("Local test session required");
+  const attempt = await prisma.paymentAttempt.findUnique({ where: { id: session.metadata.attemptId || "" } });
+  if (!attempt || attempt.provider !== "STRIPE" || attempt.userId !== session.metadata.userId ||
+      attempt.id !== session.client_reference_id || attempt.requestHash !== session.metadata.requestHash ||
+      session.currency !== "myr" || session.amount_total !== attempt.amount ||
+      (attempt.providerTransactionId && attempt.providerTransactionId !== session.id))
+    throw new Error("Local checkout attempt mismatch");
+  const bound = await prisma.paymentAttempt.updateMany({ where: { id: attempt.id, provider: "STRIPE",
+    OR: [{ providerTransactionId: null }, { providerTransactionId: session.id }] }, data: { providerTransactionId: session.id } });
+  if (bound.count !== 1) throw new Error("Local checkout attempt changed");
+  return attempt.id;
+}
+async function reconcileLocalAttempt(session: Stripe.Checkout.Session) {
+  if (session.metadata?.checkoutFlow !== STRIPE_TEST_FLOW) return;
+  const order = await prisma.order.findUnique({ where: { stripeSessionId: session.id }, select: { id: true, userId: true, paymentStatus: true } });
+  if (order && order.userId === session.metadata.userId && order.paymentStatus === "PAID")
+    await prisma.paymentAttempt.updateMany({ where: { id: session.metadata.attemptId, provider: "STRIPE", providerTransactionId: session.id },
+      data: { status: "PAID", orderId: order.id } });
 }
 
 async function handleCheckoutCompleted(
@@ -149,6 +195,8 @@ async function handleCheckoutCompleted(
     throw new Error("Invalid checkout currency or amount");
   }
 
+  rejectFixtureInput(session.metadata);
+  if (stripeTestRequested() || session.metadata?.checkoutFlow === STRIPE_TEST_FLOW) await bindLocalAttempt(session);
   const metadata = session.metadata;
   const userId = metadata?.userId;
   const partnerId = metadata?.partnerId;
@@ -237,6 +285,7 @@ async function handleCheckoutCompleted(
       type: itemType,
       quantity: line.quantity,
       unitPrice: line.price.unit_amount,
+      catalogueFingerprint: stripeProduct.metadata.catalogueFingerprint,
     });
   }
 
@@ -383,6 +432,7 @@ async function handleCheckoutCompleted(
                         name: true,
                         description: true,
                         category: true,
+                        isActive: true,
                       },
                     },
                   },
@@ -400,9 +450,28 @@ async function handleCheckoutCompleted(
               );
             }
 
-            // Shared packages require an active, approved owner clinic.
+            if (metadata.checkoutFlow === STRIPE_TEST_FLOW && item.catalogueFingerprint !== catalogueFingerprint(
+              bloodTestPackage.name, bloodTestPackage.packageTests.map(entry => ({ code: entry.labTest.code, name: entry.labTest.name }))
+            )) throw new RecoverableFulfillmentError("Purchased package definition changed during checkout");
+
+            // Only current official system-owned packages may omit an owner.
+            // The selected selling clinic and its participation are checked separately.
+            const systemOwnedOfficial =
+              bloodTestPackage.ownerPartnerId === null &&
+              bloodTestPackage.visibility === "SHARED" &&
+              [1, 2, 3, 4].includes(bloodTestPackage.catalogueSlot ?? 0) &&
+              bloodTestPackage.defaultCatalogueVersion === DEFAULT_CATALOGUE_VERSION;
+
+            if (systemOwnedOfficial && !packageReady(bloodTestPackage)) {
+              throw new RecoverableFulfillmentError(
+                `Official package laboratory definitions are not ready: ${item.id}`,
+              );
+            }
+
+            // Partner-owned shared packages still require an approved owner clinic.
             if (
               bloodTestPackage.visibility === "SHARED" &&
+              !systemOwnedOfficial &&
               (
                 !bloodTestPackage.ownerPartnerId ||
                 !(
@@ -506,6 +575,7 @@ async function handleCheckoutCompleted(
             tax: 0,
             total: session.amount_total!,
             stripeSessionId: session.id,
+            paymentProvider: "STRIPE",
             stripePaymentIntentId:
               typeof session.payment_intent === "string"
                 ? session.payment_intent
@@ -589,6 +659,7 @@ async function handleCheckoutCompleted(
 }
 
 async function ensureClinicVisit(orderId: string) {
+  requireOrdinaryIdentity(orderId);
   await prisma.$transaction(async (tx) => {
     const order = await tx.order.findUnique({
       where: { id: orderId },

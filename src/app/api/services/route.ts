@@ -9,7 +9,7 @@ export async function GET(req: Request) {
   const partnerId = searchParams.get("partnerId");
   const search = searchParams.get("q");
 
-  const where: any = { isActive: true };
+  const where: any = { isActive: true, partner: { status: "APPROVED" } };
   if (partnerId) where.partnerId = partnerId;
   if (search) {
     where.OR = [
@@ -42,6 +42,9 @@ export async function POST(req: Request) {
   const body = await req.json();
   const partnerId = body.partnerId ?? partner?.id;
   if (!partnerId) return NextResponse.json({ error: "partnerId required" }, { status: 400 });
+  if (session.user.role !== "ADMIN" && !(await prisma.partner.findFirst({
+    where: { id: partnerId, userId: session.user.id, status: "APPROVED" },
+  }))) return NextResponse.json({ error: "Business not authorized" }, { status: 403 });
 
   const baseSlug = slugify(body.name);
   let slug = baseSlug;

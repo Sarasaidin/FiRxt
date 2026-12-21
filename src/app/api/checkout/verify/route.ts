@@ -1,3 +1,4 @@
+import { requireOrdinaryIdentity } from "@/lib/local-health-fixture";
 
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
@@ -26,6 +27,7 @@ export async function GET(req: Request) {
   }
 
   try {
+    requireOrdinaryIdentity(session.user.id, session.user.email);
     const stripeSession =
       await stripe.checkout.sessions.retrieve(sessionId);
 

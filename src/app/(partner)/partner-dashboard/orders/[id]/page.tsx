@@ -1,5 +1,9 @@
 "use client";
 
+import { PaymentReference } from "@/components/checkout/payment-reference";
+import { OrderAddress } from "@/components/checkout/order-address";
+import { OrderHistory } from "@/components/checkout/order-history";
+import { canUpdateFulfillment } from "@/lib/payments/order-transitions";
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { Card } from "@/components/ui/card";
@@ -15,37 +19,12 @@ type StatusOption = {
 };
 
 function getStatusOptions(order: any): StatusOption[] {
-  const items = order?.items ?? [];
-  const hasService = items.some(
-    (item: any) => item.itemType === "SERVICE" || item.service
-  );
-  const hasPhysical = items.some(
-    (item: any) => item.itemType === "PHYSICAL" || item.product
-  );
-
-  if (hasService && !hasPhysical) {
-    return [
-      { value: "BOOKING_CONFIRMED", label: "Booking Confirmed" },
-      { value: "COMPLETED", label: "Completed" },
-      { value: "CANCELLED", label: "Cancelled" },
-    ];
-  }
-
-  if (hasPhysical && !hasService) {
-    return [
-      { value: "READY_FOR_COLLECTION", label: "Ready for Collection" },
-      { value: "COMPLETED", label: "Completed" },
-      { value: "CANCELLED", label: "Cancelled" },
-    ];
-  }
-
+  if (!order) return [];
   return [
-    { value: "PAID", label: "Paid" },
     { value: "READY_FOR_COLLECTION", label: "Ready for Collection" },
     { value: "BOOKING_CONFIRMED", label: "Booking Confirmed" },
     { value: "COMPLETED", label: "Completed" },
-    { value: "CANCELLED", label: "Cancelled" },
-  ];
+  ].filter(option => canUpdateFulfillment(order, option.value));
 }
 
 function formatStatus(status: string) {
@@ -70,7 +49,7 @@ export default function PartnerOrderDetailPage() {
         const data = await res.json();
 
         setOrder(data.order);
-        setNewStatus(data.order?.status ?? "");
+        setNewStatus(getStatusOptions(data.order)[0]?.value ?? "");
       } catch (error) {
         console.error(error);
         toast("Failed to load order", "error");
@@ -102,11 +81,14 @@ export default function PartnerOrderDetailPage() {
         return;
       }
 
-      const data = await res.json();
+      // PATCH returns scalar order fields; reload the items, address and history.
+      const refreshed = await fetch(`/api/orders/${id}`, { cache: "no-store" });
+      if (!refreshed.ok) throw new Error("Unable to refresh updated order");
+      const data = await refreshed.json();
 
       if (data.order) {
         setOrder(data.order);
-        setNewStatus(data.order.status);
+        setNewStatus(getStatusOptions(data.order)[0]?.value ?? "");
       }
 
       toast("Status updated!", "success");
@@ -128,10 +110,12 @@ export default function PartnerOrderDetailPage() {
   }
 
   return (
-    <div className="max-w-2xl">
+    <div className="max-w-2xl break-words">
       <h1 className="mb-2 text-2xl font-bold text-brand-navy">
         Order #{order.orderNumber}
       </h1>
+      <PaymentReference order={order} />
+      <OrderAddress snapshot={order.addressSnapshot} />
       <p className="mb-2 text-sm text-gray-500">
         {format(new Date(order.createdAt), "d MMM yyyy, h:mm a")}
       </p>
@@ -145,7 +129,7 @@ export default function PartnerOrderDetailPage() {
           {order.items?.map((item: any) => (
             <div key={item.id} className="flex justify-between text-sm">
               <span>
-                {item.product?.name ?? item.service?.name} × {item.quantity}
+                {item.packageNameSnapshot ?? item.bloodTestPackage?.name ?? item.product?.name ?? item.service?.name} × {item.quantity}
               </span>
               <span className="font-medium">
                 {formatCurrency(item.totalPrice)}
@@ -161,6 +145,11 @@ export default function PartnerOrderDetailPage() {
 
       <Card className="p-6">
         <h2 className="mb-4 font-bold text-brand-navy">Update Status</h2>
+        {!statusOptions.length && (
+          <p className="mb-4 text-sm text-gray-600">
+            No fulfillment action is available for this order. Fulfillment requires verified payment and a permitted next status.
+          </p>
+        )}
         <div className="flex flex-col gap-3">
           <Select
             value={newStatus}
@@ -182,11 +171,12 @@ export default function PartnerOrderDetailPage() {
             />
           </div>
 
-          <Button onClick={handleUpdateStatus} loading={updating}>
+          <Button onClick={handleUpdateStatus} loading={updating} disabled={!statusOptions.length}>
             Update Status
           </Button>
         </div>
       </Card>
+      <OrderHistory history={order.history ?? []} />
     </div>
   );
 }

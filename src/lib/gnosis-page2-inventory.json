@@ -1,0 +1,4354 @@
+{
+  "source": "public/templates/gnosis/FR-PE04-Rev05.pdf",
+  "sha256": "bceb1d57c19f159cddbcd98b11e5dadc4d76bda9a408e210d607da43d9586923",
+  "pages": 1,
+  "width": 612,
+  "height": 792,
+  "widgets": 0,
+  "printedBoxes": 121,
+  "instructionBoxes": [
+    [
+      184.10000610351562,
+      211.1690216064453
+    ],
+    [
+      154.5800018310547,
+      290.2790222167969
+    ]
+  ],
+  "sections": [
+    {
+      "id": "header",
+      "label": "Gnosis Laboratories Malaysia",
+      "br": [
+        "BR09",
+        "BR18"
+      ]
+    },
+    {
+      "id": "patient",
+      "label": "Patient Information",
+      "br": [
+        "BR06",
+        "BR07",
+        "BR15"
+      ]
+    },
+    {
+      "id": "doctor",
+      "label": "Doctor’s Name, Signature & Clinic’s Code & Stamp",
+      "br": [
+        "BR08",
+        "BR09"
+      ]
+    },
+    {
+      "id": "specimen",
+      "label": "Specimen Note",
+      "br": [
+        "BR03",
+        "BR04",
+        "BR05",
+        "BR10"
+      ]
+    },
+    {
+      "id": "billing",
+      "label": "2nd Copy / Bill to",
+      "br": [
+        "BR11",
+        "BR12"
+      ]
+    },
+    {
+      "id": "general",
+      "label": "General Profiles",
+      "br": [
+        "BR01",
+        "BR02",
+        "BR14"
+      ]
+    },
+    {
+      "id": "tag",
+      "label": "Optional Tag-On for GQY 3 / 5 / 8 & GHY 3 / 8:",
+      "br": [
+        "BR01",
+        "BR02",
+        "BR14"
+      ]
+    },
+    {
+      "id": "otherTests",
+      "label": "Other Single / Profile Test?s Code & Name:",
+      "br": [
+        "BR01",
+        "BR14"
+      ]
+    },
+    {
+      "id": "common",
+      "label": "Commonly Used Profiles",
+      "br": [
+        "BR01",
+        "BR14"
+      ]
+    },
+    {
+      "id": "gyn",
+      "label": "Histology & Cytology / Cytology (Gynaecology):",
+      "br": [
+        "BR03",
+        "BR13",
+        "BR14"
+      ]
+    },
+    {
+      "id": "site",
+      "label": "Site:",
+      "br": [
+        "BR03",
+        "BR14"
+      ]
+    },
+    {
+      "id": "clinical",
+      "label": "Clinical:",
+      "br": [
+        "BR13",
+        "BR14"
+      ]
+    },
+    {
+      "id": "indication",
+      "label": "Indication:",
+      "br": [
+        "BR13",
+        "BR14"
+      ]
+    },
+    {
+      "id": "histology",
+      "label": "Histology / Cytology (Non-Gynae)",
+      "br": [
+        "BR03",
+        "BR13",
+        "BR14"
+      ]
+    },
+    {
+      "id": "history",
+      "label": "Clinical History / Indication / Drug Therapy:",
+      "br": [
+        "BR13"
+      ]
+    },
+    {
+      "id": "office",
+      "label": "Lab Office Use",
+      "br": [
+        "BR14",
+        "BR19"
+      ]
+    }
+  ],
+  "fields": [
+    {
+      "id": "barcode",
+      "label": "RESERVED FOR BARCODE LABEL",
+      "section": "header",
+      "kind": "text",
+      "rect": [
+        465,
+        56,
+        103,
+        14
+      ],
+      "page": 1
+    },
+    {
+      "id": "patientName",
+      "label": "Patient’s Name (Block Letter):",
+      "section": "patient",
+      "kind": "text",
+      "rect": [
+        27,
+        126,
+        353,
+        30
+      ],
+      "page": 1
+    },
+    {
+      "id": "identity",
+      "label": "IC / Passport No.:",
+      "section": "patient",
+      "kind": "text",
+      "rect": [
+        126,
+        160,
+        252,
+        11
+      ],
+      "page": 1
+    },
+    {
+      "id": "reference",
+      "label": "Your Reference:",
+      "section": "patient",
+      "kind": "text",
+      "rect": [
+        126,
+        176,
+        252,
+        11
+      ],
+      "page": 1
+    },
+    {
+      "id": "dob",
+      "label": "DoB:",
+      "section": "patient",
+      "kind": "date",
+      "rect": [
+        51,
+        192,
+        110,
+        11
+      ],
+      "page": 1
+    },
+    {
+      "id": "age",
+      "label": "Age:",
+      "section": "patient",
+      "kind": "integer",
+      "rect": [
+        188,
+        192,
+        36,
+        11
+      ],
+      "page": 1
+    },
+    {
+      "id": "gender_M",
+      "label": "Gender: M",
+      "section": "patient",
+      "kind": "circle",
+      "rect": [
+        264.37,
+        191.0,
+        8.15,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "gender_F",
+      "label": "Gender: F",
+      "section": "patient",
+      "kind": "circle",
+      "rect": [
+        282.13,
+        191.0,
+        6.51,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ethnic",
+      "label": "Ethnic:",
+      "section": "patient",
+      "kind": "text",
+      "rect": [
+        332,
+        192,
+        48,
+        11
+      ],
+      "page": 1
+    },
+    {
+      "id": "clinicCode",
+      "label": "Clinic Code:",
+      "section": "doctor",
+      "kind": "text",
+      "rect": [
+        433,
+        115,
+        71,
+        13
+      ],
+      "page": 1
+    },
+    {
+      "id": "doctorNotation",
+      "label": "Doctor’s Name, Signature & Clinic’s Code & Stamp",
+      "section": "doctor",
+      "kind": "area",
+      "rect": [
+        389,
+        134,
+        201,
+        66
+      ],
+      "page": 1
+    },
+    {
+      "id": "box002",
+      "label": "URGENT",
+      "section": "specimen",
+      "kind": "mark",
+      "rect": [
+        387.43,
+        209.31,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "period_am",
+      "label": "am / pm am",
+      "section": "specimen",
+      "kind": "circle",
+      "rect": [
+        232.33,
+        226.88,
+        12.23,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "period_pm",
+      "label": "am / pm pm",
+      "section": "specimen",
+      "kind": "circle",
+      "rect": [
+        248.77,
+        226.88,
+        12.25,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "fasting_Yes",
+      "label": "Fasting: Yes / No Yes",
+      "section": "specimen",
+      "kind": "circle",
+      "rect": [
+        307.78,
+        226.88,
+        14.69,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "fasting_No",
+      "label": "Fasting: Yes / No No",
+      "section": "specimen",
+      "kind": "circle",
+      "rect": [
+        328.71,
+        226.88,
+        11.39,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "urgentContact",
+      "label": "Result via Tel. / WhatsApp Text / Email:",
+      "section": "specimen",
+      "kind": "text",
+      "rect": [
+        389,
+        229,
+        201,
+        10
+      ],
+      "page": 1
+    },
+    {
+      "id": "collectionDate",
+      "label": "Collection Date:",
+      "section": "specimen",
+      "kind": "date",
+      "rect": [
+        80,
+        230,
+        87,
+        10
+      ],
+      "page": 1
+    },
+    {
+      "id": "collectionTime",
+      "label": "Time:",
+      "section": "specimen",
+      "kind": "time",
+      "rect": [
+        190,
+        230,
+        40,
+        10
+      ],
+      "page": 1
+    },
+    {
+      "id": "box003",
+      "label": "EDTA (Purple)",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        49.92,
+        244.29,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box004",
+      "label": "Plain (Yellow)",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        117.26,
+        244.29,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box005",
+      "label": "Fluoride (Grey)",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        181.58,
+        244.29,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box006",
+      "label": "Citrate (Blue)",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        248.57,
+        244.29,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box007",
+      "label": "Other:",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        311.21,
+        244.29,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "bloodOther",
+      "label": "Blood: Other:",
+      "section": "specimen",
+      "kind": "text",
+      "rect": [
+        348,
+        246,
+        81,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box008",
+      "label": "Urine",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        27.0,
+        258.0,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box009",
+      "label": "Faeces",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        61.8,
+        258.0,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box010",
+      "label": "Sputum",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        103.22,
+        258.0,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box011",
+      "label": "Special Collection Kit:",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        145.94,
+        258.0,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box012",
+      "label": "Smear:",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        310.37,
+        258.0,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "kitType",
+      "label": "Special Collection Kit:",
+      "section": "specimen",
+      "kind": "text",
+      "rect": [
+        232,
+        260,
+        76,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "smearType",
+      "label": "Smear:",
+      "section": "specimen",
+      "kind": "text",
+      "rect": [
+        348,
+        260,
+        81,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box013",
+      "label": "Swab(*) :",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        27.0,
+        271.68,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "swabType",
+      "label": "Swab(*) :",
+      "section": "specimen",
+      "kind": "text",
+      "rect": [
+        71,
+        274,
+        103,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box014",
+      "label": "Aspirate/ Fluid:",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        177.02,
+        271.68,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "fluidType",
+      "label": "Aspirate/ Fluid:",
+      "section": "specimen",
+      "kind": "text",
+      "rect": [
+        240,
+        274,
+        68,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box015",
+      "label": "Other:",
+      "section": "specimen",
+      "kind": "specimen",
+      "rect": [
+        311.21,
+        271.68,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "specimenOther",
+      "label": "Other:",
+      "section": "specimen",
+      "kind": "text",
+      "rect": [
+        344,
+        274,
+        84,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box016",
+      "label": "Clinic",
+      "section": "billing",
+      "kind": "mark",
+      "rect": [
+        483.46,
+        245.01,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box017",
+      "label": "Ward",
+      "section": "billing",
+      "kind": "mark",
+      "rect": [
+        516.7,
+        245.01,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box018",
+      "label": "Patient",
+      "section": "billing",
+      "kind": "mark",
+      "rect": [
+        549.46,
+        245.01,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box019",
+      "label": "Credit Account",
+      "section": "billing",
+      "kind": "mark",
+      "rect": [
+        474.82,
+        258.6,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box020",
+      "label": "Cash Clinic / Patient RM",
+      "section": "billing",
+      "kind": "mark",
+      "rect": [
+        450.55,
+        272.28,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "cashAmount",
+      "label": "Cash Clinic / Patient RM",
+      "section": "billing",
+      "kind": "amount",
+      "rect": [
+        545,
+        274,
+        39,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "ge_3",
+      "label": "GE ~ 3",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        57.56,
+        321.11,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ge_A",
+      "label": "GE ~ A",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        69.82,
+        321.11,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ge_B",
+      "label": "GE ~ B",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        82.9,
+        321.11,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ge_F",
+      "label": "GE ~ F",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        96.1,
+        321.11,
+        6.51,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ge_MF",
+      "label": "GE ~ MF",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        108.82,
+        321.11,
+        12.63,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ge_MM",
+      "label": "GE ~ MM",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        127.66,
+        321.11,
+        14.27,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ge_72",
+      "label": "GE ~ 72",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        148.3,
+        321.11,
+        10.18,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ge_75F",
+      "label": "GE ~ 75F",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        164.62,
+        321.11,
+        14.67,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ge_75M",
+      "label": "GE ~ 75M",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        183.46,
+        321.11,
+        16.43,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box022",
+      "label": "GE ~ 3 / A / B / F / MF / MM / 72 / 75F / 75M",
+      "section": "general",
+      "kind": "mark",
+      "rect": [
+        26.4,
+        322.8,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box026",
+      "label": "GQY ~ 3 / 5 / 8",
+      "section": "general",
+      "kind": "mark",
+      "rect": [
+        26.4,
+        340.56,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "gqy_3",
+      "label": "GQY ~ 3",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        63.32,
+        338.87,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "gqy_5",
+      "label": "GQY ~ 5",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        77.62,
+        338.87,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "gqy_8",
+      "label": "GQY ~ 8",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        92.02,
+        338.87,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box027",
+      "label": "GHY ~ 3 / 8",
+      "section": "general",
+      "kind": "mark",
+      "rect": [
+        107.3,
+        340.56,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "ghy_3",
+      "label": "GHY ~ 3",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        143.85,
+        338.87,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ghy_8",
+      "label": "GHY ~ 8",
+      "section": "general",
+      "kind": "circle",
+      "rect": [
+        158.26,
+        338.87,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box030",
+      "label": "Other :",
+      "section": "general",
+      "kind": "mark",
+      "rect": [
+        26.4,
+        357.72,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "generalOther",
+      "label": "Other :",
+      "section": "general",
+      "kind": "text",
+      "rect": [
+        65,
+        358,
+        200,
+        12
+      ],
+      "page": 1
+    },
+    {
+      "id": "box036",
+      "label": "UMAL",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        26.4,
+        394.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box037",
+      "label": "TSH",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        68.66,
+        394.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box038",
+      "label": "FT4",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        108.14,
+        394.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box039",
+      "label": "HBS",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        152.06,
+        394.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box040",
+      "label": "HAV",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        195.89,
+        394.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box041",
+      "label": "HIV",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        239.57,
+        394.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box044",
+      "label": "TPAB1",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        26.4,
+        411.36,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box045",
+      "label": "IRST",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        67.94,
+        412.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box046",
+      "label": "AFP",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        107.42,
+        412.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box047",
+      "label": "CEA",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        151.34,
+        412.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box048",
+      "label": "PSA",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        195.17,
+        412.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box049",
+      "label": "125",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        238.85,
+        412.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box053",
+      "label": "ABSI",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        26.4,
+        429.5,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box054",
+      "label": "RFLD",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        67.94,
+        430.46,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box055",
+      "label": "RFSI",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        107.42,
+        430.46,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box056",
+      "label": "VDRF",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        151.34,
+        430.46,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box060",
+      "label": "FT3",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        68.66,
+        448.34,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box061",
+      "label": "HPYG",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        108.14,
+        448.34,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box062",
+      "label": "A1C",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        152.06,
+        448.34,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box063",
+      "label": "APOP",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        195.89,
+        448.34,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box064",
+      "label": "HCY",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        239.57,
+        448.34,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box068",
+      "label": "153",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        68.66,
+        466.1,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box069",
+      "label": "199",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        108.14,
+        466.1,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box070",
+      "label": "EBVA",
+      "section": "tag",
+      "kind": "mark",
+      "rect": [
+        152.06,
+        466.1,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "otherTagOn",
+      "label": "Other Tag-On:",
+      "section": "tag",
+      "kind": "area",
+      "rect": [
+        27,
+        498,
+        239,
+        32
+      ],
+      "page": 1
+    },
+    {
+      "id": "otherTests",
+      "label": "Other Single / Profile Test’s Code & Name:",
+      "section": "otherTests",
+      "kind": "area",
+      "rect": [
+        27,
+        552,
+        239,
+        49
+      ],
+      "page": 1
+    },
+    {
+      "id": "den_1",
+      "label": "Dengue DEN - 1",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        555.78,
+        321.11,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "den_2",
+      "label": "Dengue DEN - 2",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        568.02,
+        321.11,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "den_3",
+      "label": "Dengue DEN - 3",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        580.38,
+        321.11,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box023",
+      "label": "Full Blood Count FBC",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        322.8,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box024",
+      "label": "Antenatal Screen AT~",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        322.8,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box025",
+      "label": "Dengue DEN - 1 / 2 / 3",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        322.8,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box028",
+      "label": "FBC w Sepsis Index FBCS",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        340.56,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "at_B",
+      "label": "Antenatal Screen AT~ B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        380.91,
+        338.87,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "at_C",
+      "label": "Antenatal Screen AT~ C",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        396.03,
+        338.87,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "at_D",
+      "label": "Antenatal Screen AT~ D",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        411.63,
+        338.87,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "at_E",
+      "label": "Antenatal Screen AT~ E",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        427.11,
+        338.87,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "at_F",
+      "label": "Antenatal Screen AT~ F",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        442.35,
+        338.87,
+        6.51,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "at_G",
+      "label": "Antenatal Screen AT~ G",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        457.14,
+        338.87,
+        7.74,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "at_J",
+      "label": "Antenatal Screen AT~ J",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        471.06,
+        339.15,
+        6.5,
+        12.04
+      ],
+      "page": 1
+    },
+    {
+      "id": "box029",
+      "label": "Sexually Transmit STD~",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        340.56,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "std_A",
+      "label": "Sexually Transmit STD~ A",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        492.66,
+        356.75,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "std_B",
+      "label": "Sexually Transmit STD~ B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        507.78,
+        356.75,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "std_C",
+      "label": "Sexually Transmit STD~ C",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        523.02,
+        356.75,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "std_D",
+      "label": "Sexually Transmit STD~ D",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        540.66,
+        356.75,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "std_E",
+      "label": "Sexually Transmit STD~ E",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        556.14,
+        356.75,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "std_G",
+      "label": "Sexually Transmit STD~ G",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        573.42,
+        356.75,
+        7.74,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box031",
+      "label": "FBC w CRP FBCC",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        358.56,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box032",
+      "label": "Fertility Hor. Male IFM",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        358.56,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box033",
+      "label": "FB Picture w ESR FBP",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        376.56,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box034",
+      "label": "Female IFF~ A / B / C / D",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        376.56,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "iff_A",
+      "label": "Female IFF~ A",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        436.1,
+        374.87,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "iff_B",
+      "label": "Female IFF~ B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        449.19,
+        374.87,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "iff_C",
+      "label": "Female IFF~ C",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        462.3,
+        374.87,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "iff_D",
+      "label": "Female IFF~ D",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        473.82,
+        374.87,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box035",
+      "label": "STD PCR Tests STP ~",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        376.56,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "ae_A",
+      "label": "Anaemia AE~ A",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        336.27,
+        392.51,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ae_B",
+      "label": "Anaemia AE~ B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        351.51,
+        392.51,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ae_C",
+      "label": "Anaemia AE~ C",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        366.75,
+        392.51,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "stp_A",
+      "label": "STD PCR Tests STP ~ A",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        492.66,
+        392.51,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "stp_B",
+      "label": "STD PCR Tests STP ~ B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        511.86,
+        392.51,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "stp_C",
+      "label": "STD PCR Tests STP ~ C",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        531.18,
+        392.51,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "stp_D",
+      "label": "STD PCR Tests STP ~ D",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        550.86,
+        392.51,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "stp_E",
+      "label": "STD PCR Tests STP ~ E",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        570.54,
+        392.51,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box042",
+      "label": "Anaemia AE~ A / B / C",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        394.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box043",
+      "label": "Menstrual Cycle MCS",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        394.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box050",
+      "label": "Thalassaemia THL~ A / B",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        412.08,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "thl_A",
+      "label": "Thalassaemia THL~ A",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        353.19,
+        410.39,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "thl_B",
+      "label": "Thalassaemia THL~ B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        366.27,
+        410.39,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box051",
+      "label": "Menopause MEH - A / B",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        412.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "meh_A",
+      "label": "Menopause MEH - A",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        455.46,
+        410.51,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "meh_B",
+      "label": "Menopause MEH - B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        468.54,
+        410.51,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box052",
+      "label": "C & S Stool CSTO",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        412.2,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "agecr_F",
+      "label": "Rejuvena. AGECR - F",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        460.02,
+        428.77,
+        6.51,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "agecr_M",
+      "label": "Rejuvena. AGECR - M",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        472.74,
+        428.77,
+        8.15,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box057",
+      "label": "General Chemistry GBS",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        430.22,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box058",
+      "label": "Rejuvena. AGECR - F / M",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        430.46,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box059",
+      "label": "C & S Swab (*) CSWA",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        430.46,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box065",
+      "label": "Lipids Profile LIP",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        448.34,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box066",
+      "label": "Liver Function Tests LFT",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        448.34,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box067",
+      "label": "C & S Urine CURI",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        448.34,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box071",
+      "label": "Atherogenic Risk ATR~",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        465.98,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box072",
+      "label": "Hep ABC Screen HABC",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        466.1,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box073",
+      "label": "Arthritis Studies ART",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        466.1,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "atr_A",
+      "label": "Atherogenic Risk ATR~ A",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        273.85,
+        482.17,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "atr_B",
+      "label": "Atherogenic Risk ATR~ B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        291.01,
+        482.17,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "atr_C",
+      "label": "Atherogenic Risk ATR~ C",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        308.29,
+        482.17,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "atr_D",
+      "label": "Atherogenic Risk ATR~ D",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        325.95,
+        482.17,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "atr_E",
+      "label": "Atherogenic Risk ATR~ E",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        343.47,
+        482.17,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "atr_F",
+      "label": "Atherogenic Risk ATR~ F",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        360.75,
+        482.17,
+        6.51,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box074",
+      "label": "Hep B Screen Ag&Ab HBS",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        483.86,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box075",
+      "label": "Arthritis Screen ARSC",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        483.86,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box076",
+      "label": "Cardiac Markers A CDMA",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        501.62,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box077",
+      "label": "Hep B Treatment HBT",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        501.62,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box078",
+      "label": "Allergen 64 items AE64",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        501.62,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "dd_A",
+      "label": "Diabetes Dia. DD~ A",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        346.11,
+        517.69,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "dd_B",
+      "label": "Diabetes Dia. DD~ B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        357.27,
+        517.69,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "dd_C",
+      "label": "Diabetes Dia. DD~ C",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        368.31,
+        517.69,
+        7.33,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box079",
+      "label": "Diabetes Dia. DD~ A / B / C",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        519.38,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box080",
+      "label": "Hep Immuno Status HIS",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        519.38,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box081",
+      "label": "Allergen 107 items AE107",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        519.38,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box082",
+      "label": "Diabetes Care Profile DCP",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        537.14,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box083",
+      "label": "Renal Function Tests RFT",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        537.14,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box084",
+      "label": "Food Hypersen. IgG AG90",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        537.14,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "fw_M3",
+      "label": "Foreign Worker FW~ M3",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        569.81,
+        553.21,
+        12.23,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "fw_F3",
+      "label": "Foreign Worker FW~ F3",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        583.88,
+        553.21,
+        10.66,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box085",
+      "label": "Dyspepsia Studies DYSP",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        273.41,
+        554.9,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box086",
+      "label": "Renal Funct. Studies RFS",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.91,
+        554.9,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box087",
+      "label": "Foreign Worker FW~M3/ F3",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        491.62,
+        554.9,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box088",
+      "label": "Thyroid Function TF~ A / B",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        572.66,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "tf_A",
+      "label": "Thyroid Function TF~ A",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        355.34,
+        570.97,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "tf_B",
+      "label": "Thyroid Function TF~ B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        366.39,
+        570.97,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box089",
+      "label": "Dialysis DIM~ 1 / 2 / 3 / 4",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.19,
+        572.66,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "dim_1",
+      "label": "Dialysis DIM~ 1",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        440.67,
+        570.97,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "dim_2",
+      "label": "Dialysis DIM~ 2",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        452.91,
+        570.97,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "dim_3",
+      "label": "Dialysis DIM~ 3",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        465.18,
+        570.97,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "dim_4",
+      "label": "Dialysis DIM~ 4",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        475.5,
+        570.97,
+        6.1,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box090",
+      "label": "HPV Screen HPVS",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        490.9,
+        572.66,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "ame_A",
+      "label": "Amenorrhoea AME~ A",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        353.92,
+        588.73,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "ame_B",
+      "label": "Amenorrhoea AME~ B",
+      "section": "common",
+      "kind": "circle",
+      "rect": [
+        365.07,
+        588.73,
+        6.92,
+        12.31
+      ],
+      "page": 1
+    },
+    {
+      "id": "box091",
+      "label": "Amenorrhoea AME~ A / B",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        272.81,
+        590.42,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box092",
+      "label": "Dialysis Virology DIVA",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        381.19,
+        590.42,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box093",
+      "label": "HPV Genotype HPVD",
+      "section": "common",
+      "kind": "mark",
+      "rect": [
+        490.9,
+        590.42,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box094",
+      "label": "PAP Smear PAP",
+      "section": "gyn",
+      "kind": "mark",
+      "rect": [
+        197.69,
+        607.49,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box095",
+      "label": "Liquid PAP PALP",
+      "section": "gyn",
+      "kind": "mark",
+      "rect": [
+        280.25,
+        607.49,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box096",
+      "label": "Cervical Cancer A CXC",
+      "section": "gyn",
+      "kind": "mark",
+      "rect": [
+        367.27,
+        607.49,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box097",
+      "label": "Cervical Cancer B CXCQ",
+      "section": "gyn",
+      "kind": "mark",
+      "rect": [
+        476.02,
+        607.49,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box101",
+      "label": "Post Fornix",
+      "section": "site",
+      "kind": "mark",
+      "rect": [
+        90.62,
+        623.67,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box098",
+      "label": "Cervix",
+      "section": "site",
+      "kind": "mark",
+      "rect": [
+        26.4,
+        634.83,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box102",
+      "label": "Lat. Vag. Wall",
+      "section": "site",
+      "kind": "mark",
+      "rect": [
+        90.62,
+        636.03,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box099",
+      "label": "Endocervix",
+      "section": "site",
+      "kind": "mark",
+      "rect": [
+        26.4,
+        647.19,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box103",
+      "label": "Others:",
+      "section": "site",
+      "kind": "mark",
+      "rect": [
+        90.62,
+        648.39,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "siteOther",
+      "label": "Others:",
+      "section": "site",
+      "kind": "text",
+      "rect": [
+        127,
+        650,
+        42,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box100",
+      "label": "Vault",
+      "section": "site",
+      "kind": "mark",
+      "rect": [
+        26.4,
+        659.55,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box107",
+      "label": "Cervicitis",
+      "section": "clinical",
+      "kind": "mark",
+      "rect": [
+        244.01,
+        623.67,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box104",
+      "label": "Normal",
+      "section": "clinical",
+      "kind": "mark",
+      "rect": [
+        175.1,
+        635.43,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box108",
+      "label": "Polyp",
+      "section": "clinical",
+      "kind": "mark",
+      "rect": [
+        244.01,
+        636.03,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box105",
+      "label": "Erosion",
+      "section": "clinical",
+      "kind": "mark",
+      "rect": [
+        175.1,
+        647.79,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box109",
+      "label": "Malignant",
+      "section": "clinical",
+      "kind": "mark",
+      "rect": [
+        244.01,
+        648.39,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box106",
+      "label": "Discharge",
+      "section": "clinical",
+      "kind": "mark",
+      "rect": [
+        175.1,
+        660.15,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box110",
+      "label": "Cautery",
+      "section": "clinical",
+      "kind": "mark",
+      "rect": [
+        244.01,
+        660.75,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box114",
+      "label": "Post-irradiation",
+      "section": "indication",
+      "kind": "mark",
+      "rect": [
+        386.83,
+        623.67,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box118",
+      "label": "L.M.P.: dd / mm / yyyy",
+      "section": "indication",
+      "kind": "mark",
+      "rect": [
+        475.66,
+        623.67,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "lmp",
+      "label": "L.M.P.:",
+      "section": "indication",
+      "kind": "date",
+      "rect": [
+        510,
+        625,
+        82,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box111",
+      "label": "Routine",
+      "section": "indication",
+      "kind": "mark",
+      "rect": [
+        308.21,
+        634.83,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box115",
+      "label": "Menopausal",
+      "section": "indication",
+      "kind": "mark",
+      "rect": [
+        386.83,
+        636.03,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box119",
+      "label": "Last PAP: dd / mm / yyyy",
+      "section": "indication",
+      "kind": "mark",
+      "rect": [
+        475.66,
+        636.03,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "lastPap",
+      "label": "Last PAP:",
+      "section": "indication",
+      "kind": "date",
+      "rect": [
+        518,
+        637,
+        74,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box112",
+      "label": "Pregnant",
+      "section": "indication",
+      "kind": "mark",
+      "rect": [
+        308.21,
+        647.19,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box116",
+      "label": "I.U.C.D. present",
+      "section": "indication",
+      "kind": "mark",
+      "rect": [
+        386.83,
+        648.39,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "gynOther",
+      "label": "Other:",
+      "section": "indication",
+      "kind": "area",
+      "rect": [
+        478,
+        657,
+        113,
+        13
+      ],
+      "page": 1
+    },
+    {
+      "id": "box113",
+      "label": "Postnatal",
+      "section": "indication",
+      "kind": "mark",
+      "rect": [
+        308.21,
+        659.55,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box117",
+      "label": "H.R.T.",
+      "section": "indication",
+      "kind": "mark",
+      "rect": [
+        386.83,
+        660.75,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box120",
+      "label": "Histology",
+      "section": "histology",
+      "kind": "mark",
+      "rect": [
+        26.4,
+        676.61,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "box121",
+      "label": "Cytology (Non-Gynae)",
+      "section": "histology",
+      "kind": "mark",
+      "rect": [
+        89.54,
+        676.61,
+        9,
+        9
+      ],
+      "page": 1
+    },
+    {
+      "id": "specialStains",
+      "label": "Special Stains:",
+      "section": "histology",
+      "kind": "text",
+      "rect": [
+        252,
+        678,
+        191,
+        10
+      ],
+      "page": 1
+    },
+    {
+      "id": "testCode",
+      "label": "Specify Test Code :",
+      "section": "histology",
+      "kind": "text",
+      "rect": [
+        516,
+        678,
+        74,
+        10
+      ],
+      "page": 1
+    },
+    {
+      "id": "specimenSite",
+      "label": "Specimen Type & Site:",
+      "section": "histology",
+      "kind": "area",
+      "rect": [
+        27,
+        704,
+        565,
+        11
+      ],
+      "page": 1
+    },
+    {
+      "id": "history",
+      "label": "Clinical History / Indication / Drug Therapy:",
+      "section": "history",
+      "kind": "area",
+      "rect": [
+        27,
+        735,
+        352,
+        36
+      ],
+      "page": 1
+    },
+    {
+      "id": "officeDateTime",
+      "label": "Date & Time:",
+      "section": "office",
+      "kind": "text",
+      "rect": [
+        435,
+        736,
+        156,
+        10
+      ],
+      "page": 1
+    },
+    {
+      "id": "officeRemarks",
+      "label": "Remarks:",
+      "section": "office",
+      "kind": "text",
+      "rect": [
+        420,
+        748,
+        171,
+        10
+      ],
+      "page": 1
+    },
+    {
+      "id": "registeredBy",
+      "label": "Registered by:",
+      "section": "office",
+      "kind": "text",
+      "rect": [
+        439,
+        760,
+        152,
+        10
+      ],
+      "page": 1
+    }
+  ],
+  "sourceLines": [
+    {
+      "text": "TEST REQUISITION FORM (General)",
+      "rect": [
+        22.68,
+        79.82,
+        222.29,
+        93.88
+      ]
+    },
+    {
+      "text": "Patient Information",
+      "rect": [
+        27.0,
+        97.44,
+        96.28,
+        107.75
+      ]
+    },
+    {
+      "text": "Doctor’s Name, Signature & Clinic’s Code & Stamp",
+      "rect": [
+        387.43,
+        97.44,
+        567.95,
+        107.75
+      ]
+    },
+    {
+      "text": "Patient’s Name (Block Letter):",
+      "rect": [
+        27.0,
+        112.56,
+        127.11,
+        122.87
+      ]
+    },
+    {
+      "text": "Clinic Code:",
+      "rect": [
+        387.43,
+        113.52,
+        431.36,
+        123.83
+      ]
+    },
+    {
+      "text": "IC / Passport No.:",
+      "rect": [
+        27.0,
+        159.72,
+        87.28,
+        170.03
+      ]
+    },
+    {
+      "text": "Your Reference:",
+      "rect": [
+        27.0,
+        175.8,
+        84.88,
+        186.11
+      ]
+    },
+    {
+      "text": "DoB:",
+      "rect": [
+        27.0,
+        192.0,
+        45.49,
+        202.31
+      ]
+    },
+    {
+      "text": "dd    /   mm   /   yyyy",
+      "rect": [
+        52.8,
+        192.0,
+        137.31,
+        202.31
+      ]
+    },
+    {
+      "text": "Age:",
+      "rect": [
+        168.38,
+        192.0,
+        192.87,
+        202.31
+      ]
+    },
+    {
+      "text": "Gender:",
+      "rect": [
+        227.69,
+        192.0,
+        256.38,
+        202.31
+      ]
+    },
+    {
+      "text": "M",
+      "rect": [
+        265.37,
+        192.0,
+        273.54,
+        202.31
+      ]
+    },
+    {
+      "text": "F",
+      "rect": [
+        283.13,
+        192.0,
+        289.74,
+        202.31
+      ]
+    },
+    {
+      "text": "Ethnic:",
+      "rect": [
+        297.53,
+        192.0,
+        322.14,
+        202.31
+      ]
+    },
+    {
+      "text": "Specimen Note: √ Tick or specify number at  □ box, Specify type and origin at ______________",
+      "rect": [
+        27.0,
+        209.89,
+        357.92,
+        220.99
+      ]
+    },
+    {
+      "text": "□  URGENT  Result via Tel. / WhatsApp Text / Email:",
+      "rect": [
+        387.43,
+        208.39,
+        583.79,
+        222.14
+      ]
+    },
+    {
+      "text": "Collection Date:   dd    /   mm   /   yyyy         Time:          :           am / pm         Fasting:  Yes /  No",
+      "rect": [
+        27.0,
+        227.88,
+        343.4,
+        238.19
+      ]
+    },
+    {
+      "text": "Blood: □ EDTA (Purple)    □ Plain (Yellow)    □ Fluoride (Grey)   □ Citrate (Blue)    □ Other:  ____________________",
+      "rect": [
+        27.0,
+        243.6,
+        439.28,
+        253.91
+      ]
+    },
+    {
+      "text": "□ Urine   □ Faeces   □ Sputum   □ Special Collection Kit: ___________________ □ Smear: ____________________",
+      "rect": [
+        27.0,
+        257.31,
+        433.64,
+        267.62
+      ]
+    },
+    {
+      "text": "□ Swab(*) : _________________________  □ Aspirate/ Fluid: _________________ □ Other: ____________________",
+      "rect": [
+        27.0,
+        270.99,
+        447.55,
+        281.3
+      ]
+    },
+    {
+      "text": "2nd Copy: □ Clinic  □ Ward  □ Patient",
+      "rect": [
+        450.55,
+        244.32,
+        587.77,
+        254.63
+      ]
+    },
+    {
+      "text": "Bill to:  □ Credit Account",
+      "rect": [
+        450.55,
+        257.91,
+        536.27,
+        268.22
+      ]
+    },
+    {
+      "text": "□ Cash Clinic / Patient RM __________",
+      "rect": [
+        450.55,
+        271.59,
+        586.81,
+        281.9
+      ]
+    },
+    {
+      "text": "TEST REQUESTED –  √  Tick at the □ box and/or           Circle on the Code or Write the Code & Test Name clearly in column",
+      "rect": [
+        27.0,
+        288.69,
+        452.48,
+        300.1
+      ]
+    },
+    {
+      "text": "General Profiles",
+      "rect": [
+        26.4,
+        305.67,
+        85.12,
+        315.98
+      ]
+    },
+    {
+      "text": "Commonly Used Profiles",
+      "rect": [
+        272.81,
+        305.67,
+        362.24,
+        315.98
+      ]
+    },
+    {
+      "text": "□ GE ~  3 /  A /  B /  F /  MF /  MM /  72 /  75F / 75M",
+      "rect": [
+        26.4,
+        322.11,
+        203.1,
+        332.42
+      ]
+    },
+    {
+      "text": "□ Full Blood Count       FBC",
+      "rect": [
+        272.81,
+        322.11,
+        371.72,
+        332.42
+      ]
+    },
+    {
+      "text": "□ Antenatal Screen     AT~",
+      "rect": [
+        381.91,
+        322.11,
+        478.12,
+        332.42
+      ]
+    },
+    {
+      "text": "□ Dengue   DEN - 1  / 2  / 3",
+      "rect": [
+        491.62,
+        322.11,
+        587.65,
+        332.42
+      ]
+    },
+    {
+      "text": "□ GQY ~  3  /  5  /  8     □ GHY ~  3  /  8",
+      "rect": [
+        26.4,
+        339.87,
+        169.59,
+        350.18
+      ]
+    },
+    {
+      "text": "□ FBC w Sepsis Index FBCS",
+      "rect": [
+        272.81,
+        339.87,
+        374.12,
+        350.18
+      ]
+    },
+    {
+      "text": "B  /  C  /  D  /  E  /  F  /  G  / J",
+      "rect": [
+        381.91,
+        339.87,
+        478.79,
+        350.18
+      ]
+    },
+    {
+      "text": "□ Sexually Transmit   STD~",
+      "rect": [
+        491.62,
+        339.87,
+        588.61,
+        350.18
+      ]
+    },
+    {
+      "text": "□ Other :",
+      "rect": [
+        26.4,
+        357.03,
+        64.09,
+        367.34
+      ]
+    },
+    {
+      "text": "□ FBC w CRP              FBCC",
+      "rect": [
+        272.81,
+        357.87,
+        374.48,
+        368.18
+      ]
+    },
+    {
+      "text": "□ Fertility Hor. Male      IFM",
+      "rect": [
+        381.91,
+        357.87,
+        477.95,
+        368.18
+      ]
+    },
+    {
+      "text": "A  /  B  /  C  /   D  /  E   /  G",
+      "rect": [
+        491.62,
+        357.75,
+        582.35,
+        368.06
+      ]
+    },
+    {
+      "text": "Optional Tag-On for GQY 3 / 5 / 8 & GHY 3 / 8:",
+      "rect": [
+        26.4,
+        375.75,
+        187.71,
+        386.06
+      ]
+    },
+    {
+      "text": "□ FB Picture w ESR     FBP",
+      "rect": [
+        272.81,
+        375.87,
+        369.56,
+        386.18
+      ]
+    },
+    {
+      "text": "□ Female IFF~ A /  B /  C / D",
+      "rect": [
+        381.91,
+        375.87,
+        482.27,
+        386.18
+      ]
+    },
+    {
+      "text": "□ STD PCR Tests       STP ~",
+      "rect": [
+        491.62,
+        375.87,
+        592.33,
+        386.18
+      ]
+    },
+    {
+      "text": "□ UMAL   □ TSH     □ FT4        □ HBS",
+      "rect": [
+        26.4,
+        393.51,
+        186.51,
+        403.82
+      ]
+    },
+    {
+      "text": "□ HAV     □ HIV    □ Anaemia    AE~ A  /  B  /  C □ Menstrual Cycle        MCS",
+      "rect": [
+        195.89,
+        393.51,
+        482.87,
+        403.82
+      ]
+    },
+    {
+      "text": "A   /   B   /   C   /   D   /   E",
+      "rect": [
+        491.62,
+        393.51,
+        578.63,
+        403.82
+      ]
+    },
+    {
+      "text": "□TPAB1   □ IRST     □ AFP",
+      "rect": [
+        26.4,
+        410.67,
+        136.95,
+        421.82
+      ]
+    },
+    {
+      "text": "□ CEA",
+      "rect": [
+        151.34,
+        411.51,
+        185.79,
+        421.82
+      ]
+    },
+    {
+      "text": "□ PSA",
+      "rect": [
+        195.17,
+        411.51,
+        231.3,
+        421.82
+      ]
+    },
+    {
+      "text": "□ 125    □ Thalassaemia  THL~ A /  B",
+      "rect": [
+        238.85,
+        411.39,
+        374.36,
+        421.82
+      ]
+    },
+    {
+      "text": "□ Menopause MEH - A /  B",
+      "rect": [
+        381.91,
+        411.51,
+        480.83,
+        421.82
+      ]
+    },
+    {
+      "text": "□ C & S Stool            CSTO",
+      "rect": [
+        491.62,
+        411.51,
+        592.09,
+        421.82
+      ]
+    },
+    {
+      "text": "□ ABSI      □ RFLD   □ RFSI      □ VDRF",
+      "rect": [
+        26.4,
+        428.81,
+        197.22,
+        440.08
+      ]
+    },
+    {
+      "text": "□ General Chemistry    GBS",
+      "rect": [
+        272.81,
+        429.53,
+        371.24,
+        439.84
+      ]
+    },
+    {
+      "text": "□ Rejuvena. AGECR - F /  M",
+      "rect": [
+        381.91,
+        429.77,
+        484.07,
+        440.08
+      ]
+    },
+    {
+      "text": "□ C & S Swab (*)      CSWA",
+      "rect": [
+        491.62,
+        429.77,
+        588.85,
+        440.08
+      ]
+    },
+    {
+      "text": "for GQY5/8 □ FT3",
+      "rect": [
+        26.4,
+        447.29,
+        94.84,
+        457.96
+      ]
+    },
+    {
+      "text": "□ HPYG    □ A1C",
+      "rect": [
+        108.14,
+        447.65,
+        185.67,
+        457.96
+      ]
+    },
+    {
+      "text": "□ APOP    □ HCY  □ Lipids Profile              LIP",
+      "rect": [
+        195.89,
+        447.65,
+        368.0,
+        457.96
+      ]
+    },
+    {
+      "text": "□ Liver Function Tests   LFT",
+      "rect": [
+        381.91,
+        447.65,
+        482.87,
+        457.96
+      ]
+    },
+    {
+      "text": "□ C & S Urine           CURI",
+      "rect": [
+        491.62,
+        447.65,
+        584.27,
+        457.96
+      ]
+    },
+    {
+      "text": "for GQY/H8 □ 153     □ 199         □ EBVA",
+      "rect": [
+        26.4,
+        465.05,
+        186.87,
+        475.72
+      ]
+    },
+    {
+      "text": "□ Atherogenic Risk       ATR~ □ Hep ABC Screen     HABC",
+      "rect": [
+        272.81,
+        465.29,
+        484.07,
+        475.72
+      ]
+    },
+    {
+      "text": "□ Arthritis Studies     ART",
+      "rect": [
+        491.62,
+        465.41,
+        581.39,
+        475.72
+      ]
+    },
+    {
+      "text": "Other Tag-On:",
+      "rect": [
+        26.4,
+        483.17,
+        83.68,
+        493.48
+      ]
+    },
+    {
+      "text": "A   /  B   /  C   /  D   /  E   /  F",
+      "rect": [
+        272.81,
+        483.17,
+        368.48,
+        493.48
+      ]
+    },
+    {
+      "text": "□ Hep B Screen Ag&Ab HBS",
+      "rect": [
+        381.91,
+        483.17,
+        483.23,
+        493.48
+      ]
+    },
+    {
+      "text": "□ Arthritis Screen      ARSC",
+      "rect": [
+        491.62,
+        483.17,
+        588.01,
+        493.48
+      ]
+    },
+    {
+      "text": "□ Cardiac Markers A   CDMA □ Hep B Treatment       HBT",
+      "rect": [
+        272.81,
+        500.93,
+        480.35,
+        511.24
+      ]
+    },
+    {
+      "text": "□ Allergen 64 items   AE64",
+      "rect": [
+        491.62,
+        500.93,
+        590.05,
+        511.24
+      ]
+    },
+    {
+      "text": "□ Diabetes Dia. DD~ A / B / C □ Hep Immuno Status   HIS",
+      "rect": [
+        272.81,
+        518.69,
+        481.24,
+        529.0
+      ]
+    },
+    {
+      "text": "□ Allergen 107 items AE107",
+      "rect": [
+        491.62,
+        518.69,
+        592.5,
+        529.0
+      ]
+    },
+    {
+      "text": "Other Single / Profile Test’s Code & Name:",
+      "rect": [
+        26.4,
+        536.33,
+        177.27,
+        546.64
+      ]
+    },
+    {
+      "text": "□ Diabetes Care Profile  DCP □ Renal Function Tests  RFT",
+      "rect": [
+        272.81,
+        536.45,
+        483.23,
+        546.76
+      ]
+    },
+    {
+      "text": "□ Food Hypersen. IgG AG90",
+      "rect": [
+        491.62,
+        536.45,
+        592.09,
+        546.76
+      ]
+    },
+    {
+      "text": "□ Dyspepsia Studies   DYSP",
+      "rect": [
+        273.41,
+        554.21,
+        373.88,
+        564.52
+      ]
+    },
+    {
+      "text": "□ Renal Funct. Studies  RFS □ Foreign Worker FW~M3/ F3",
+      "rect": [
+        381.91,
+        554.21,
+        595.57,
+        564.52
+      ]
+    },
+    {
+      "text": "□ Thyroid Function TF~ A / B □ Dialysis  DIM~ 1  / 2  / 3 / 4",
+      "rect": [
+        272.81,
+        571.97,
+        482.75,
+        582.28
+      ]
+    },
+    {
+      "text": "□ HPV Screen            HPVS",
+      "rect": [
+        490.9,
+        571.97,
+        589.33,
+        582.28
+      ]
+    },
+    {
+      "text": "□ Amenorrhoea  AME~ A / B",
+      "rect": [
+        272.81,
+        589.73,
+        373.16,
+        600.04
+      ]
+    },
+    {
+      "text": "□ Dialysis Virology      DIVA",
+      "rect": [
+        381.19,
+        589.73,
+        477.95,
+        600.04
+      ]
+    },
+    {
+      "text": "□ HPV Genotype        HPVD",
+      "rect": [
+        490.9,
+        589.73,
+        590.17,
+        600.04
+      ]
+    },
+    {
+      "text": "Histology & Cytology Cytology (Gynaecology): □ PAP Smear  PAP       □ Liquid PAP  PALP        □ Cervical Cancer A  CXC         □ Cervical Cancer B  CXCQ",
+      "rect": [
+        26.4,
+        606.8,
+        574.07,
+        617.11
+      ]
+    },
+    {
+      "text": "Site:",
+      "rect": [
+        26.4,
+        622.45,
+        42.39,
+        631.67
+      ]
+    },
+    {
+      "text": "□ Cervix",
+      "rect": [
+        26.4,
+        634.21,
+        62.19,
+        643.43
+      ]
+    },
+    {
+      "text": "□ Endocervix",
+      "rect": [
+        26.4,
+        646.57,
+        70.5,
+        655.79
+      ]
+    },
+    {
+      "text": "□ Vault",
+      "rect": [
+        26.4,
+        658.93,
+        52.95,
+        668.15
+      ]
+    },
+    {
+      "text": "□ Post Fornix",
+      "rect": [
+        90.62,
+        623.05,
+        135.41,
+        632.27
+      ]
+    },
+    {
+      "text": "□ Lat. Vag. Wall",
+      "rect": [
+        90.62,
+        635.41,
+        143.09,
+        644.63
+      ]
+    },
+    {
+      "text": "□ Others:",
+      "rect": [
+        90.62,
+        647.77,
+        123.77,
+        656.99
+      ]
+    },
+    {
+      "text": "Clinical:",
+      "rect": [
+        175.1,
+        623.05,
+        202.52,
+        632.27
+      ]
+    },
+    {
+      "text": "□ Normal",
+      "rect": [
+        175.1,
+        634.81,
+        207.92,
+        644.03
+      ]
+    },
+    {
+      "text": "□ Erosion",
+      "rect": [
+        175.1,
+        647.17,
+        209.0,
+        656.39
+      ]
+    },
+    {
+      "text": "□ Discharge",
+      "rect": [
+        175.1,
+        659.53,
+        216.32,
+        668.75
+      ]
+    },
+    {
+      "text": "□ Cervicitis",
+      "rect": [
+        244.01,
+        623.05,
+        288.47,
+        632.27
+      ]
+    },
+    {
+      "text": "□ Polyp",
+      "rect": [
+        244.01,
+        635.41,
+        272.12,
+        644.63
+      ]
+    },
+    {
+      "text": "□ Malignant",
+      "rect": [
+        244.01,
+        647.77,
+        284.12,
+        656.99
+      ]
+    },
+    {
+      "text": "□ Cautery",
+      "rect": [
+        244.01,
+        660.13,
+        278.6,
+        669.35
+      ]
+    },
+    {
+      "text": "Indication:",
+      "rect": [
+        308.21,
+        622.45,
+        345.1,
+        631.67
+      ]
+    },
+    {
+      "text": "□ Routine",
+      "rect": [
+        308.21,
+        634.21,
+        342.46,
+        643.43
+      ]
+    },
+    {
+      "text": "□ Pregnant",
+      "rect": [
+        308.21,
+        646.57,
+        346.54,
+        655.79
+      ]
+    },
+    {
+      "text": "□ Postnatal",
+      "rect": [
+        308.21,
+        658.93,
+        347.26,
+        668.15
+      ]
+    },
+    {
+      "text": "□ Post-irradiation",
+      "rect": [
+        386.83,
+        623.05,
+        442.66,
+        632.27
+      ]
+    },
+    {
+      "text": "□ Menopausal",
+      "rect": [
+        386.83,
+        635.41,
+        434.26,
+        644.63
+      ]
+    },
+    {
+      "text": "□ I.U.C.D. present",
+      "rect": [
+        386.83,
+        647.77,
+        445.54,
+        656.99
+      ]
+    },
+    {
+      "text": "□ H.R.T.",
+      "rect": [
+        386.83,
+        660.13,
+        419.26,
+        669.35
+      ]
+    },
+    {
+      "text": "□ L.M.P.:  dd    /   mm  /    yyyy",
+      "rect": [
+        475.66,
+        623.05,
+        570.49,
+        632.27
+      ]
+    },
+    {
+      "text": "□ Last PAP:  dd    /   mm  /    yyyy",
+      "rect": [
+        475.66,
+        635.41,
+        578.89,
+        644.63
+      ]
+    },
+    {
+      "text": "Other:",
+      "rect": [
+        475.66,
+        647.17,
+        497.53,
+        656.39
+      ]
+    },
+    {
+      "text": "□ Histology         □ Cytology (Non-Gynae)        Special Stains:                                                                                                  Specify Test Code :",
+      "rect": [
+        26.4,
+        675.92,
+        577.55,
+        686.23
+      ]
+    },
+    {
+      "text": "Specimen Type & Site:",
+      "rect": [
+        26.4,
+        691.93,
+        96.78,
+        701.14
+      ]
+    },
+    {
+      "text": "Clinical History / Indication / Drug Therapy:",
+      "rect": [
+        26.4,
+        718.69,
+        164.69,
+        727.9
+      ]
+    },
+    {
+      "text": "Lab Office Use",
+      "rect": [
+        386.83,
+        719.41,
+        436.42,
+        728.62
+      ]
+    },
+    {
+      "text": "Date & Time:",
+      "rect": [
+        386.83,
+        735.01,
+        426.94,
+        744.22
+      ]
+    },
+    {
+      "text": "Remarks:",
+      "rect": [
+        386.83,
+        747.13,
+        418.54,
+        756.34
+      ]
+    },
+    {
+      "text": "Registered by:",
+      "rect": [
+        386.83,
+        759.37,
+        431.02,
+        768.58
+      ]
+    },
+    {
+      "text": "While copy: Lab’s copy",
+      "rect": [
+        22.68,
+        775.05,
+        85.69,
+        781.74
+      ]
+    },
+    {
+      "text": "Pink Copy: Client’s copy",
+      "rect": [
+        99.26,
+        772.2,
+        441.77,
+        783.24
+      ]
+    },
+    {
+      "text": "FR-PE04 Rev 05  Effective: Jan 2025",
+      "rect": [
+        447.79,
+        775.05,
+        551.49,
+        781.74
+      ]
+    },
+    {
+      "text": "RESERVED FOR",
+      "rect": [
+        483.34,
+        29.28,
+        552.8,
+        40.32
+      ]
+    },
+    {
+      "text": "BARCODE LABEL",
+      "rect": [
+        480.34,
+        42.72,
+        555.92,
+        53.76
+      ]
+    },
+    {
+      "text": "Gnosis Laboratories Malaysia",
+      "rect": [
+        190.34,
+        5.16,
+        360.31,
+        19.22
+      ]
+    },
+    {
+      "text": "HQ",
+      "rect": [
+        190.34,
+        19.11,
+        209.24,
+        28.33
+      ]
+    },
+    {
+      "text": "1-1 & 1-2, Jalan USJ 21/11, 47630 Subang Jaya, Selangor, Malaysia.",
+      "rect": [
+        215.93,
+        19.11,
+        419.86,
+        28.33
+      ]
+    },
+    {
+      "text": "Tel: 03-5885 8501 /8502 /8503 Fax: 03-5885 8510 www.gnosis-healthcare.com",
+      "rect": [
+        190.34,
+        28.23,
+        427.3,
+        37.45
+      ]
+    },
+    {
+      "text": "Penang : 04-6428 771",
+      "rect": [
+        190.34,
+        37.47,
+        260.24,
+        46.69
+      ]
+    },
+    {
+      "text": "S’ban : 06-6316788",
+      "rect": [
+        266.93,
+        37.47,
+        336.7,
+        46.69
+      ]
+    },
+    {
+      "text": "KK",
+      "rect": [
+        351.91,
+        37.47,
+        370.78,
+        46.69
+      ]
+    },
+    {
+      "text": ": 088-212 525",
+      "rect": [
+        377.35,
+        37.47,
+        421.54,
+        46.69
+      ]
+    },
+    {
+      "text": "Kulim : 04-4902 315",
+      "rect": [
+        190.34,
+        46.59,
+        260.24,
+        55.81
+      ]
+    },
+    {
+      "text": "Melaka : 06-2811 288",
+      "rect": [
+        266.93,
+        46.59,
+        336.7,
+        55.81
+      ]
+    },
+    {
+      "text": "Bintulu : 086-317 400",
+      "rect": [
+        351.91,
+        46.59,
+        421.78,
+        55.81
+      ]
+    },
+    {
+      "text": "Ipoh",
+      "rect": [
+        190.34,
+        55.83,
+        209.24,
+        65.05
+      ]
+    },
+    {
+      "text": ": 05-5475 663",
+      "rect": [
+        215.93,
+        55.83,
+        260.24,
+        65.05
+      ]
+    },
+    {
+      "text": "JB",
+      "rect": [
+        266.93,
+        55.83,
+        277.16,
+        65.05
+      ]
+    },
+    {
+      "text": ": 07-2445 177",
+      "rect": [
+        292.37,
+        55.83,
+        336.7,
+        65.05
+      ]
+    },
+    {
+      "text": "Sibu",
+      "rect": [
+        351.91,
+        55.83,
+        370.78,
+        65.05
+      ]
+    },
+    {
+      "text": ": 084-332 600",
+      "rect": [
+        377.35,
+        55.83,
+        419.62,
+        65.05
+      ]
+    },
+    {
+      "text": "Klang : 03-3311 5817 Kuantan: 011-1653 7500",
+      "rect": [
+        190.34,
+        64.2,
+        345.22,
+        75.24
+      ]
+    },
+    {
+      "text": "Kuching: 082-245 996",
+      "rect": [
+        351.91,
+        64.95,
+        421.78,
+        74.17
+      ]
+    },
+    {
+      "text": "Miri",
+      "rect": [
+        351.91,
+        74.19,
+        370.78,
+        83.41
+      ]
+    },
+    {
+      "text": ": 085-439 068",
+      "rect": [
+        377.35,
+        74.19,
+        419.62,
+        83.41
+      ]
+    }
+  ],
+  "declarations": "No consent/declaration paragraph is printed. Practitioner signature/stamp area is accounted for; no consent or signing authority is inferred."
+}

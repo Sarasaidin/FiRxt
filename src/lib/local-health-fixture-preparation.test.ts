@@ -1,0 +1,30 @@
+import { afterEach, expect, it, vi } from "vitest";
+const m = vi.hoisted(() => ({ client: vi.fn(), identity: vi.fn(), reference: vi.fn(), graph: vi.fn(), write: vi.fn() }));
+vi.mock("./local-health-fixture-store.server", () => ({ localFixtureClient: m.client, checkFixtureDatabase: m.identity, fixtureReference: m.reference, inspectFixtureGraph: m.graph }));
+vi.mock("./local-health-fixture-plan.server", async original => ({ ...await original<object>(), writeFixtureFile: m.write }));
+import { prepareFixture } from "../../scripts/local-frpe04-health-fixture";
+import { validPlan } from "./local-health-fixture-plan.server";
+import { HEALTH_FIXTURE as F, HEALTH_FIXTURE_PLAN_TTL_MS } from "./local-health-fixture";
+
+afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); vi.restoreAllMocks(); });
+it("CLI publishes a 30-minute plan accepted by the API's shared validator until the exact boundary", async () => {
+  vi.useFakeTimers(); vi.setSystemTime(new Date("2026-12-17T12:00:00+08:00"));
+  vi.stubEnv("FIRXT_LOCAL_LAUNCHER", "v1"); vi.spyOn(console, "log").mockImplementation(() => {});
+  const tx = { $executeRaw: vi.fn(), partner: { findUnique: vi.fn().mockResolvedValue({ id: F.clinic, name: F.clinicName, type: "CLINIC", status: "APPROVED", userId: "synthetic-owner" }) } };
+  const disconnect = vi.fn();
+  m.client.mockResolvedValue({ $transaction: async (fn: (value: typeof tx) => unknown) => fn(tx), $disconnect: disconnect });
+  m.identity.mockResolvedValue("a".repeat(64)); m.reference.mockResolvedValue("b".repeat(64)); m.graph.mockResolvedValue("absent");
+  m.write.mockResolvedValue(undefined);
+  await prepareFixture(["prepare", "--local-only", "--fixture", F.key, "--visit-at", "2026-12-20T10:00:00+08:00"]);
+  const [kind, plan] = m.write.mock.calls[0];
+  expect(kind).toBe("prepared"); expect(HEALTH_FIXTURE_PLAN_TTL_MS).toBe(1_800_000);
+  expect(plan.preparedAt).toBe(Date.parse("2026-12-17T04:00:00Z"));
+  expect(plan.expiresAt).toBe(Date.parse("2026-12-17T04:30:00Z"));
+  expect(plan.visitAt).toBe("2026-12-20T02:00:00.000Z");
+  expect(validPlan(plan, plan.preparedAt + 1_799_999)).toEqual(plan);
+  expect(() => validPlan(plan, plan.preparedAt + 1_800_000)).toThrow();
+  expect(() => validPlan(plan, plan.preparedAt + 1_800_001)).toThrow();
+  expect(console.log).toHaveBeenCalledWith(expect.stringContaining("within 30 minutes"));
+  expect(tx.$executeRaw.mock.calls[0][0][0]).toBe("SET TRANSACTION READ ONLY");
+  expect(disconnect).toHaveBeenCalledOnce();
+});

@@ -26,7 +26,7 @@ export default async function AdminOrdersPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold text-brand-navy mb-6">All Orders</h1>
-      <Card className="overflow-hidden">
+      <Card className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="bg-gray-50 border-b border-gray-200">
             <tr>

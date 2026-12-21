@@ -1,7 +1,9 @@
+import { requireOrdinaryIdentity } from "@/lib/local-health-fixture";
 
 import { prisma } from "@/lib/prisma";
 
 export async function deleteEligibleUser(userId: string) {
+  requireOrdinaryIdentity(userId);
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: {

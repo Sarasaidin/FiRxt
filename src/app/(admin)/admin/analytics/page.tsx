@@ -29,13 +29,13 @@ export default async function AdminAnalyticsPage() {
     // Daily revenue last 30 days
     prisma.$queryRaw<{ date: Date; revenue: bigint; count: bigint }[]>`
       SELECT
-        DATE(created_at) as date,
+        DATE("createdAt") as date,
         SUM(total) as revenue,
         COUNT(*) as count
       FROM orders
-      WHERE payment_status = 'PAID'
-        AND created_at >= ${since30d}
-      GROUP BY DATE(created_at)
+      WHERE "localFixtureKey" IS NULL AND "userId" <> 'local-frpe04-health-v1-patient' AND "paymentStatus" = 'PAID'
+        AND "createdAt" >= ${since30d}
+      GROUP BY DATE("createdAt")
       ORDER BY date ASC
     `,
   ]);

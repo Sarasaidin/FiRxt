@@ -1,0 +1,22 @@
+import { expect, it, vi } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+const m = vi.hoisted(() => ({ context: vi.fn(), orders: vi.fn() }));
+vi.mock("@/lib/active-partner", () => ({ getPartnerContext: m.context }));
+vi.mock("@/lib/prisma", () => ({ prisma: { order: { findMany: m.orders } } }));
+vi.mock("next/navigation", () => ({ redirect: () => { throw new Error("redirect"); } }));
+vi.mock("next/link", () => ({ default: ({ children, ...props }: { children: React.ReactNode }) => createElement("a", props, children) }));
+vi.mock("@/components/clinic/appointments", () => ({ Appointments: () => createElement("section", null, "Blood Test Appointments") }));
+import Dashboard from "@/app/(partner)/partner-dashboard/page";
+it("preserves the 30-day paid-order calculation and links while reorganizing the dashboard", async () => {
+  m.context.mockResolvedValue({ activePartner: { id: "clinic", name: "Clinic", status: "APPROVED", type: "CLINIC" } });
+  m.orders.mockResolvedValue([{ total: 1000 }, { total: 2500 }]);
+  const html = renderToStaticMarkup(await Dashboard());
+  expect(m.orders).toHaveBeenCalledWith(expect.objectContaining({ where: { partnerId: "clinic", paymentStatus: "PAID", createdAt: { gte: expect.any(Date) } } }));
+  const since = m.orders.mock.calls[0][0].where.createdAt.gte.getTime();
+  expect(Math.abs(since - (Date.now() - 30 * 86400000))).toBeLessThan(2000);
+  expect(html).toContain("35.00"); expect(html).toMatch(/>2<\/p>/); expect(html).toContain('href="/partner-dashboard/orders"');
+  for (const label of ["Active Products", "Active Services", "Reviews", "Recent Orders"]) expect(html).not.toContain(label);
+  expect(html.indexOf("Blood Test Appointments")).toBeLessThan(html.indexOf("Quick Actions"));
+  for (const path of ["products/new", "services/new", "storefront"]) expect(html).toContain(`/partner-dashboard/${path}`);
+});

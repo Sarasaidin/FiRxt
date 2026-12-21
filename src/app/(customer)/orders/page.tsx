@@ -37,6 +37,7 @@ export default async function OrdersPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-2xl font-bold text-brand-navy mb-6">My Orders</h1>
+      <Link href="/payments" className="mb-5 block text-brand-green">View payment attempts</Link>
 
       {orders.length === 0 ? (
         <Card className="p-10 text-center text-gray-500">

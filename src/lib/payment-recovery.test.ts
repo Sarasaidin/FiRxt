@@ -41,6 +41,7 @@ vi.mock("@/lib/payment-recovery-claim-ownership", () => ({
 import { recoverPaidCheckout } from "./payment-recovery";
 
 const session = {
+  metadata: { userId: "ordinary-recovery-customer" },
   id: "cs_test_recovery_001",
   payment_intent: "pi_test_recovery_001",
   amount_total: 5000,
@@ -227,4 +228,10 @@ describe("recoverPaidCheckout", () => {
       }),
     );
   });
+});
+
+it("fixture recovery denies before persistence, claim or refunds", async () => {
+  vi.clearAllMocks();
+  await expect(recoverPaidCheckout({ metadata: { userId: "local-frpe04-health-v1-patient" } } as never, "test")).rejects.toThrow();
+  for (const fn of [mocks.upsert,mocks.claim,mocks.listRefunds,mocks.createRefund,mocks.release,mocks.updateWhileClaimed]) expect(fn).not.toHaveBeenCalled();
 });

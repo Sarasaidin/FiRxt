@@ -1,134 +1,42 @@
-
 import { beforeEach, describe, expect, it, vi } from "vitest";
-
-const mocks = vi.hoisted(() => ({
-  getServerSession: vi.fn(),
-  packageFindMany: vi.fn(),
+const m = vi.hoisted(() => ({
+  session: vi.fn(),
+  list: vi.fn(),
 }));
-
-vi.mock("next-auth", () => ({
-  getServerSession: mocks.getServerSession,
-}));
-
+vi.mock("next-auth", () => ({ getServerSession: m.session }));
+vi.mock("@/lib/auth", () => ({ authOptions: {} }));
 vi.mock("@/lib/prisma", () => ({
-  prisma: {
-    bloodTestPackage: {
-      findMany: mocks.packageFindMany,
-    },
-  },
+  prisma: { bloodTestPackage: { findMany: m.list } },
 }));
-
-import { GET } from "./route";
-
-function mockAuthenticatedAdmin() {
-  mocks.getServerSession.mockResolvedValue({
-    user: {
-      id: "admin_test_1",
-      role: "ADMIN",
-    },
-  });
-}
-
-describe("Admin blood-test packages listing API", () => {
+import * as route from './route';
+const { GET } = route;
+describe("Official admin catalogue", () => {
   beforeEach(() => {
-    vi.resetAllMocks();
-
-    mockAuthenticatedAdmin();
-    mocks.packageFindMany.mockResolvedValue([]);
+    vi.clearAllMocks();
+    m.session.mockResolvedValue({ user: { id: "admin", role: "ADMIN" } });
+    m.list.mockResolvedValue([]);
   });
-
-  it("returns pending packages for administrators", async () => {
-    mocks.packageFindMany.mockResolvedValue([
-      {
-        id: "package_test_1",
-        name: "Complete Blood Test",
-        approvalStatus: "PENDING",
-        isActive: true,
-      },
-    ]);
-
-    const response = await GET();
-    const data = await response.json();
-
-    expect(response.status).toBe(200);
-    expect(data.packages).toHaveLength(1);
-    expect(data.packages[0].name).toBe("Complete Blood Test");
-
-    expect(mocks.packageFindMany).toHaveBeenCalledWith(
+  it("lists official and historical packages for audit", async () => {
+    expect((await GET()).status).toBe(200);
+    expect(m.list).toHaveBeenCalledWith(
       expect.objectContaining({
-        where: {
-          approvalStatus: "PENDING",
-          isActive: true,
-        },
-        orderBy: {
-          createdAt: "asc",
-        },
-      })
-    );
-
-    expect(mocks.packageFindMany).toHaveBeenCalledWith(
-      expect.objectContaining({
-        include: {
-          ownerPartner: {
-            select: {
-              id: true,
-              name: true,
-              slug: true,
-              type: true,
-              status: true,
-            },
-          },
-          packageTests: {
-            orderBy: {
-              sortOrder: "asc",
-            },
-            include: {
-              labTest: {
-                select: {
-                  id: true,
-                  code: true,
-                  name: true,
-                  category: true,
-                  isActive: true,
-                },
-              },
-            },
-          },
-        },
-      })
+        orderBy: [{ catalogueSlot: "asc" }, { createdAt: "asc" }],
+      }),
     );
   });
-
-  it("rejects unauthenticated requests", async () => {
-    mocks.getServerSession.mockResolvedValue(null);
-
-    const response = await GET();
-
-    expect(response.status).toBe(403);
-    expect(mocks.packageFindMany).not.toHaveBeenCalled();
+  it.each(["CUSTOMER", "PARTNER"])(
+    "rejects %s management access before database queries",
+    async (role) => {
+      m.session.mockResolvedValue({ user: { id: "other", role } });
+      expect((await GET()).status).toBe(403);
+      expect(m.list).not.toHaveBeenCalled();
+    },
+  );
+  it("rejects anonymous catalogue access", async () => {
+    m.session.mockResolvedValue(null);
+    expect((await GET()).status).toBe(403);
   });
-
-  it("rejects non-admin users", async () => {
-    mocks.getServerSession.mockResolvedValue({
-      user: {
-        id: "user_test_1",
-        role: "CUSTOMER",
-      },
-    });
-
-    const response = await GET();
-
-    expect(response.status).toBe(403);
-    expect(mocks.packageFindMany).not.toHaveBeenCalled();
-  });
-
-  it("returns 500 when package retrieval fails", async () => {
-    mocks.packageFindMany.mockRejectedValue(
-      new Error("Database unavailable")
-    );
-
-    const response = await GET();
-
-    expect(response.status).toBe(500);
+  it("exports no ordinary creation handler (Next rejects unsupported POST)", () => {
+    expect('POST' in route).toBe(false);
   });
 });

@@ -4,6 +4,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { getPartnerContext } from "@/lib/active-partner";
 import { PartnerSidebar } from "@/components/layout/partner-sidebar";
+import { PartnerViewGuard } from "@/components/layout/partner-view-guard";
 
 export default async function PartnerLayout({
   children,
@@ -25,13 +26,14 @@ export default async function PartnerLayout({
 
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-screen flex-col md:flex-row bg-gray-50">
       <PartnerSidebar
         partners={partners}
         activePartner={activePartner}
       />
 
-      <main className="flex-1 p-6 overflow-auto">
+      <main key={`${session.user.id}:${activePartner?.id ?? "none"}`} className="min-w-0 flex-1 p-4 md:p-6 overflow-auto">
+        <PartnerViewGuard userId={session.user.id} partnerId={activePartner?.id ?? null} status={activePartner?.status ?? null}>
         {activePartner?.status === "APPROVED" ? (
           children
         ) : activePartner ? (
@@ -58,6 +60,7 @@ export default async function PartnerLayout({
             </div>
           </div>
           )}
+        </PartnerViewGuard>
       </main>
     </div>
   );

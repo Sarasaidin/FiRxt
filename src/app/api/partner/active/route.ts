@@ -9,6 +9,9 @@ import { getPartnerContext } from "@/lib/active-partner";
 
 export async function GET() {
   try {
+    const session = await getServerSession(authOptions);
+    if (!session?.user?.id) return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+    if (!["PARTNER", "ADMIN"].includes(session.user.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     const partnerContext = await getPartnerContext();
 
     if (!partnerContext) {
@@ -20,8 +23,8 @@ export async function GET() {
 
     if (!partnerContext.activePartner) {
       return NextResponse.json(
-        { error: "No active business selected." },
-        { status: 404 }
+        { error: "No active business selected.", userId: session.user.id },
+        { status: 404, headers: { "Cache-Control": "private, no-store" } }
       );
     }
 
@@ -59,7 +62,7 @@ export async function GET() {
       );
     }
 
-    return NextResponse.json({ partner });
+    return NextResponse.json({ partner, userId: session.user.id }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     console.error("[active partner retrieval]", error);
 
@@ -81,12 +84,14 @@ export async function POST(req: Request) {
       );
     }
 
+    if (!["PARTNER", "ADMIN"].includes(session.user.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     const body: unknown = await req.json().catch(() => null);
 
     if (
       typeof body !== "object" ||
       body === null ||
       Array.isArray(body) ||
+      Object.keys(body).some(key => key !== "partnerId") ||
       !("partnerId" in body) ||
       typeof body.partnerId !== "string" ||
       !body.partnerId.trim()
@@ -151,6 +156,7 @@ export async function DELETE() {
       );
     }
 
+    if (!["PARTNER", "ADMIN"].includes(session.user.role)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
     const cookieStore = await cookies();
 
     cookieStore.delete(ACTIVE_PARTNER_COOKIE);

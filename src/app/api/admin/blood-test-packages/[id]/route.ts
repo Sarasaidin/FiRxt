@@ -86,3 +86,12 @@ export async function GET(_req: Request, { params }: RouteContext) {
     );
   }
 }
+
+export async function PATCH(req: Request, { params }: RouteContext) {
+  const { requireAdmin, catalogueError } = await import("@/lib/catalogue-api");
+  try {
+    await requireAdmin();
+    const { saveOfficialPackage } = await import("@/lib/blood-test-catalogue");
+    return NextResponse.json({ package: await saveOfficialPackage(await req.json(), (await params).id) });
+  } catch (error) { return catalogueError(error); }
+}
