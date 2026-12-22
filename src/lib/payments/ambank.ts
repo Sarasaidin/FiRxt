@@ -16,4 +16,6 @@ export const ambank: PaymentProvider = {
     throw new PaymentUnavailableError();
   },
 };
+// Retained only as a disabled adapter; ordinary checkout uses Stripe.
+/** @deprecated Compatibility for historical callers; this adapter cannot initiate payments. */
 export const activePaymentProvider = ambank;

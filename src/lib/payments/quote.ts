@@ -138,6 +138,7 @@ export async function quoteCheckout(body: unknown, userId: string) {
     0,
   );
   let discountAmount = 0;
+  let promotionId: string | null = null;
   if (input.promoCode) {
     if (lines.some((line) => line.type === "BLOOD_TEST_PACKAGE"))
       throw new CatalogueError("Blood test packages use the official price");
@@ -156,6 +157,7 @@ export async function quoteCheckout(body: unknown, userId: string) {
       (promotion.minOrderValue !== null && subtotal < promotion.minOrderValue)
     )
       throw new CatalogueError("Promotion is unavailable");
+    promotionId = promotion.id;
     discountAmount =
       promotion.type === "PERCENTAGE"
         ? Math.floor((subtotal * promotion.discountValue) / 100)
@@ -176,6 +178,7 @@ export async function quoteCheckout(body: unknown, userId: string) {
     lines,
     subtotal,
     discountAmount,
+    promotionId,
     total,
     currency: "MYR",
     fulfillmentType: inPerson

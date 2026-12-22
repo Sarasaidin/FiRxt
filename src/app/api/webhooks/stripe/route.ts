@@ -1,3 +1,4 @@
+import { STRIPE_CHECKOUT_FLOW, stripeCheckoutTestMode, requireHostedStripeTestScope, requireStripeCheckoutConfiguration } from "@/lib/payments/stripe-checkout.server";
 import { STRIPE_TEST_FLOW, stripeTestRequested, verifyStripeTestDatabase, catalogueFingerprint } from "@/lib/payments/stripe-test.server";
 import { rejectFixtureInput, requireOrdinaryIdentity } from "@/lib/local-health-fixture";
 
@@ -66,12 +67,22 @@ export async function POST(req: Request) {
       await verifyStripeTestDatabase();
       if (event.livemode !== false) throw new Error("Live event denied in local test mode");
     }
+    if (process.env.VERCEL_ENV === "production") {
+      requireStripeCheckoutConfiguration();
+      if (event.livemode !== !stripeCheckoutTestMode()) throw new Error("Webhook payment mode mismatch");
+      if (event.type.startsWith("checkout.session.")) {
+        const session = event.data.object as Stripe.Checkout.Session;
+        if (session.livemode !== event.livemode) throw new Error("Event/session mode mismatch");
+        if (stripeCheckoutTestMode() && (session.metadata?.checkoutFlow !== STRIPE_CHECKOUT_FLOW || session.metadata?.paymentMode !== "test"))
+          throw new Error("Unbound hosted test checkout denied");
+      }
+    }
     switch (event.type) {
       case "checkout.session.async_payment_succeeded":
       case "checkout.session.completed": {
         const session = event.data.object as Stripe.Checkout.Session;
         await handleCheckoutCompleted(session);
-        await reconcileLocalAttempt(session);
+        await reconcileCheckoutAttempt(session);
         break;
       }
 
@@ -79,8 +90,8 @@ export async function POST(req: Request) {
       case "checkout.session.expired": {
         const session = event.data.object as Stripe.Checkout.Session;
         rejectFixtureInput(session.metadata);
-        if (session.metadata?.checkoutFlow === STRIPE_TEST_FLOW) {
-          const attemptId = await bindLocalAttempt(session);
+        if ([STRIPE_TEST_FLOW, STRIPE_CHECKOUT_FLOW].includes(session.metadata?.checkoutFlow ?? "")) {
+          const attemptId = await bindCheckoutAttempt(session);
           await prisma.paymentAttempt.updateMany({ where: { id: attemptId, status: "PENDING" },
             data: { status: event.type === "checkout.session.expired" ? "CANCELLED" : "FAILED" } });
         }
@@ -93,6 +104,7 @@ export async function POST(req: Request) {
         await prisma.order.updateMany({
           where: {
             stripePaymentIntentId: paymentIntent.id,
+            ...(process.env.VERCEL_ENV === "production" ? { paymentProvider: stripeCheckoutTestMode() ? "STRIPE_TEST" : "STRIPE" } : {}),
             paymentStatus: { not: "PAID" },
           },
           data: { paymentStatus: "FAILED" },
@@ -119,6 +131,7 @@ export async function POST(req: Request) {
             await prisma.order.updateMany({
               where: {
                 stripePaymentIntentId: charge.payment_intent,
+                ...(process.env.VERCEL_ENV === "production" ? { paymentProvider: stripeCheckoutTestMode() ? "STRIPE_TEST" : "STRIPE" } : {}),
               },
               data: {
                 paymentStatus: "REFUNDED",
@@ -154,26 +167,34 @@ export async function POST(req: Request) {
   }
 }
 
-async function bindLocalAttempt(session: Stripe.Checkout.Session) {
-  await verifyStripeTestDatabase();
-  if (session.livemode !== false || session.mode !== "payment" || session.metadata?.checkoutFlow !== STRIPE_TEST_FLOW)
-    throw new Error("Local test session required");
+async function bindCheckoutAttempt(session: Stripe.Checkout.Session) {
+  if (!session.metadata) throw new Error("Missing checkout metadata");
+  const productionFlow = session.metadata?.checkoutFlow === STRIPE_CHECKOUT_FLOW;
+  if (productionFlow) requireStripeCheckoutConfiguration();
+  else await verifyStripeTestDatabase();
+  const hostedTest = productionFlow && stripeCheckoutTestMode();
+  const provider = hostedTest ? "STRIPE_TEST" : "STRIPE";
+  if (hostedTest) requireHostedStripeTestScope(session.metadata.userId ?? "", session.metadata.partnerId ?? "");
+  if (session.livemode !== (productionFlow && !hostedTest) || (hostedTest && session.metadata.paymentMode !== "test") || session.mode !== "payment" ||
+      ![STRIPE_TEST_FLOW, STRIPE_CHECKOUT_FLOW].includes(session.metadata?.checkoutFlow ?? ""))
+    throw new Error("Checkout mode mismatch");
   const attempt = await prisma.paymentAttempt.findUnique({ where: { id: session.metadata.attemptId || "" } });
-  if (!attempt || attempt.provider !== "STRIPE" || attempt.userId !== session.metadata.userId ||
+  if (!attempt || attempt.provider !== provider || attempt.userId !== session.metadata.userId ||
       attempt.id !== session.client_reference_id || attempt.requestHash !== session.metadata.requestHash ||
       session.currency !== "myr" || session.amount_total !== attempt.amount ||
       (attempt.providerTransactionId && attempt.providerTransactionId !== session.id))
-    throw new Error("Local checkout attempt mismatch");
-  const bound = await prisma.paymentAttempt.updateMany({ where: { id: attempt.id, provider: "STRIPE",
+    throw new Error("Checkout attempt mismatch");
+  const bound = await prisma.paymentAttempt.updateMany({ where: { id: attempt.id, provider,
     OR: [{ providerTransactionId: null }, { providerTransactionId: session.id }] }, data: { providerTransactionId: session.id } });
-  if (bound.count !== 1) throw new Error("Local checkout attempt changed");
+  if (bound.count !== 1) throw new Error("Checkout attempt changed");
   return attempt.id;
 }
-async function reconcileLocalAttempt(session: Stripe.Checkout.Session) {
-  if (session.metadata?.checkoutFlow !== STRIPE_TEST_FLOW) return;
+async function reconcileCheckoutAttempt(session: Stripe.Checkout.Session) {
+  if (!session.metadata) return;
+  if (![STRIPE_TEST_FLOW, STRIPE_CHECKOUT_FLOW].includes(session.metadata?.checkoutFlow ?? "")) return;
   const order = await prisma.order.findUnique({ where: { stripeSessionId: session.id }, select: { id: true, userId: true, paymentStatus: true } });
   if (order && order.userId === session.metadata.userId && order.paymentStatus === "PAID")
-    await prisma.paymentAttempt.updateMany({ where: { id: session.metadata.attemptId, provider: "STRIPE", providerTransactionId: session.id },
+    await prisma.paymentAttempt.updateMany({ where: { id: session.metadata.attemptId, provider: session.metadata.checkoutFlow === STRIPE_CHECKOUT_FLOW && stripeCheckoutTestMode() ? "STRIPE_TEST" : "STRIPE", providerTransactionId: session.id },
       data: { status: "PAID", orderId: order.id } });
 }
 
@@ -196,7 +217,7 @@ async function handleCheckoutCompleted(
   }
 
   rejectFixtureInput(session.metadata);
-  if (stripeTestRequested() || session.metadata?.checkoutFlow === STRIPE_TEST_FLOW) await bindLocalAttempt(session);
+  if (stripeTestRequested() || [STRIPE_TEST_FLOW, STRIPE_CHECKOUT_FLOW].includes(session.metadata?.checkoutFlow ?? "")) await bindCheckoutAttempt(session);
   const metadata = session.metadata;
   const userId = metadata?.userId;
   const partnerId = metadata?.partnerId;
@@ -345,12 +366,19 @@ async function handleCheckoutCompleted(
             },
           });
 
-        if (!partner) {
+        if (!partner || (metadata.checkoutFlow === STRIPE_CHECKOUT_FLOW && partner.status !== "APPROVED")) {
           throw new RecoverableFulfillmentError(
             `Checkout partner is unavailable: ${partnerId}`
           );
         }
 
+        if (metadata.checkoutFlow === STRIPE_CHECKOUT_FLOW &&
+            (fulfillmentType === "HOME_DELIVERY" || metadata.addressId)) {
+          const address = metadata.addressId && await tx.address.findFirst({
+            where: { id: metadata.addressId, userId }, select: { id: true },
+          });
+          if (!address) throw new RecoverableFulfillmentError("Delivery address is unavailable");
+        }
         const orderItems: Prisma.OrderItemCreateWithoutOrderInput[] = [];
 
         for (const item of verifiedItems) {
@@ -450,7 +478,7 @@ async function handleCheckoutCompleted(
               );
             }
 
-            if (metadata.checkoutFlow === STRIPE_TEST_FLOW && item.catalogueFingerprint !== catalogueFingerprint(
+            if ([STRIPE_TEST_FLOW, STRIPE_CHECKOUT_FLOW].includes(metadata.checkoutFlow) && item.catalogueFingerprint !== catalogueFingerprint(
               bloodTestPackage.name, bloodTestPackage.packageTests.map(entry => ({ code: entry.labTest.code, name: entry.labTest.name }))
             )) throw new RecoverableFulfillmentError("Purchased package definition changed during checkout");
 
@@ -575,7 +603,7 @@ async function handleCheckoutCompleted(
             tax: 0,
             total: session.amount_total!,
             stripeSessionId: session.id,
-            paymentProvider: "STRIPE",
+            paymentProvider: metadata.checkoutFlow === STRIPE_CHECKOUT_FLOW && session.livemode === false ? "STRIPE_TEST" : "STRIPE",
             stripePaymentIntentId:
               typeof session.payment_intent === "string"
                 ? session.payment_intent

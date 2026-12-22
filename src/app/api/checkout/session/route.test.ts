@@ -1,4 +1,4 @@
-import { beforeEach, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, vi } from "vitest";
 const m = vi.hoisted(() => ({
   session: vi.fn(),
   pkg: vi.fn(),
@@ -7,6 +7,7 @@ const m = vi.hoisted(() => ({
   service: vi.fn(),
   attempt: vi.fn(),
   address: vi.fn(),
+  create: vi.fn(), update: vi.fn(),
 }));
 vi.mock("next-auth", () => ({ getServerSession: m.session }));
 vi.mock("@/lib/auth", () => ({ authOptions: {} }));
@@ -16,11 +17,12 @@ vi.mock("@/lib/prisma", () => ({
     clinicPackage: { findFirst: m.offer },
     product: { findUnique: m.product },
     service: { findUnique: m.service },
-    paymentAttempt: { upsert: m.attempt },
+    paymentAttempt: { upsert: m.attempt, updateMany: m.update },
     address: { findFirst: m.address },
   },
 }));
-import { POST } from "./route";
+vi.mock("@/lib/stripe", () => ({ stripe: { checkout: { sessions: { create: m.create } } } }));
+import { GET, POST } from "./route";
 import { quoteCheckout } from "@/lib/payments/quote";
 import { DEFAULT_CATALOGUE_VERSION } from '@/lib/catalogue-readiness';
 const item = {
@@ -34,13 +36,15 @@ it.each(["", "  ", 123, null])("rejects invalid address ID %s", async addressId 
   expect(m.attempt).not.toHaveBeenCalled();
 });
 function request(body: unknown = { items: [item] }, key = "checkout-key-1") {
-  return new Request("http://localhost", {
+  return new Request("https://checkout.example.invalid/api/checkout/session", {
     method: "POST",
-    headers: { "Idempotency-Key": key },
+    headers: { "Idempotency-Key": key, Origin: "https://checkout.example.invalid", "Sec-Fetch-Site": "same-origin", "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
 }
+afterEach(() => vi.unstubAllEnvs());
 beforeEach(() => {
+  for (const [k,v] of Object.entries({FIRXT_STRIPE_TEST_CUSTOMER_IDS:"customer",FIRXT_STRIPE_TEST_PARTNER_IDS:"clinic",NODE_ENV:"production",VERCEL_ENV:"production",NEXTAUTH_URL:"https://checkout.example.invalid",NEXT_PUBLIC_APP_URL:"https://checkout.example.invalid",STRIPE_SECRET_KEY:"sk_live_SYNTHETICONLY",STRIPE_WEBHOOK_SECRET:"whsec_SYNTHETICONLY"})) vi.stubEnv(k,v);
   vi.clearAllMocks();
   m.session.mockResolvedValue({ user: { id: "customer", role: "CUSTOMER" } });
   m.pkg.mockResolvedValue({
@@ -53,8 +57,10 @@ beforeEach(() => {
   m.offer.mockResolvedValue({ clinicId: "clinic", priceOverride: 1 });
   m.attempt.mockImplementation(async ({ create }) => ({
     ...create,
-    id: "attempt",
+    id: "attempt", createdAt: new Date(),
   }));
+  m.update.mockResolvedValue({count:1});
+  m.create.mockImplementation(async p => ({id:"cs_mock",client_reference_id:p.client_reference_id,livemode:true,status:"open",currency:"myr",amount_total:p.line_items.reduce((sum: number, line: {quantity:number;price_data:{unit_amount:number}}) => sum + line.quantity * line.price_data.unit_amount,0),url:"https://checkout.stripe.com/c/mock",metadata:p.metadata}));
   m.product.mockResolvedValue({
     id: "product",
     name: "Product",
@@ -110,18 +116,15 @@ it("excludes clinics that do not offer the package", async () => {
   m.offer.mockResolvedValue(null);
   expect((await POST(request())).status).toBe(400);
 });
-it("records blocked AmBank attempts without a payment or order", async () => {
+it("creates a pending Stripe checkout without creating a paid order", async () => {
   const response = await POST(request());
-  expect(response.status).toBe(503);
-  expect(await response.json()).toMatchObject({
-    code: "AMBANK_NOT_CONFIGURED",
-    status: "UNSUPPORTED",
-  });
+  expect(response.status).toBe(200);
+  expect(await response.json()).toMatchObject({url:"https://checkout.stripe.com/c/mock",testMode:false});
   expect(m.attempt).toHaveBeenCalledWith(
     expect.objectContaining({
       create: expect.objectContaining({
-        provider: "AMBANK",
-        status: "UNSUPPORTED",
+        provider: "STRIPE",
+        status: "PENDING",
         amount: 10000,
         userId: "customer",
       }),
@@ -196,14 +199,14 @@ it("quotes service appointments with server price", async () => {
   expect(q.total).toBe(1000);
   expect(q.fulfillmentType).toBe("IN_STORE_VISIT");
 });
-it("blocks all new product payments on unsupported AmBank", async () => {
+it("opens Stripe checkout for physical products", async () => {
   expect(
     (
       await POST(
         request({ items: [{ id: "product", type: "PHYSICAL", quantity: 1 }] }),
       )
     ).status,
-  ).toBe(503);
+  ).toBe(200);
 });
 it("rejects insufficient stock", async () => {
   expect(
@@ -245,15 +248,15 @@ it("requires a delivery address before recording an attempt", async () => {
   expect(m.attempt).not.toHaveBeenCalled();
 });
 
-it("validates delivery address ownership even for blocked payments", async () => {
+it("validates delivery address ownership before Stripe checkout", async () => {
   m.address.mockResolvedValue({ id: "owned-address" });
   const response = await POST(request({ items: [{ id: "product", type: "PHYSICAL", quantity: 1 }], addressId: "owned-address", fulfillmentType: "HOME_DELIVERY" }));
-  expect(response.status).toBe(503);
+  expect(response.status).toBe(200);
   expect(m.address).toHaveBeenCalledWith({ where: { id: "owned-address", userId: "customer" } });
 });
 
 it("never records an attempt for a malformed checkout body", async () => {
-  const response = await POST(new Request("http://localhost", { method: "POST", headers: { "Idempotency-Key": "checkout-key-1" }, body: "{" }));
+  const response = await POST(new Request("https://checkout.example.invalid/api/checkout/session", { method: "POST", headers: { "Idempotency-Key": "checkout-key-1", Origin: "https://checkout.example.invalid", "Sec-Fetch-Site": "same-origin", "Content-Type": "application/json" }, body: "{" }));
   expect(response.status).toBe(400);
   expect(m.attempt).not.toHaveBeenCalled();
 });
@@ -264,4 +267,12 @@ it("fixture checkout denies before quote or payment attempt", async () => {
   const response = await POST(request({ items: [item] }));
   expect(response.status).toBeGreaterThanOrEqual(400);
   for(const fn of [m.pkg,m.offer,m.product,m.service,m.attempt,m.address]) expect(fn).not.toHaveBeenCalled();
+});
+
+it("advertises hosted test mode only with explicit opt-in and matching keys", async () => {
+  vi.stubEnv("STRIPE_SECRET_KEY", "sk_test_SYNTHETICONLY");
+  expect(await (await GET()).json()).toEqual({ mode: "UNAVAILABLE" });
+  vi.stubEnv("FIRXT_STRIPE_CHECKOUT_MODE", "test");
+  expect(await (await GET()).json()).toEqual({ mode: "STRIPE_HOSTED_TEST" });
+  expect(m.attempt).not.toHaveBeenCalled(); expect(m.create).not.toHaveBeenCalled();
 });

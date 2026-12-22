@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
-import { activePaymentProvider } from "@/lib/payments/ambank";
+import { ambank } from "@/lib/payments/ambank";
 export async function POST(req: Request) {
   try {
-    await activePaymentProvider.verifyNotification(
+    await ambank.verifyNotification(
       await req.text(),
       req.headers,
     );

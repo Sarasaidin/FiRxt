@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  identity: vi.fn(), attemptFind: vi.fn(), attemptUpdate: vi.fn(),
+  addressFind: vi.fn(), productFind: vi.fn(), identity: vi.fn(), attemptFind: vi.fn(), attemptUpdate: vi.fn(),
   constructEvent: vi.fn(),
   getHeaders: vi.fn(),
 
@@ -186,7 +186,9 @@ function createTransactionContext() {
     clinicVisit: {
       upsert: mocks.clinicVisitUpsert,
     },
+    address: { findFirst: mocks.addressFind },
     product: {
+      findUnique: mocks.productFind,
       updateMany: mocks.productUpdateMany,
     },
     promotion: {
@@ -606,6 +608,112 @@ describe("Stripe webhook POST", () => {
       }),
       expect.stringContaining("unavailable or invalid"),
     );
+  });
+  describe("production Stripe checkout", () => {
+    function liveEvent() {
+      const event = createCheckoutEvent();
+      return { ...event, livemode: true, data: { object: { ...event.data.object, livemode: true,
+        client_reference_id: "attempt", metadata: { ...event.data.object.metadata, checkoutFlow: "STRIPE_CHECKOUT_V1", attemptId: "attempt", requestHash: "synthetic-hash" } } } };
+    }
+    beforeEach(() => {
+      for (const [key,value] of Object.entries({ NODE_ENV: "production", VERCEL_ENV: "production", FIRXT_STRIPE_TEST: "", FIRXT_STRIPE_CHECKOUT_MODE: "", NEXTAUTH_URL: "https://store.example.invalid", NEXT_PUBLIC_APP_URL: "https://store.example.invalid", STRIPE_SECRET_KEY: "rk_live_SYNTHETICONLY", STRIPE_WEBHOOK_SECRET: "whsec_SYNTHETICONLY" })) vi.stubEnv(key,value);
+      mocks.attemptFind.mockResolvedValue({ id: "attempt", provider: "STRIPE", userId: "user_test_001", requestHash: "synthetic-hash", amount: 15000, providerTransactionId: sessionId });
+      mocks.attemptUpdate.mockResolvedValue({ count: 1 });
+      const pkg = createOfficialPackage(); mocks.bloodTestPackageFindUnique.mockResolvedValue(pkg);
+      const line = createPackageLineItem();
+      mocks.listLineItems.mockResolvedValue({ has_more: false, data: [{ ...line, price: { ...line.price, product: { ...line.price.product, metadata: { ...line.price.product.metadata,
+        catalogueFingerprint: catalogueFingerprint(pkg.name, pkg.packageTests.map(e=>({code:e.labTest.code,name:e.labTest.name}))) } } } }] });
+      mocks.constructEvent.mockReturnValue(liveEvent());
+    });
+    it("fulfills an official package for the selected clinic with ordered snapshots and a paid attempt",async()=>{
+      mocks.orderFindUnique.mockResolvedValueOnce(null).mockResolvedValue({id:"order_test_001",userId:"user_test_001",paymentStatus:"PAID"});
+      expect((await sendWebhook()).status).toBe(200);
+      expect(mocks.orderCreate).toHaveBeenCalledTimes(1);
+      const data=mocks.orderCreate.mock.calls[0][0].data;
+      expect(data).toMatchObject({partnerId,paymentStatus:"PAID",paymentProvider:"STRIPE",fulfillmentType:"IN_STORE_VISIT"});
+      expect(data.items.create[0].includedTestsSnapshot.map((t:{code:string})=>t.code)).toEqual(["UMAL","A1C","UFEM"]);
+      expect(mocks.attemptUpdate).toHaveBeenCalledWith(expect.objectContaining({data:{status:"PAID",orderId:"order_test_001"}}));
+      expect(mocks.identity).not.toHaveBeenCalled();
+    });
+    it("does not fulfill duplicate deliveries twice",async()=>{
+      expect((await sendWebhook()).status).toBe(200);
+      mocks.orderFindUnique.mockResolvedValue({id:"order_test_001",userId:"user_test_001",paymentStatus:"PAID"});
+      expect((await sendWebhook()).status).toBe(200);expect(mocks.orderCreate).toHaveBeenCalledTimes(1);
+    });
+    it.each(["checkout.session.async_payment_succeeded","checkout.session.async_payment_failed","checkout.session.expired"])("handles %s",async type=>{
+      mocks.constructEvent.mockReturnValue({...liveEvent(),type});expect((await sendWebhook()).status).toBe(200);
+      if(type.endsWith("succeeded")) expect(mocks.orderCreate).toHaveBeenCalledTimes(1);
+      else {expect(mocks.orderCreate).not.toHaveBeenCalled();expect(mocks.attemptUpdate).toHaveBeenCalledWith(expect.objectContaining({data:{status:type.endsWith("expired")?"CANCELLED":"FAILED"}}));}
+    });
+    it("waits for delayed payment confirmation",async()=>{
+      const event=liveEvent();event.data.object.payment_status="unpaid";mocks.constructEvent.mockReturnValue(event);
+      expect((await sendWebhook()).status).toBe(200);expect(mocks.orderCreate).not.toHaveBeenCalled();
+    });
+    it.each(["test-event","test-session","wrong-user","wrong-hash","wrong-amount","wrong-session"])("rejects %s before fulfillment",async failure=>{
+      const event=liveEvent();
+      if(failure==="test-event")event.livemode=false;
+      if(failure==="test-session")event.data.object.livemode=false;
+      if(failure==="wrong-user")event.data.object.metadata.userId="other";
+      if(failure==="wrong-hash")event.data.object.metadata.requestHash="wrong";
+      if(failure==="wrong-amount")event.data.object.amount_total=1;
+      if(failure==="wrong-session")event.data.object.id="other";
+      mocks.constructEvent.mockReturnValue(event);expect((await sendWebhook()).status).toBe(500);
+      expect(mocks.orderCreate).not.toHaveBeenCalled();expect(mocks.recoverPaidCheckout).not.toHaveBeenCalled();
+    });
+    it("recovers a paid session instead of granting changed laboratory entitlements",async()=>{
+      const pkg=createOfficialPackage();pkg.packageTests.reverse();mocks.bloodTestPackageFindUnique.mockResolvedValue(pkg);
+      expect((await sendWebhook()).status).toBe(200);expect(mocks.orderCreate).not.toHaveBeenCalled();expect(mocks.recoverPaidCheckout).toHaveBeenCalledWith(expect.anything(),"Purchased package definition changed during checkout");
+    });
+    it.each([true,false])("validates delivery address ownership at fulfillment: %s",async owned=>{
+      const event=liveEvent();
+      const metadata={...event.data.object.metadata,fulfillmentType:"HOME_DELIVERY",addressId:"delivery-address",promotionId:"promo"};
+      mocks.constructEvent.mockReturnValue({...event,data:{object:{...event.data.object,amount_total:14000,metadata}}});
+      mocks.attemptFind.mockResolvedValue({id:"attempt",provider:"STRIPE",userId:"user_test_001",requestHash:"synthetic-hash",amount:14000,providerTransactionId:sessionId});
+      mocks.addressFind.mockResolvedValue(owned?{id:"delivery-address"}:null);
+      mocks.productFind.mockResolvedValue({id:"product",partnerId,isActive:true});
+      mocks.promotionFindUnique.mockResolvedValue({id:"promo"});
+      mocks.listLineItems.mockResolvedValue({has_more:false,data:[{quantity:1,currency:"myr",amount_subtotal:15000,price:{unit_amount:15000,product:{id:"stripe_product",metadata:{type:"PHYSICAL",productId:"product"}}}}]});
+      expect((await sendWebhook()).status).toBe(200);
+      expect(mocks.addressFind).toHaveBeenCalledWith({where:{id:"delivery-address",userId:"user_test_001"},select:{id:true}});
+      if(owned){
+        expect(mocks.orderCreate.mock.calls[0][0].data).toMatchObject({fulfillmentType:"HOME_DELIVERY",addressId:"delivery-address",promotionId:"promo",discountAmount:1000,total:14000});
+        expect(mocks.productUpdateMany).toHaveBeenCalledTimes(1);expect(mocks.promotionUpdate).toHaveBeenCalledTimes(1);
+      }else{expect(mocks.orderCreate).not.toHaveBeenCalled();expect(mocks.recoverPaidCheckout).toHaveBeenCalledWith(expect.anything(),"Delivery address is unavailable");}
+    });
+    describe("explicit hosted test checkout", () => {
+      function testEvent() {
+        const event=liveEvent();
+        return { ...event, livemode:false, data:{object:{...event.data.object,livemode:false,
+          metadata:{...event.data.object.metadata,paymentMode:"test"}}} };
+      }
+      beforeEach(() => {
+        vi.stubEnv("FIRXT_STRIPE_TEST_CUSTOMER_IDS","user_test_001");vi.stubEnv("FIRXT_STRIPE_TEST_PARTNER_IDS",partnerId);
+        vi.stubEnv("FIRXT_STRIPE_CHECKOUT_MODE","test");vi.stubEnv("STRIPE_SECRET_KEY","sk_test_SYNTHETICONLY");
+        mocks.attemptFind.mockResolvedValue({id:"attempt",provider:"STRIPE_TEST",userId:"user_test_001",requestHash:"synthetic-hash",amount:15000,providerTransactionId:sessionId});
+        mocks.constructEvent.mockReturnValue(testEvent());
+      });
+      it("labels verified simulated orders and remains idempotent",async()=>{
+        expect((await sendWebhook()).status).toBe(200);
+        expect(mocks.orderCreate.mock.calls[0][0].data).toMatchObject({paymentProvider:"STRIPE_TEST",partnerId});
+        mocks.orderFindUnique.mockResolvedValue({id:"order_test_001",userId:"user_test_001",paymentStatus:"PAID"});
+        expect((await sendWebhook()).status).toBe(200);expect(mocks.orderCreate).toHaveBeenCalledTimes(1);
+        expect(mocks.attemptUpdate).toHaveBeenCalledWith(expect.objectContaining({where:expect.objectContaining({provider:"STRIPE_TEST"}),data:{status:"PAID",orderId:"order_test_001"}}));
+      });
+      it.each(["live-event","live-session","unbound","wrong-attempt-mode","non-designated"])("rejects %s without fulfillment",async failure=>{
+        const event=testEvent();
+        if(failure==="live-event")event.livemode=true;
+        if(failure==="live-session")event.data.object.livemode=true;
+        if(failure==="non-designated")vi.stubEnv("FIRXT_STRIPE_TEST_CUSTOMER_IDS","different-synthetic-customer");
+        if(failure==="unbound")event.data.object.metadata.paymentMode="";
+        if(failure==="wrong-attempt-mode")mocks.attemptFind.mockResolvedValue({id:"attempt",provider:"STRIPE",userId:"user_test_001",requestHash:"synthetic-hash",amount:15000,providerTransactionId:sessionId});
+        mocks.constructEvent.mockReturnValue(event);expect((await sendWebhook()).status).toBe(500);
+        expect(mocks.orderCreate).not.toHaveBeenCalled();expect(mocks.recoverPaidCheckout).not.toHaveBeenCalled();
+      });
+    });
+    it("continues to process a verified legacy session without a new attempt",async()=>{
+      const event=createCheckoutEvent();mocks.constructEvent.mockReturnValue({...event,livemode:true,data:{object:{...event.data.object,livemode:true}}});
+      expect((await sendWebhook()).status).toBe(200);expect(mocks.attemptFind).not.toHaveBeenCalled();expect(mocks.orderCreate).toHaveBeenCalledTimes(1);
+    });
   });
   describe("local Stripe test flow", () => {
     function localEvent() {
